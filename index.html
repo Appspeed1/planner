@@ -756,7 +756,7 @@ dialog:not([open]){pointer-events:none}
 
 /* Azi */
 #scroll.fit{padding:8px 24px 14px}
-.dw{height:100%;min-height:560px;display:flex;flex-direction:column;max-width:1640px;margin:0 auto}
+.dw{height:100%;min-height:380px;display:flex;flex-direction:column;max-width:1640px;margin:0 auto}
 .dw.n2{min-height:820px}
 .dash{flex:1;min-height:0;max-width:none;display:grid;gap:14px;align-items:stretch;grid-template-rows:minmax(0,1fr)}
 .dash>.dcol{display:flex;flex-direction:column;gap:14px;min-height:0;min-width:0}
@@ -834,7 +834,7 @@ dialog:not([open]){pointer-events:none}
 .rind{border-radius:26px}.ri em{right:7px;top:3px}
 .rsys{align-self:end;display:grid;gap:2px;justify-items:center;padding:0}
 .rsys .ri,.rsys .ri.on{min-height:34px;color:var(--faint);border-radius:17px}.rsys .ri:hover{color:var(--text)}.rsys .ri.on{color:var(--text)}
-@media (min-width:821px){#app:not(.rail-x) .rsys .ri{width:40px}}.rsys .ri .ic{width:18px;height:18px}.rsys .ri:has(.late) .ic{color:var(--red)}
+@media (min-width:821px){#app:not(.rail-x) .rsys .ri{width:40px}}.rsys .ri .ic{width:18px;height:18px}
 @media (min-width:821px){#app:not(.rail-x) .rsys .ri span{display:none}}
 #app.rail-x{--rw:204px}.rail-x .radd{width:100%;justify-self:stretch}.rail-x .rail{border-radius:28px;padding:7px}.rail-x .ri{border-radius:22px}.rail-x .rsys{justify-items:stretch;padding:0 7px}
 @media (max-height:730px){.ri{min-height:46px}.radd{height:44px;width:44px}.rsys .ri,.rsys .ri.on{min-height:30px}}
@@ -1059,14 +1059,13 @@ dialog.setd{width:min(520px,calc(calc(100vw / var(--z,1)) - 24px))}
 .hid .hpane .fd .nav .ic.s,.hid .hpane .c{display:none}
 
 /* ===== 2.0 ===== */
-/* sincronizare rapidă: acțiune de sistem, rotundă și neutră, separată de obiceiuri */
-#syncB{position:absolute;z-index:6;left:14px;top:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line2);background:color-mix(in srgb,var(--card) 70%,transparent);color:var(--muted);transition:color .2s,border-color .2s,background-color .2s}#syncB:hover{color:var(--text);border-color:var(--accent)}
-#syncB>span{grid-area:1/1;display:grid;place-items:center}#syncB .sr1 .ic{width:21px;height:21px;stroke-width:1.7}#syncB .sc1 .ic{width:9px;height:9px;stroke-width:4.4}#syncB .sc1{color:var(--green);opacity:0;transform:scale(.3);transition:opacity .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}#syncB .so1{opacity:0}
-#syncB[data-st=ok] .sc1{opacity:1;transform:none}#syncB[data-st=busy]{color:var(--accent)}#syncB[data-st=busy] .sr1{animation:sspin .9s linear infinite}#syncB[data-st=off] .sr1{opacity:0}#syncB[data-st=off] .so1{opacity:.75}#syncB .so1 .ic{width:17px;height:17px}
-#syncB:is([data-st=err],[data-st=dirty],[data-st=wait])::after{content:'';position:absolute;right:0;top:0;width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--bg)}#syncB[data-st=err]::after{background:var(--red)}#syncB[data-st=wait]::after{background:var(--amber)}#syncB[data-st=err]{color:var(--red)}
-#syncB.done{animation:sdone .7s cubic-bezier(.3,.7,.2,1)}#syncB.done::before{content:'';position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--green);animation:rwave .75s ease-out both}#syncB.done .sc1{animation:spop .5s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes sspin{to{transform:rotate(360deg)}}@keyframes sdone{0%{transform:scale(1)}35%{transform:scale(1.12);border-color:var(--green)}100%{transform:none}}@keyframes spop{0%{transform:scale(0)}60%{transform:scale(1.7)}100%{transform:none}}
-#top{padding-left:60px}
+/* sincronizare rapidă: acțiune de sistem, ultima din dreapta sus, după o linie verticală; fără fundal, ca să nu pară obicei */
+#syncB{position:absolute;z-index:6;right:16px;top:12px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:var(--faint);transition:color .15s,background-color .15s}#syncB:hover{color:var(--text);background:var(--hover)}
+#syncB::before{content:'';position:absolute;left:-11px;top:7px;bottom:7px;width:1px;background:var(--line2)}
+#syncB>span{grid-area:1/1;display:grid;place-items:center}#syncB .sr1 .ic{width:22px;height:22px;stroke-width:1.6}#syncB .sc1 .ic{width:9px;height:9px;stroke-width:4}#syncB .sc1,#syncB .so1{opacity:0;transition:opacity .18s}#syncB .so1 .ic{width:19px;height:19px;stroke-width:1.7}
+#syncB[data-st=ok] .sc1,#syncB[data-st=off] .so1{opacity:1}#syncB[data-st=off] .sr1{opacity:0}#syncB[data-st=busy] .sr1{animation:sspin .9s linear infinite}@keyframes sspin{to{transform:rotate(360deg)}}
+#syncB:is([data-st=err],[data-st=dirty],[data-st=wait])::after{content:'';position:absolute;right:2px;top:2px;width:8px;height:8px;border-radius:50%;background:var(--muted);border:2px solid var(--bg)}#syncB[data-st=err]::after{background:var(--red)}#syncB[data-st=wait]::after{background:var(--amber)}
+#top{padding-right:73px}
 /* etichete: „Obiecte” în stânga, restul în dreapta */
 .tgs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:5px 0 12px;align-items:start}.tgs.one{grid-template-columns:minmax(0,1fr)}
 .tgb,.tgo{display:flex;flex-direction:column;gap:3px;min-width:0;max-height:min(calc(46vh / var(--z,1)),330px);overflow:hidden auto;scrollbar-width:thin;padding:7px;border-radius:12px;overscroll-behavior:contain}.tgb{border:1px solid var(--line2);background:color-mix(in srgb,var(--text) 4%,transparent)}.tgo{border:1px solid transparent}
@@ -1084,9 +1083,16 @@ dialog.setd{width:min(520px,calc(calc(100vw / var(--z,1)) - 24px))}
 .hub.nar .hpane{position:sticky;top:0;z-index:12;display:flex;flex-direction:column;width:min(250px,calc(calc(100vw / var(--z,1)) - 40px));max-height:calc(calc(100dvh / var(--z,1)) - 168px);overflow:hidden;padding:0;visibility:visible;border:1px solid var(--line2);background:var(--card);box-shadow:0 18px 50px #000a;transition:width .26s cubic-bezier(.3,.7,.2,1),box-shadow .2s}.hub.nar.hid .hpane{width:46px;box-shadow:none;border-color:var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
 .nar .hscr{flex:0 1 auto;overflow:hidden auto;padding:2px 6px 6px;scrollbar-width:none;overscroll-behavior:contain}.hub.nar .hph{display:flex;align-items:center;flex:none;height:44px;padding:5px 6px 0 14px}.hub.nar.hid .hph{padding:5px 0 0}.nar.hid .hph .ib{margin:0 auto}.nar .hph .ib{width:36px;height:36px}
 .hub.nar .hsr{display:flex;flex:none;margin:4px 6px 6px;background:var(--card2)}.hub.nar.hid .hsr{background:none;padding:0;margin:2px 4px 5px}.hub.nar .hpane .nav{height:40px}.hub.nar.hid .hpane .nav,.hub.nar.hid .hpane .navrow .nav{padding:0;justify-content:center;gap:0}.nar.hid .hpane .n{display:none}.nar.hid .si{margin-left:0}
-@media (max-width:820px){#syncB{left:10px;top:10px;width:36px;height:36px}#top{padding-left:52px}
+@media (max-width:820px){#syncB{right:8px;top:10px;width:38px;height:38px}#syncB::before{left:-6px;top:9px;bottom:9px}#top{padding-right:58px}
   #bottom button{padding:11px 0}#bottom button .ic{width:25px;height:25px}}
-@media (prefers-reduced-motion:reduce){#syncB[data-st=busy] .sr1{animation-duration:2.4s}#syncB.done,#syncB.done::before,#syncB.done .sc1{animation:none!important}#syncB.done::before{display:none}.hub.nar .hpane{transition:none}}
+@media (prefers-reduced-motion:reduce){#syncB[data-st=busy] .sr1{animation-duration:2.4s}.hub.nar .hpane{transition:none}}
+
+/* ===== 2.0.1 ===== */
+/* Încadrare: rândul unic al paginii are exact înălțimea ecranului (minmax(0,1fr)). Înainte era „auto”, iar bara laterală, care nu se putea micșora, lungea toată pagina în jos. Derulează doar zonele din interior. */
+html,body{overflow:hidden;overscroll-behavior:none}#app,#app.has-detail,#app.rail-x{grid-template-rows:minmax(0,1fr);max-height:calc(100dvh / var(--z,1));overflow:hidden}#side,#main,#scroll,#detail{min-height:0}
+@media (min-width:821px) and (max-height:520px){#side{gap:6px;padding:6px 0 6px 12px!important}#side .ri,#app.rail-x .ri{height:36px}#app:not(.rail-x) .ri .lb{display:none}.ri>.ic{top:9px}.rail-x .rail .ri>.ic{top:8px}#side .radd,#app.rail-x .radd{height:38px}.radd>.ic{top:9px}#side .rsys .ri,#app.rail-x .rsys .ri,#app:not(.rail-x) .rsys .ri{height:23px}.rsys .ri>.ic,.rail-x .rsys .ri>.ic{top:2px}}
+@container dc (max-width:230px){#dc-orar .clh{flex-wrap:wrap;row-gap:0}#dc-orar .clt{flex:1 1 0;min-width:0;overflow-wrap:break-word;hyphens:auto}#dc-orar .clh>:is(.time,.cn){display:none}#dc-orar .cls{padding-left:7px;padding-right:3px}#dc-orar .clh{gap:5px}}
+@media (min-width:821px) and (max-height:520px){.g12 .rgl{display:none}}
 .hide{display:none}
 </style>
 </head>
@@ -2998,7 +3004,10 @@ function parseDur(t) {
    alt dispozitiv să afle că rândul a dispărut. Regula de îmbinare e unică
    pentru import și cloud: câștigă rândul cu updatedAt mai mare.
    ===================================================================== */
-const KEY = 'planner.v1', UIKEY = 'planner.ui', TIMERKEY = 'planner.timer', SCHEMA = 5, APP = '2.0';
+/* VERSIUNI. Fiecare livrare crește ultima cifră: 2.0.1 → 2.0.2 → 2.0.3 … Se schimbă doar APP, de aici:
+   `python3 build.py next` o crește singur și pune aceeași versiune în numele cache-ului din sw.js.
+   SCHEMA e separată: crește numai când se schimbă formatul datelor, împreună cu un pas în upgrade(). */
+const KEY = 'planner.v1', UIKEY = 'planner.ui', TIMERKEY = 'planner.timer', SCHEMA = 5, APP = '2.0.1';
 const PALETTE = ['#ef5350', '#ff7043', '#ef8e19', '#e6c229', '#9ccc65', '#22c55e', '#26a69a', '#22b8cf', '#42a5f5', '#6f86f0', '#a78bfa', '#ec6ead', '#a1887f', '#90a4ae'];
 
 const S = (v, d = '') => typeof v === 'string' ? v : d;
@@ -3010,9 +3019,20 @@ const days7 = v => [...new Set(A(v).filter(x => Number.isInteger(x) && x >= 0 &&
 const doneMs = r => { const v = N(r.doneAt) || Date.parse(r.completedAt) || Date.now(); return Math.abs(v) < 8e15 ? v : Date.now(); };
 /* regula unui obicei: zile din săptămână sau „o dată la 2 zile” de la o dată de start */
 const habRule = r => ({ freq: r.freq === 'alt' && isDate(r.start) ? 'alt' : 'days', days: days7(r.days).length ? days7(r.days) : [0, 1, 2, 3, 4, 5, 6], start: Dn(r.start) });
+/* Iconița unei etichete. Regula, aceeași pentru etichete și materii: cea aleasă de tine rămâne; dacă lipsește sau nu există, se arată TAGICON.
+   Se citește mereu prin tagIcon(), deci o iconiță implicită nouă se schimbă doar aici, fără să atingă datele. */
+const TAGICON = 'tag', tagIcon = g => ICONS[g?.icon] ? g.icon : TAGICON;
+/* Import cu „Îmbină”, doar pentru aspectul etichetelor (iconiță, culoare); restul rândului urmează regula obișnuită:
+   – backup-ul nu are iconiță (sau are una necunoscută) → rămâne cea de aici;
+   – același rând, cu aceeași dată, dar cu altă iconiță ori culoare (backup editat de mână) → câștigă backup-ul;
+   – rândul de aici e mai nou → nu se schimbă nimic. */
+function mergeLook(next, raw) {
+  const has = new Set((raw || []).filter(r => ICONS[r?.icon]).map(r => r.id)), hex = new Set((raw || []).filter(r => isHex(r?.color)).map(r => r.id));
+  for (const [id, r] of next.tags) { const c = db.tags.get(id); if (!c || c.deletedAt || r.deletedAt) continue; if (!has.has(id)) r.icon = c.icon; if (!hex.has(id)) r.color = c.color; if (r.updatedAt === c.updatedAt && (r.icon !== c.icon || r.color !== c.color)) next.tags.set(id, { ...c, icon: r.icon, color: r.color, updatedAt: Math.max(Date.now(), c.updatedAt + 1) }); }
+}
 const CLEAN = {
   projects: r => ({ name: S(r.name, 'Proiect'), color: isHex(r.color) ? r.color : PALETTE[8], icon: ICONS[r.icon] ? r.icon : 'folder', order: N(r.order), archived: !!r.archived, folderId: S(r.folderId) || null }),
-  tags: r => ({ name: S(r.name, 'Etichetă'), color: isHex(r.color) ? r.color : PALETTE[13], icon: ICONS[r.icon] ? r.icon : 'tag', folderId: S(r.folderId) || null, order: N(r.order) }),
+  tags: r => ({ name: S(r.name, 'Etichetă'), color: isHex(r.color) ? r.color : PALETTE[13], icon: tagIcon(r), folderId: S(r.folderId) || null, order: N(r.order) }),
   tasks: r => ({
     title: S(r.title, 'Fără titlu'), notes: S(r.notes), projectId: S(r.projectId) || null, tagIds: A(r.tagIds).filter(x => typeof x === 'string'),
     priority: [0, 1, 2, 3].includes(r.priority) ? r.priority : 0, planned: Dn(r.planned), time: isDate(r.planned) && isTime(r.time) ? r.time : null, due: Dn(r.due), est: Math.max(0, N(r.est)), spent: Math.max(0, N(r.spent)),
@@ -3096,7 +3116,7 @@ function fileSubj() {
   /* aceeași materie de două ori: rămâne cea legată de orar, iar task-urile, recurențele și lecțiile trec pe ea */
   const by = new Map(); for (const [g, k] of sub) by.set(k, [...(by.get(k) || []), g]);
   for (const l of by.values()) { if (l.length < 2) continue; const use = g => all('classes').filter(k => k.tagId === g.id).length, best = [...l].sort((p, q) => use(q) - use(p) || (SUBJ.some(z => z[0] === q.id) - SUBJ.some(z => z[0] === p.id)) || (p.id < q.id ? -1 : 1))[0];
-    for (const g of l) { if (g === best) continue; for (const col of ['tasks', 'repeats']) all(col).filter(t => t.tagIds.includes(g.id)).forEach(t => set(col, t, { tagIds: [...new Set(t.tagIds.map(i => i === g.id ? best.id : i))] })); all('classes').filter(k => k.tagId === g.id).forEach(k => set('classes', k, { tagId: best.id })); drop('tags', g); } }
+    for (const g of l) { if (g === best) continue; if (tagIcon(g) !== TAGICON && tagIcon(get('tags', best.id)) === TAGICON) set('tags', get('tags', best.id), { icon: g.icon }); for (const col of ['tasks', 'repeats']) all(col).filter(t => t.tagIds.includes(g.id)).forEach(t => set(col, t, { tagIds: [...new Set(t.tagIds.map(i => i === g.id ? best.id : i))] })); all('classes').filter(k => k.tagId === g.id).forEach(k => set('classes', k, { tagId: best.id })); drop('tags', g); } }
   for (const [g] of sub) { const r = get('tags', g.id); if (r && !r.placed && !get('folders', r.folderId)) set('tags', r, { folderId: OBF }); }
   return ch;
 }
@@ -3454,8 +3474,8 @@ const Sync = {
     return null;
   },
   /* butonul din colț: pornește imediat, cu rotirea vizibilă cel puțin o clipă */
-  async now() { this.show = true; this.fails = 0; this.paint(); const t = Date.now(), ok = await (this.busy ? new Promise(r => { const w = () => this.busy ? setTimeout(w, 120) : r(!this.err); w(); }) : this.run(true)); const left = 650 - (Date.now() - t); if (left > 0) { this.hold = true; this.paint(); await new Promise(r => setTimeout(r, left)); this.hold = false; } this.end(ok); if (!ok) toast(this.err || 'Nu ai internet. Modificările pleacă automat la reconectare.', { label: 'Detalii', fn: syncDlg }); return ok; },
-  end(ok) { const v = this.show; this.show = false; this.paint(); if (v && ok) { const e = $('#syncB'); replay(e, 'done'); setTimeout(() => e.classList.remove('done'), 1000); } },
+  async now() { this.show = true; this.fails = 0; this.paint(); const t = Date.now(), ok = await (this.busy ? new Promise(r => { const w = () => this.busy ? setTimeout(w, 120) : r(!this.err); w(); }) : this.run(true)); const left = 650 - (Date.now() - t); if (left > 0) { this.hold = true; this.paint(); await new Promise(r => setTimeout(r, left)); this.hold = false; } this.end(); if (!ok) toast(this.err || 'Nu ai internet. Modificările pleacă automat la reconectare.', { label: 'Detalii', fn: syncDlg }); return ok; },
+  end() { this.show = false; this.paint(); },
   async run(man) {
     if (!this.on() || navigator.onLine === false) { this.paint(); return false; }
     if (this.busy) { this.again = true; return false; }
@@ -3486,18 +3506,20 @@ const Sync = {
       }
       this.c.last = Date.now(); this.save(); this.fails = 0; return true;
     } catch (e) { this.err = e instanceof TypeError ? 'Nu am putut ajunge la Dropbox. Reîncerc automat.' : e.message; this.fails++; return ok = false; }
-    finally { this.busy = false; this.seen = Date.now(); if (man) this.paint(); else this.end(ok); if (this.again) { this.again = false; if (ok) this.schedule(1000); } this.next(); }
+    finally { this.busy = false; this.seen = Date.now(); if (man) this.paint(); else this.end(); if (this.again) { this.again = false; if (ok) this.schedule(1000); } this.next(); }
   },
   state() { return !this.on() ? 'off' : (this.busy && this.show) || this.hold ? 'busy' : this.err ? 'err' : navigator.onLine === false ? 'wait' : this.c.dirty ? 'dirty' : 'ok'; },
   label() { return this.busy ? 'Se sincronizează…' : this.err ? 'Sincronizare: eroare' : this.c.last ? 'Sincronizat ' + (ymd(new Date(this.c.last)) === today() ? '' : nice(ymd(new Date(this.c.last))) + ' ') + p2(new Date(this.c.last).getHours()) + ':' + p2(new Date(this.c.last).getMinutes()) : 'Sincronizare'; },
   paint() {
-    const e = $('#syncL'), z = this.state(), B = $('#syncB'); if (e) { e.textContent = this.label(); e.classList.toggle('late', !!this.err); }
-    if (!B) return; B.dataset.st = z; const t = { off: 'Sincronizare neconectată. Apasă ca să o configurezi', busy: 'Se sincronizează…', err: 'Sincronizare: ' + this.err + ' Apasă ca să reîncerci', wait: 'Fără internet. Se sincronizează la reconectare', dirty: 'Modificări care așteaptă să plece. Apasă ca să sincronizezi acum', ok: this.c?.last ? this.label() + '. Apasă ca să sincronizezi acum' : 'Sincronizează acum' }[z]; B.title = t; B.setAttribute('aria-label', t); B.setAttribute('aria-busy', z === 'busy');
+    const z = this.state(), B = $('#syncB'); if (!B) return;
+    /* rotirea se oprește la capătul unei jumătăți de tură: iconița arată la fel ca în repaus, deci nu sare */
+    clearTimeout(this.pt2); const a = z !== 'busy' && B.dataset.st === 'busy' && $('.sr1', B).getAnimations()[0]; if (a) { const h = a.effect.getTiming().duration / 2, left = h - a.currentTime % h; if (left > 20 && left < h - 20) { this.pt2 = setTimeout(() => { a.cancel(); this.paint(); }, left); return; } }
+    B.dataset.st = z; const t = { off: 'Sincronizare neconectată. Apasă ca să o configurezi', busy: 'Se sincronizează…', err: 'Sincronizare: ' + this.err + ' Apasă ca să reîncerci', wait: 'Fără internet. Se sincronizează la reconectare', dirty: 'Modificări care așteaptă să plece. Apasă ca să sincronizezi acum', ok: this.c?.last ? this.label() + '. Apasă ca să sincronizezi acum' : 'Sincronizează acum' }[z]; B.title = t; B.setAttribute('aria-label', t); B.setAttribute('aria-busy', z === 'busy');
   }
 };
 function syncDlg() {
   if (!window.crypto?.subtle) return dialog({ title: 'Sincronizare', body: '<p>Browserul nu permite criptarea pe această pagină. Deschide planner-ul prin https sau direct ca fișier, în Chrome sau Edge.</p>', buttons: [['Închide', 'pri', () => {}]] });
-  if (Sync.on()) return dialog({ title: 'Sincronizare', body: `<p><b>Conectat la Dropbox.</b> ${esc(Sync.label())}.</p>${Sync.err ? `<p class="late" style="margin-top:8px">${esc(Sync.err)}</p>` : ''}<p class="hint" style="margin-top:10px">Se sincronizează singur: la câteva secunde după o modificare, la pornire, la revenirea în pagină și la reconectare, plus o verificare la 20 de secunde. La conflict rămâne varianta mai recentă a fiecărui element. Butonul din colțul din stânga sus pornește sincronizarea pe loc.</p>`,
+  if (Sync.on()) return dialog({ title: 'Sincronizare', body: `<p><b>Conectat la Dropbox.</b> ${esc(Sync.label())}.</p>${Sync.err ? `<p class="late" style="margin-top:8px">${esc(Sync.err)}</p>` : ''}<p class="hint" style="margin-top:10px">Se sincronizează singur: la câteva secunde după o modificare, la pornire, la revenirea în pagină și la reconectare, plus o verificare la 20 de secunde. La conflict rămâne varianta mai recentă a fiecărui element. Butonul din colțul din dreapta sus pornește sincronizarea pe loc.</p>`,
     buttons: [['Deconectează', 'dng l', () => { Sync.c = { key: Sync.c.key }; Sync.tok = null; Sync.err = ''; Sync.light = ''; clearTimeout(Sync.t); clearTimeout(Sync.pt); Sync.save(); Sync.paint(); render(); toast('Deconectat. Datele de aici au rămas.'); }], ['Sincronizează acum', 'pri', () => { Sync.run().then(ok => toast(ok ? 'Sincronizat.' : Sync.err || 'Fără internet.')); }]] });
   const ver = b64url(crypto.getRandomValues(new Uint8Array(48)));
   dialog({ title: 'Sincronizare prin Dropbox', cls: 'wide', body: `<ol class="steps"><li>Deschide <a href="https://www.dropbox.com/developers/apps/create" target="_blank" rel="noopener">pagina Dropbox pentru aplicații</a>, alege <b>Scoped access</b> și <b>App folder</b>, dă un nume. Faci asta o singură dată.</li><li>La <b>Permissions</b> bifează <b>files.metadata.read</b>, <b>files.content.read</b> și <b>files.content.write</b>, apoi Submit.</li><li>De la <b>Settings</b> copiază <b>App key</b> aici. Aceeași cheie merge pe toate dispozitivele.</li></ol>
@@ -3630,7 +3652,7 @@ function sideHtml() {
   const open = openTasks().filter(t => !projHidden(t)), C = { azi: open.filter(inToday).length, hub: open.length };
   const it = (v, n, i, k, act) => `<button class="ri ${!act && railOn(v) ? 'on' : ''}" data-act="${act || 'rail'}" data-id="${v}" ${!act && railOn(v) ? 'aria-current="page"' : ''} title="${n}${k ? ` (${k})` : ''}" aria-label="${n}">${ic(i)}<span class="lb" aria-hidden="true">${v === 'planificator' ? 'Plan' : n}</span><span class="lt">${n}</span>${C[v] ? `<em aria-label="${pl(C[v], 'task', 'task-uri')}">${C[v]}</em>` : ''}</button>`;
   return `<button class="radd" data-act="addMenu" title="Adaugă task (N) sau eveniment (E)" aria-label="Adaugă">${ic('plus')}<span class="lt">Adaugă</span></button><div class="rail"><div class="rmain"><i class="rind"></i>${RAIL.map(([v, n, i], k) => it(v, n, i, k + 1)).join('')}</div></div>
-  <div class="rsys">${Sync.on() ? `<button class="ri" data-act="sync" title="Sincronizare">${ic('refresh-cw')}<span id="syncL" class="lt ${Sync.err ? 'late' : ''}">${esc(Sync.label())}</span></button>` : ''}<button class="ri" data-act="settings" title="Setări și backup" aria-label="Setări și backup">${ic('settings')}<span class="lt">Setări și backup</span></button>${it('arhiva', 'Arhivă', 'archive', 8)}<button class="ri" data-act="help" title="Scurtături (?)" aria-label="Scurtături">${ic('keyboard')}<span class="lt">Scurtături</span></button><button class="ri rx" data-act="side" title="Extinde bara (B)" aria-label="Extinde bara">${ic('chevron-right')}<span class="lt">Restrânge</span></button></div>`;
+  <div class="rsys"><button class="ri" data-act="settings" title="Setări și backup" aria-label="Setări și backup">${ic('settings')}<span class="lt">Setări și backup</span></button>${it('arhiva', 'Arhivă', 'archive', 8)}<button class="ri" data-act="help" title="Scurtături (?)" aria-label="Scurtături">${ic('keyboard')}<span class="lt">Scurtături</span></button><button class="ri rx" data-act="side" title="Extinde bara (B)" aria-label="Extinde bara">${ic('chevron-right')}<span class="lt">Restrânge</span></button></div>`;
 }
 /* fundalul secțiunii active alunecă din poziția veche în cea nouă */
 let railY = null;
@@ -3714,7 +3736,7 @@ function topHtml() {
     <div class="hq">${hq}<button class="ib ${s ? 'on' : ''}" data-act="sleepDay" data-d="${d}" title="Somn – azi" aria-label="Somn azi">${ic('moon')}${s ? `<span class="sub">${fmtMin(sleepMin(s)).replace(' ', '')}</span>` : ''}</button></div>`;
 }
 const bottomHtml = () => RAIL.map(([v, n, i]) => `<button data-act="rail" data-id="${v}" class="${railOn(v) ? 'on' : ''}" ${railOn(v) ? 'aria-current="page"' : ''} aria-label="${n}" title="${n}">${ic(i)}</button>`).join('');
-const tagMark = g => g.icon && g.icon !== 'tag' ? `<span style="color:${g.color}">${ic(g.icon, 's')}</span>` : `<i class="dot" style="--c:${g.color}"></i>`;
+const tagMark = g => `<span style="color:${g.color}">${ic(tagIcon(g), 's')}</span>`;
 const opt = (v, t, cur) => `<option value="${esc(v)}" ${String(cur ?? '') === String(v) ? 'selected' : ''}>${esc(t)}</option>`;
 const projOpts = (cur, none = 'Fără proiect (Intrări)') => opt('', none, cur) + all('projects').filter(p => !p.archived || p.id === cur).sort(byOrder).map(p => opt(p.id, p.name, cur)).join('');
 const tagOpts = (cur, none) => opt('', none, cur) + all('tags').sort(byOrder).map(p => opt(p.id, p.name, cur)).join('');
@@ -4076,7 +4098,7 @@ const durTxt = f => isTime(f.bed) && isTime(f.wake) && f.bed !== f.wake ? fmtMin
 const hitsClass = (c, t) => !!((c.tagId && t.tagIds.includes(c.tagId)) || (c.projectId && t.projectId === c.projectId));
 const sameSubj = (a, b) => (a.tagId && a.tagId === b.tagId) || norm(a.subject) === norm(b.subject);
 const classColor = c => get('tags', c.tagId)?.color || get('projects', c.projectId)?.color || '#8f93a3';
-const classIcon = c => { const g = get('tags', c.tagId); return g && g.icon !== 'tag' ? g.icon : 'book-open'; };
+const classIcon = c => { const g = get('tags', c.tagId); return g ? tagIcon(g) : 'book-open'; };
 const classOver = (c, d) => d < today() || (d === today() && nowHM() >= period(c.n).e);
 /* prima zi, de la `from`, în care materia apare în orar (sare peste zilele libere) */
 const subjDate = (c, from, strict) => once(`s${c.tagId || norm(c.subject)}|${from}|${!!strict}`, () => { for (let i = strict ? 1 : 0; i < 150; i++) { const d = addDays(from, i); if (classesOn(d).some(x => sameSubj(x, c))) return d; } return null; });
@@ -4096,7 +4118,7 @@ const classHw = (c, d) => classesOn(d).find(x => sameSubj(x, c))?.id !== c.id ? 
 const hwDue = (c, d) => d > today() || (d === today() && nowHM() < period(c.n).s) ? d : subjDate(c, d < today() ? today() : d, d === today() || subjOverToday(c));
 function ensureSubjTag(c) {
   if (c.tagId && get('tags', c.tagId)) return c.tagId;
-  const g = all('tags').find(x => norm(x.name) === norm(c.subject)) || put('tags', { name: c.subject, color: PALETTE[all('tags').length % PALETTE.length], icon: 'book-open', order: Math.max(0, ...all('tags').map(x => x.order)) + 1 });
+  const g = all('tags').find(x => norm(x.name) === norm(c.subject)) || put('tags', { name: c.subject, color: PALETTE[all('tags').length % PALETTE.length], icon: TAGICON, order: Math.max(0, ...all('tags').map(x => x.order)) + 1 });
   all('classes').filter(x => norm(x.subject) === norm(c.subject)).forEach(x => upd('classes', x.id, { tagId: g.id })); return g.id;
 }
 function addHomework(id, d, text) {
@@ -4574,7 +4596,7 @@ function projectDlg(id) {
     }]] });
 }
 function tagDlg(id) {
-  const p = get('tags', id) || { name: '', icon: 'tag', color: PALETTE[all('tags').length % PALETTE.length] }, forTask = !id && ui.detail;
+  const p = get('tags', id) || { name: '', icon: TAGICON, color: PALETTE[all('tags').length % PALETTE.length] }, forTask = !id && ui.detail;
   dialog({ title: id ? 'Editează eticheta' : 'Etichetă nouă', body: `<label class="lab">Nume<input class="fld" name="n" maxlength="40" value="${esc(p.name)}"></label>${colorHtml(p.color)}${iconHtml(p.icon)}`, init: f => { colorInit(f); iconInit(f); f.n.focus(); },
     buttons: [['Renunță', '', () => {}], ['Salvează', 'pri', (f, d) => {
       const name = f.n.value.trim(), color = readHex(f); if (!name) return d.err('Scrie un nume.'); if (!color) return d.err('Codul HEX nu e valid (ex. #42a5f5).');
@@ -4642,7 +4664,7 @@ function quickAdd(day) {
     const val = { p: p?.name, d: o.planned && nice(o.planned) + (o.time ? ' ' + o.time : ''), u: o.due && nice(o.due), g: tg.length && (tg.length > 2 ? `${tg[0]} +${tg.length - 1}` : tg.join(', ')), r: o.priority && PR[o.priority][1], e: o.est && fmtMin(o.est), x: f.x.value && REP[f.x.value] };
     const st = $('.qst', f), L = st.scrollLeft; st.innerHTML = OP.map(([k, i, n]) => `<button type="button" class="qo ${val[k] ? 'on' : ''} ${k === 'r' && o.priority ? 'p' + o.priority : ''}" data-o="${k}" aria-expanded="${open === k}" aria-label="${n}${val[k] ? ': ' + esc(val[k]) : ''}" ${k === 'p' && p ? `style="--c:${p.color}"` : ''}>${ic(k === 'p' && p ? p.icon : i, 's')}<span>${esc(val[k] || n)}</span></button>`).join(''); st.scrollLeft = L;
     const w = f.q.value.slice(0, f.q.selectionStart).match(/(?:^|\s)([+#@])(\S*)$/); sug = []; si = -1;
-    if (w && !open) { const q = norm(w[2]); sug = w[1] === '@' ? ['azi', 'mâine', 'poimâine', ...DL.map(x => x.toLowerCase())].filter(x => norm(x).startsWith(q)).map(n => ['calendar-days', n, 'var(--muted)']) : all(w[1] === '+' ? 'projects' : 'tags').filter(x => !x.archived && x.name.split(/[\s_.-]+/).concat(x.name).some(z => norm(z).startsWith(q))).sort(byOrder).map(x => [x.icon || 'tag', x.name, x.color]); sug = sug.slice(0, 6).map(x => [...x, w[1], w[2].length + 1]); }
+    if (w && !open) { const q = norm(w[2]); sug = w[1] === '@' ? ['azi', 'mâine', 'poimâine', ...DL.map(x => x.toLowerCase())].filter(x => norm(x).startsWith(q)).map(n => ['calendar-days', n, 'var(--muted)']) : all(w[1] === '+' ? 'projects' : 'tags').filter(x => !x.archived && x.name.split(/[\s_.-]+/).concat(x.name).some(z => norm(z).startsWith(q))).sort(byOrder).map(x => [x.icon || TAGICON, x.name, x.color]); sug = sug.slice(0, 6).map(x => [...x, w[1], w[2].length + 1]); }
     ps(f);
   };
   const ps = f => { $('.sug', f).innerHTML = sug.map((x, i) => `<button type="button" data-s="${i}" class="${i === si ? 'on' : ''}" tabindex="-1"><span style="color:${x[2]}">${ic(x[0])}</span>${esc(x[1])}</button>`).join(''); };
@@ -4714,17 +4736,18 @@ async function copyJson() {
   try { await navigator.clipboard.writeText(s); toast('Datele au fost copiate. Pe celălalt dispozitiv: Importă, apoi lipește.'); }
   catch { dialog({ title: 'Copiază manual', body: `<textarea class="fld" name="x" readonly rows="9" style="width:100%">${esc(s)}</textarea>`, init: f => f.x.select(), buttons: [['Închide', '', () => {}]] }); }
 }
+let backTags = []; // etichetele brute din ultimul backup, pentru regula iconițelor
 let backDash = null; // layout-ul din „Azi” găsit în ultimul backup citit
 function parseBackup(txt) {
   let o; try { o = JSON.parse(txt); } catch { throw Error('Textul nu e un JSON valid.'); }
   if (!o || typeof o !== 'object' || !COLLS.every(c => o[c] === undefined || Array.isArray(o[c])) || !Array.isArray(o.tasks) || !Array.isArray(o.projects)) throw Error('Fișierul nu e un backup al acestui planner.');
   backDash = o.azi ? cleanDash(o.azi) : null;
-  return upgrade(rowsToDb(o), N(o.version, 1));
+  backTags = A(o.tags); return upgrade(rowsToDb(o), N(o.version, 1));
 }
 function importDlg() {
   let next = null;
   const chk = (f, d, txt) => { next = null; const i = $('.inf', f); i.textContent = ''; d.err(''); if (txt.trim()) try { next = parseBackup(txt); const n = c => [...next[c].values()].filter(r => !r.deletedAt).length; i.textContent = `Conține: ${pl(n('tasks'), 'task', 'task-uri')}, ${pl(n('projects'), 'proiect', 'proiecte')}, ${pl(n('habits'), 'obicei', 'obiceiuri')}, ${pl(n('sleep'), 'noapte', 'nopți')}, ${pl(n('classes'), 'lecție', 'lecții')} în orar, ${pl(n('journal'), 'intrare', 'intrări')} în jurnal, ${pl(n('events'), 'eveniment', 'evenimente')}.`; } catch (e) { d.err(e.message); } };
-  const run = merge => (f, d) => { if (!next) return d.err('Alege un fișier sau lipește textul unui backup.'); stopTimer(); ui.detail = null; ui.sf = null; let n; commit('import', () => { if (merge) n = mergeDb(next); else { replaceWith(next); if (backDash) { dash = backDash; lsSet(DKEY, dash); } } runRepeats(); }); route(); toast(merge ? `Date îmbinate: ${pl(n, 'element preluat', 'elemente preluate')}.` : 'Datele au fost restaurate.', { label: 'Anulează', fn: undo }, 12000); };
+  const run = merge => (f, d) => { if (!next) return d.err('Alege un fișier sau lipește textul unui backup.'); stopTimer(); ui.detail = null; ui.sf = null; let n; commit('import', () => { if (merge) { mergeLook(next, backTags); n = mergeDb(next); } else { replaceWith(next); if (backDash) { dash = backDash; lsSet(DKEY, dash); } } runRepeats(); }); route(); toast(merge ? `Date îmbinate: ${pl(n, 'element preluat', 'elemente preluate')}.` : 'Datele au fost restaurate.', { label: 'Anulează', fn: undo }, 12000); };
   dialog({ title: 'Importă date', body: `<label class="lab">Fișier backup<input type="file" class="fld" name="file" accept=".json,application/json"></label><label class="lab">sau lipește textul copiat<textarea class="fld" name="x" rows="4"></textarea></label><p class="inf" style="font-weight:600;margin-bottom:8px"></p><p class="hint"><b>Îmbină</b>: păstrează ce ai aici și adaugă din backup; la conflict rămâne varianta mai recentă.<br><b>Înlocuiește</b>: datele de aici devin exact cele din backup${Sync.on() ? ', iar schimbarea ajunge și pe celelalte dispozitive' : ''}.</p>`,
     init: (f, d) => { f.file.onchange = async () => { const x = f.file.files[0]; if (x) { f.x.value = ''; chk(f, d, await x.text()); } }; f.x.oninput = () => { f.file.value = ''; chk(f, d, f.x.value); }; },
     buttons: [['Înlocuiește', 'dng', run(false)], ['Îmbină', 'pri', run(true)]] });
@@ -4973,7 +4996,7 @@ function taskItems(id, at) {
   return [['panel-right', 'Deschide detaliile', () => showTask(id), null, { k: 'D' }], ['circle-check', 'Finalizează', () => ACT.done(id), null, { k: 'X' }], [run ? 'pause' : 'play', run ? 'Oprește timerul' : 'Pornește timerul', () => ACT.play(id), null, { k: 'Y' }], null,
     ['calendar-days', 'Planifică', () => dayItems(id, 'planned', at), null, { sub: 1 }], ['flag', 'Termen-limită', () => dayItems(id, 'due', at), null, { sub: 1 }], ['chevrons-up', 'Prioritate', pr],
     ['folder', 'Mută în proiect', () => [['inbox', 'Fără proiect', () => setTask('mutare task', id, { projectId: null }), null, { on: !t.projectId }], ...all('projects').filter(p => !p.archived).sort(byOrder).map(p => [p.icon, p.name, () => { setTask('mutare task', id, { projectId: p.id }); undoT(`Mutat în ${p.name}.`); }, p.color, { on: t.projectId === p.id }])], null, { sub: 1 }],
-    ['tag', 'Etichete', () => { const { ob, rest } = tagGroups(), l = [...rest.flatMap(z => z[1]), ...(ob ? [null, ...ob[1]] : [])], c = get('tasks', id).tagIds; return l.some(Boolean) ? l.map(g => g && [g.icon || 'tag', g.name, () => { const now = get('tasks', id).tagIds; setTask('etichete', id, { tagIds: now.includes(g.id) ? now.filter(x => x !== g.id) : [...now, g.id] }); }, g.color, { on: c.includes(g.id), keep: 1 }]) : [['plus', 'Etichetă nouă…', () => tagDlg()]]; }, null, { sub: 1 }], null,
+    ['tag', 'Etichete', () => { const { ob, rest } = tagGroups(), l = [...rest.flatMap(z => z[1]), ...(ob ? [null, ...ob[1]] : [])], c = get('tasks', id).tagIds; return l.some(Boolean) ? l.map(g => g && [tagIcon(g), g.name, () => { const now = get('tasks', id).tagIds; setTask('etichete', id, { tagIds: now.includes(g.id) ? now.filter(x => x !== g.id) : [...now, g.id] }); }, g.color, { on: c.includes(g.id), keep: 1 }]) : [['plus', 'Etichetă nouă…', () => tagDlg()]]; }, null, { sub: 1 }], null,
     ['list-plus', 'Adaugă subtask', () => subFor(id), null, { k: 'S' }], ['copy', 'Duplică', () => dupTask(id)], null, ['trash-2', 'Șterge', () => removeTask(id), null, { dng: 1, k: 'Del' }]];
 }
 function eventItems(id, at, d) {
