@@ -1,6 +1,6 @@
 /* Planner: service worker. Pagina se ia întâi din rețea (deci o versiune nouă apare imediat), iar fără internet din copia salvată.
    Nu atinge localStorage și nu interceptează alte adrese (Dropbox). Datele tale nu trec pe aici. */
-const CACHE = 'planner-2.0.1';
+const CACHE = 'planner-2.0.2';
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 /* un fișier lipsă nu blochează instalarea: fiecare se salvează separat */
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(f, { cache: 'no-cache' }).then(r => r.ok && c.put(f, r)).catch(() => {}))))); });
@@ -13,4 +13,16 @@ self.addEventListener('fetch', e => {
     e.waitUntil(net.catch(() => {})); return Promise.race([net.then(r => r.ok ? r : old), new Promise(r => setTimeout(() => r(old), 4000))]).catch(() => old);
   })());
   e.respondWith(caches.open(CACHE).then(async c => (await c.match(e.request, { ignoreSearch: true })) || fetch(e.request)));
+});
+/* Notificări: Chrome trezește service worker-ul când vrea el (periodicsync). Lista e scrisă de planner în cache-ul „notif-planner”; aici se arată doar ce a venit la rând și încă are rost. */
+const due = async () => {
+  const c = await caches.open('notif-planner'), rd = async (k, d) => { try { return await (await c.match(k)).json(); } catch { return d; } }, l = await rd('./__notif', []), f = await rd('./__fired', {}), now = Date.now();
+  if ((await self.clients.matchAll({ type: 'window' })).some(w => w.visibilityState === 'visible')) return; /* planner-ul e deschis și anunță singur */
+  for (const x of l) if (x.at <= now && now <= x.till && f[x.id] !== x.d) { f[x.id] = x.d; await self.registration.showNotification(x.t, { body: x.b, tag: 'planner-' + x.id, icon: './icon-192.png', data: { h: x.h } }); }
+  await c.put('./__fired', new Response(JSON.stringify(f)));
+};
+self.addEventListener('periodicsync', e => { if (e.tag === 'planner-notif') e.waitUntil(due()); });
+self.addEventListener('notificationclick', e => {
+  e.notification.close(); const h = e.notification.data?.h || 'azi';
+  e.waitUntil((async () => { const w = (await self.clients.matchAll({ type: 'window', includeUncontrolled: true }))[0]; if (w) { await w.focus().catch(() => {}); w.postMessage({ go: h }); } else await self.clients.openWindow('./#/' + h); })());
 });

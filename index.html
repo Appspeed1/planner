@@ -2,7 +2,7 @@
 <html lang="ro" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual">
 <title>Planner</title>
 <meta name="theme-color" content="#0c0c10">
 <meta name="color-scheme" content="dark light">
@@ -1093,6 +1093,42 @@ html,body{overflow:hidden;overscroll-behavior:none}#app,#app.has-detail,#app.rai
 @media (min-width:821px) and (max-height:520px){#side{gap:6px;padding:6px 0 6px 12px!important}#side .ri,#app.rail-x .ri{height:36px}#app:not(.rail-x) .ri .lb{display:none}.ri>.ic{top:9px}.rail-x .rail .ri>.ic{top:8px}#side .radd,#app.rail-x .radd{height:38px}.radd>.ic{top:9px}#side .rsys .ri,#app.rail-x .rsys .ri,#app:not(.rail-x) .rsys .ri{height:23px}.rsys .ri>.ic,.rail-x .rsys .ri>.ic{top:2px}}
 @container dc (max-width:230px){#dc-orar .clh{flex-wrap:wrap;row-gap:0}#dc-orar .clt{flex:1 1 0;min-width:0;overflow-wrap:break-word;hyphens:auto}#dc-orar .clh>:is(.time,.cn){display:none}#dc-orar .cls{padding-left:7px;padding-right:3px}#dc-orar .clh{gap:5px}}
 @media (min-width:821px) and (max-height:520px){.g12 .rgl{display:none}}
+
+/* ===== 2.0.2 ===== */
+#ver{position:fixed;left:7px;bottom:2px;z-index:3;font-size:9px;line-height:1.2;color:var(--text);opacity:.32;pointer-events:none;user-select:none}@media (max-width:820px){#ver{display:none}}
+/* câmpurile de task: neutru, ca rândul „Intrări”, nu albastru. O singură pereche de culori de schimbat */
+:root{--inp:#d5d7e0;--inp-ink:#14151b}:root[data-theme=light]{--inp:#3c3f4b;--inp-ink:#fff}
+dialog.qbar,input.ed,.addsub,.hw+.addsub{--accent:var(--inp);--on-accent:var(--inp-ink);--ctx:var(--inp);caret-color:var(--inp)}.qbar .ql:focus-within>.ic{color:var(--inp)}
+/* Obiceiuri: perioada mereu pe mijloc, cu lățime fixă, deci săgețile nu se mută între moduri */
+.hbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:18px}.hbar .seg{justify-self:start}.hbar>.chip{justify-self:start}.hnv{display:flex;align-items:center;gap:4px}.hnv .lbl{width:164px;text-align:center;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pxs.hsort .pxw,.cards.hsort .cal,.hsort header small{display:none}.hsort>:not([data-hid]){opacity:.3}.hsort>[data-hid]:not(.hlift){transition:transform .18s cubic-bezier(.25,.8,.3,1)}.hsort>.panel{padding-top:9px;padding-bottom:9px}.hsort>.panel header{margin:0!important}tr.hlift{display:table-row}
+@media (max-width:820px){
+  .hbar{grid-template-columns:minmax(56px,1fr) auto minmax(56px,1fr);gap:8px 4px;margin-bottom:14px}.hbar .seg{grid-column:1/-1;justify-self:stretch;display:flex}.hbar .seg button{flex:1;min-height:34px}.hnv{grid-column:2}.hbar>.chip{grid-column:3;justify-self:center}.hnv .lbl{width:150px}.hnv .ib{width:40px;height:40px}
+  .hbn{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .hab.wk{width:100%}.hab td.hn{position:relative;min-width:0;max-width:none;width:70px}.hab .hn .hnw>button:last-child,.hab .hn>button{padding:9px 4px;justify-content:center;min-height:44px}.hab .hn .hnw>button:last-child .ic,.hab .hn>button .ic{width:22px;height:22px}.hab .hn>button{padding-left:30px}
+  .hab .hn .hgr{width:30px;height:44px;margin:0}.hab th{font-size:10.5px}.wk .hc{width:min(34px,calc((calc(100vw / var(--z,1)) - 150px)/7 - 3px));height:min(34px,calc((calc(100vw / var(--z,1)) - 150px)/7 - 3px));margin:6px 1px}.stk{min-width:40px}
+  .hgr{opacity:.8}.hcard header .hgr,.pxc header>.hgr{width:38px;height:40px;margin:-6px 0 -6px -10px}.hcard header>button:not(.hgr),.pxc header>button:not(.hgr){flex:none;min-width:44px;min-height:40px;position:relative}.pxc header small,.hcard header small{flex:1}.pxc header{flex-wrap:nowrap}.hcard header .ic,.pxc header .ic{flex:none}
+  .wrap>.chips .chip{min-height:38px;min-width:44px;justify-content:center;position:relative}
+  .sch.edit .sc .fld,.sch.edit .per .fld{font-size:16px}.sch.edit .per .fld{height:27px;padding:2px 4px}
+}
+/* Azi pe lățimi mici: fiecare chenar își ascunde întâi ce e secundar */
+@container dc (max-width:230px){
+  .int{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 6px;align-items:center}.int>div:first-child{display:contents}.idt{font-size:clamp(20px,17cqw,27px)}.int>.rng{grid-column:2;grid-row:1;width:auto}.rgw{width:46px;height:46px}.rgw b{font-size:12px}.rgl,.iwb,.iws{display:none}.int>div:first-child>span,.int .iq{grid-column:1/-1;margin:0}.int>div span{font-size:13px}.iq{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+  #dc-cal .cbl{display:none}#dc-cal .cb{gap:0}.dc .mcal{max-height:none}.dc .mcal .mh b{font-size:12px;white-space:nowrap}.dc .mcal .mh .ib{width:24px;height:26px}.dc .md{font-size:11.5px}.dc .mw{gap:0;padding:0}.dc .mw:not(.mwh){max-height:27px}.dc .md i{width:4px;height:4px;margin-left:-2px}.dc .mwh span{font-size:10px}
+  .dc .hn1{gap:6px}.dc .rst{font-size:0;width:7px;height:7px;border-radius:50%;background:var(--amber);flex:none;padding:0}
+}
+.gm>.dc{padding:12px}.gm .dc .md{height:100%}.gm .dc .mcal{max-height:none}.gm #dc-cal .cbl{flex:0 1 auto;max-height:96px}
+/* Setări */
+.setv{max-width:720px;display:grid;gap:14px;padding-bottom:20px}.setv .panel{border-radius:14px;padding:18px}.setv h2{display:flex;align-items:center;gap:9px;font-size:15px;margin-bottom:14px}.setv h2 .ic{color:var(--muted)}.setv .srow:last-child{margin-bottom:0}.setv .srow select{width:auto;min-width:150px}.setv .sauto{margin:4px 0 0}.setv .err{color:var(--red);font-size:13px}.setv .err:empty{display:none}.setv .btns{display:flex;flex-wrap:wrap;gap:8px}.setv .seg button{padding:6px 11px}.sver{color:var(--muted);font-variant-numeric:tabular-nums}.sver b{color:var(--text);font-weight:650}
+.swt{flex:none;width:44px;height:26px;border-radius:13px;background:var(--line2);position:relative;transition:background-color .16s}.swt i{position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .16s cubic-bezier(.2,.7,.3,1)}.swt.on{background:var(--accent)}.swt.on i{transform:translateX(18px)}.swt::after{content:'';position:absolute;inset:-9px -6px}
+.nst{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--muted);margin-bottom:10px}.nst .ic{margin-top:2px;color:var(--green)}.nst.bad .ic{color:var(--amber)}.nst.bad{color:var(--text)}.nst span{flex:1}
+.ntl{margin-top:12px}.ntr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.ntr:last-child{padding-bottom:0}.nti{color:var(--muted)}.ntr.off .nti,.ntr.off b{opacity:.6}.ntt b{display:block;font-weight:600}.ntt small{color:var(--muted);font-size:12.5px}.ntc{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:9px;align-items:center}.ntc .fld{width:auto;min-height:36px}.ntc .btn{min-height:36px;padding:5px 12px}.ntm{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}.ntm .fld{width:74px}.ntr>.hint{grid-column:2/-1;margin-top:6px}
+.dz{border-color:color-mix(in srgb,var(--red) 28%,var(--line))}.dz h2 .ic{color:var(--red)!important}
+.btn.wipeb{background:#5a0d0d;border-color:#7d1a1a;color:#ffe3e0}.btn.wipeb:hover{background:#6d1212}.err.okk{color:var(--green)}
+@media (max-width:820px){.setv .panel{padding:16px 14px}.setv .srow>.seg,.setv .srow>select{width:100%}.setv .srow>.seg button{flex:1;min-height:36px}.setv .srow>.seg{display:flex}.sczr{width:100%}.ntc select{flex:1 1 170px}}
+.iwb i{font-style:normal;color:var(--muted)}
+@container dc (max-width:300px){.iwb{white-space:normal}}.gm .dc .mcal{flex:1 0 182px}.gm #dc-cal .cbl{min-height:0;overflow:hidden}
+.ntc .fld.tm{width:78px;text-align:center;font-weight:600}
 .hide{display:none}
 </style>
 </head>
@@ -1102,6 +1138,7 @@ html,body{overflow:hidden;overscroll-behavior:none}#app,#app.has-detail,#app.rai
   <main id="main"><button id="syncB" type="button" data-act="syncNow" data-st="off" aria-label="Sincronizare"></button><div id="warn" role="alert" hidden></div><div id="top"></div><div id="filters" hidden></div><div id="scroll"></div><div id="bottom"></div></main>
   <aside id="detail" aria-label="Detalii task" hidden></aside>
   <div id="shade"></div>
+  <div id="ver" aria-hidden="true"></div>
 </div>
 <div id="focus" role="dialog" aria-label="Mod focus" hidden></div>
 <div id="ghosts" aria-hidden="true"></div>
@@ -1168,6 +1205,7 @@ const ICONS = {
   "bed-single": "<path d=\"M3 20v-8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8\"/> <path d=\"M5 10V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4\"/> <path d=\"M3 18h18\"/>",
   "beef": "<path d=\"M16.4 13.7A6.5 6.5 0 1 0 6.28 6.6c-1.1 3.13-.78 3.9-3.18 6.08A3 3 0 0 0 5 18c4 0 8.4-1.8 11.4-4.3\"/> <path d=\"m18.5 6 1.754 3.5a6.48 6.48 0 0 1-1.854 8.2C15.4 20.2 11 22 7 22a3 3 0 0 1-2.68-1.66L2.4 16.5\"/> <circle cx=\"12.5\" cy=\"8.5\" r=\"2.5\"/>",
   "bell": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/>",
+  "bell-off": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/> <path d=\"M17 17H4a1 1 0 0 1-.74-1.673C4.59 13.956 6 12.499 6 8a6 6 0 0 1 .258-1.742\"/> <path d=\"m2 2 20 20\"/> <path d=\"M8.668 3.01A6 6 0 0 1 18 8c0 2.687.77 4.653 1.707 6.05\"/>",
   "bell-ring": "<path d=\"M10.268 21a2 2 0 0 0 3.464 0\"/> <path d=\"M22 8c0-2.3-.8-4.3-2-6\"/> <path d=\"M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326\"/> <path d=\"M4 2C2.8 3.7 2 5.7 2 8\"/>",
   "biceps-flexed": "<path d=\"M12.409 13.017A5 5 0 0 1 22 15c0 3.866-4 7-9 7-4.077 0-8.153-.82-10.371-2.462-.426-.316-.631-.832-.62-1.362C2.118 12.723 2.627 2 10 2a3 3 0 0 1 3 3 2 2 0 0 1-2 2c-1.105 0-1.64-.444-2-1\"/> <path d=\"M15 14a5 5 0 0 0-7.584 2\"/> <path d=\"M9.964 6.825C8.019 7.977 9.5 13 8 15\"/>",
   "big-wave": "<path d=\"M2 14c.6.5 1.2 1 2.5 1 .633 0 1.106-.128 1.5-.32\"/> <path d=\"M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1\"/> <path d=\"M2 7.383C4.583 5.313 6.397 3 10 3c1.984 0 3.63 1.083 3.946 2.504.06.27-.17.496-.446.496a1 1 0 1 0 0 9c3 0 3-2 6-2 1.3 0 1.9.5 2.5 1\"/>",
@@ -1861,7 +1899,7 @@ const ICONS = {
   "tablet": "<rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\" ry=\"2\"/> <line x1=\"12\" x2=\"12.01\" y1=\"18\" y2=\"18\"/>",
   "tablet-smartphone": "<path d=\"M5 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-4.4\"/> <path d=\"M7 18h.01\"/> <rect x=\"3\" y=\"8\" width=\"8\" height=\"14\" rx=\"2\"/>",
   "tablets": "<circle cx=\"7\" cy=\"7\" r=\"5\"/> <circle cx=\"17\" cy=\"17\" r=\"5\"/> <path d=\"M12 17h10\"/> <path d=\"m3.46 10.54 7.08-7.08\"/>",
-  "tag": "<path d=\"M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z\"/> <circle cx=\"7.5\" cy=\"7.5\" r=\".5\" fill=\"currentColor\"/>",
+  "tag": "<path d=\"M5 6h10.6a2 2 0 0 1 1.6.8L21 12l-3.8 5.2a2 2 0 0 1-1.6.8H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z\"/>",
   "tags": "<path d=\"M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1z\"/> <path d=\"M2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193\"/> <circle cx=\"10.5\" cy=\"6.5\" r=\".5\" fill=\"currentColor\"/>",
   "tally-5": "<path d=\"M4 4v16\"/> <path d=\"M9 4v16\"/> <path d=\"M14 4v16\"/> <path d=\"M19 4v16\"/> <path d=\"M22 6 2 18\"/>",
   "target": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <circle cx=\"12\" cy=\"12\" r=\"6\"/> <circle cx=\"12\" cy=\"12\" r=\"2\"/>",
@@ -1910,6 +1948,7 @@ const ICONS = {
   "trending-down": "<path d=\"M16 17h6v-6\"/> <path d=\"m22 17-8.5-8.5-5 5L2 7\"/>",
   "trending-up": "<path d=\"M16 7h6v6\"/> <path d=\"m22 7-8.5 8.5-5-5L2 17\"/>",
   "triangle": "<path d=\"M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z\"/>",
+  "triangle-alert": "<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/> <path d=\"M12 9v4\"/> <path d=\"M12 17h.01\"/>",
   "triangle-right": "<path d=\"M22 18a2 2 0 0 1-2 2H3c-1.1 0-1.3-.6-.4-1.3L20.4 4.3c.9-.7 1.6-.4 1.6.7Z\"/>",
   "trophy": "<path d=\"M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2\"/> <path d=\"M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2\"/> <path d=\"M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3\"/> <path d=\"M4 22h16\"/> <path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/> <path d=\"M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3\"/>",
   "truck": "<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M15 18H9\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>",
@@ -2976,7 +3015,7 @@ const DL = ['Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă', 'Dumini
 const MO = ['ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.', 'iul.', 'aug.', 'sept.', 'oct.', 'nov.', 'dec.'];
 const ML = ['Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie', 'Iulie', 'August', 'Septembrie', 'Octombrie', 'Noiembrie', 'Decembrie'];
 const ddmm = s => s.slice(8) + '.' + s.slice(5, 7);
-const nice = s => { const t = today(); return s === t ? 'azi' : s === addDays(t, 1) ? 'mâine' : s === addDays(t, -1) ? 'ieri' : `${D3[dow(s)]} ${ddmm(s)}${s.slice(0, 4) !== t.slice(0, 4) ? '.' + s.slice(0, 4) : ''}`; };
+const nice = s => { const t = today(); return s === t ? T('azi') : s === addDays(t, 1) ? T('mâine') : s === addDays(t, -1) ? T('ieri') : `${D3[dow(s)]} ${ddmm(s)}${s.slice(0, 4) !== t.slice(0, 4) ? '.' + s.slice(0, 4) : ''}`; };
 const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
 const toHM = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return p2(Math.floor(m / 60)) + ':' + p2(m % 60); };
 const nowHM = () => { const d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
@@ -3005,9 +3044,10 @@ function parseDur(t) {
    pentru import și cloud: câștigă rândul cu updatedAt mai mare.
    ===================================================================== */
 /* VERSIUNI. Fiecare livrare crește ultima cifră: 2.0.1 → 2.0.2 → 2.0.3 … Se schimbă doar APP, de aici:
-   `python3 build.py next` o crește singur și pune aceeași versiune în numele cache-ului din sw.js.
+   BUILD = data creării versiunii, afișată în Setări și schimbată la fiecare livrare.
+   `python3 build.py next` le schimbă pe amândouă singur și pune aceeași versiune în numele cache-ului din sw.js.
    SCHEMA e separată: crește numai când se schimbă formatul datelor, împreună cu un pas în upgrade(). */
-const KEY = 'planner.v1', UIKEY = 'planner.ui', TIMERKEY = 'planner.timer', SCHEMA = 5, APP = '2.0.1';
+const KEY = 'planner.v1', UIKEY = 'planner.ui', TIMERKEY = 'planner.timer', SCHEMA = 5, APP = '2.0.2', BUILD = '27.12.2026';
 const PALETTE = ['#ef5350', '#ff7043', '#ef8e19', '#e6c229', '#9ccc65', '#22c55e', '#26a69a', '#22b8cf', '#42a5f5', '#6f86f0', '#a78bfa', '#ec6ead', '#a1887f', '#90a4ae'];
 
 const S = (v, d = '') => typeof v === 'string' ? v : d;
@@ -3020,6 +3060,7 @@ const doneMs = r => { const v = N(r.doneAt) || Date.parse(r.completedAt) || Date
 /* regula unui obicei: zile din săptămână sau „o dată la 2 zile” de la o dată de start */
 const habRule = r => ({ freq: r.freq === 'alt' && isDate(r.start) ? 'alt' : 'days', days: days7(r.days).length ? days7(r.days) : [0, 1, 2, 3, 4, 5, 6], start: Dn(r.start) });
 /* Iconița unei etichete. Regula, aceeași pentru etichete și materii: cea aleasă de tine rămâne; dacă lipsește sau nu există, se arată TAGICON.
+   Desenul ei e ICONS.tag (fișierul tagicon.svg, eticheta orizontală din Super Productivity): schimbat acolo, apare peste tot, fără să atingă datele.
    Se citește mereu prin tagIcon(), deci o iconiță implicită nouă se schimbă doar aici, fără să atingă datele. */
 const TAGICON = 'tag', tagIcon = g => ICONS[g?.icon] ? g.icon : TAGICON;
 /* Import cu „Îmbină”, doar pentru aspectul etichetelor (iconiță, culoare); restul rândului urmează regula obișnuită:
@@ -3397,7 +3438,7 @@ function reorder(id, targetId, after) {
 function parseDay(w) {
   const t = today(), n = norm(w); let m;
   if (n === 'azi') return t; if (n === 'maine') return addDays(t, 1); if (n === 'poimaine') return addDays(t, 2);
-  if (n.length >= 3) { const i = DL.findIndex(d => norm(d).startsWith(n)); if (i >= 0) return addDays(t, ((i - dow(t) + 6) % 7) + 1); }
+  if (n.length >= 3) { const i = DLP.findIndex(d => norm(d).startsWith(n)); if (i >= 0) return addDays(t, ((i - dow(t) + 6) % 7) + 1); }
   if ((m = w.match(/^(\d{1,2})[./](\d{1,2})(?:[./](\d{4}))?\.?$/))) {
     const mk = y => `${y}-${p2(m[2])}-${p2(m[1])}`; let s = mk(m[3] || t.slice(0, 4));
     if (!isDate(s)) return null; if (!m[3] && s < t) s = mk(+t.slice(0, 4) + 1); return isDate(s) ? s : null;
@@ -3420,6 +3461,38 @@ function parseQuick(text) {
   }
   o.title = keep.join(' '); return o;
 }
+
+/* =====================================================================
+   2b. LIMBA
+   Cheia e chiar textul românesc: T('Setări') → traducerea din limba aleasă sau, dacă lipsește, textul românesc. Deci o traducere
+   incompletă nu strică nimic. O limbă nouă = o intrare în LANGS: { name, part, D3, DL, MO, ML, t: { 'text românesc': 'traducere' } }.
+   Alegerea stă în planner.ui (`lang`), pe fiecare dispozitiv. Datele scrise de tine nu se traduc.
+   ===================================================================== */
+const LANGS = {
+  ro: { name: 'Română', D3: [...D3], DL: [...DL], MO: [...MO], ML: [...ML], t: {} },
+  en: {
+    name: 'English', part: true, D3: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], DL: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    MO: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], ML: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+    t: {
+      'Azi': 'Today', 'Task-uri': 'Tasks', 'Planificator': 'Planner', 'Plan': 'Plan', 'Orar': 'Timetable', 'Obiceiuri': 'Habits', 'Somn': 'Sleep', 'Jurnal': 'Journal', 'Intrări': 'Inbox', 'Arhivă': 'Archive', 'Evenimente': 'Events', 'Setări': 'Settings', 'Scurtături': 'Shortcuts', 'Adaugă': 'Add', 'Restrânge': 'Collapse', 'azi': 'today', 'mâine': 'tomorrow', 'ieri': 'yesterday',
+      'Săptămână': 'Week', 'Lună': 'Month', 'An': 'Year', 'Înapoi': 'Back', 'Înainte': 'Forward', 'Renunță': 'Cancel', 'Închide': 'Close', 'Adaugă un obicei nou': 'Add a new habit',
+      'Aspect': 'Appearance', 'Limbă': 'Language', 'Limba aplicației': 'App language', 'Traducere parțială: meniul, Setările și notificările. Restul rămâne în română.': 'Partial translation: menu, Settings and notifications. The rest stays in Romanian.', 'Temă': 'Theme', 'Întunecată': 'Dark', 'Luminoasă': 'Light', 'Mărimea paginii': 'Page size', 'Doar pe acest dispozitiv': 'Only on this device', 'Mai mică': 'Smaller', 'Mai mare': 'Larger',
+      'Obiective': 'Goals', 'Țintă de somn': 'Sleep goal', 'Timp disponibil pe zi': 'Time available per day', 'Modificările se aplică și se salvează imediat.': 'Changes apply and save immediately.', 'Ținta de somn: între 1h și 15h, de exemplu 7h 30m.': 'Sleep goal: between 1h and 15h, for example 7h 30m.', 'Timp disponibil: de exemplu 3h.': 'Time available: for example 3h.',
+      'Date și sincronizare': 'Data and sync', 'Datele se salvează aici și, criptat, în Dropbox.': 'Your data is saved here and, encrypted, in Dropbox.', 'Totul e salvat doar în acest browser.': 'Everything is saved only in this browser.', 'Ultimul backup:': 'Last backup:', 'Nu ai făcut încă niciun backup.': 'You have not made a backup yet.', 'Sincronizare': 'Sync', 'Exportă JSON': 'Export JSON', 'Copiază': 'Copy', 'Importă': 'Import',
+      'Aplicație': 'App', 'Se deschide separat de browser, cu aceleași date': 'Opens separately from the browser, with the same data', 'Instalează': 'Install', 'Versiunea': 'Version', 'creată la': 'created on',
+      'Zonă periculoasă': 'Danger zone', 'Șterge tot': 'Delete everything', 'Task-urile, obiceiurile, somnul, jurnalul și orarul revin la starea inițială.': 'Tasks, habits, sleep, journal and timetable return to the initial state.', 'Ștergi toate datele?': 'Delete all data?', 'Sincronizarea e activă, deci se șterg și de pe celelalte dispozitive.': 'Sync is on, so they are also deleted from your other devices.', 'Continuă': 'Continue', 'Vrei întâi un backup?': 'Do you want a backup first?', 'După ștergere, doar un backup JSON mai poate aduce datele înapoi.': 'After deletion, only a JSON backup can bring the data back.', 'Descarcă backup JSON': 'Download JSON backup', 'Backup descărcat. Acum poți șterge.': 'Backup downloaded. You can delete now.', 'Șterge definitiv': 'Delete permanently', 'Datele au fost șterse.': 'The data was deleted.', 'Anulează': 'Undo',
+      'Notificări': 'Notifications', 'Pe acest dispozitiv': 'On this device', 'Pornite. Sistemul permite notificările.': 'On. The system allows notifications.', 'Oprite.': 'Off.', 'Browserul de aici nu are notificări. Memento-urile apar doar în planner, cât e deschis. Pe iPhone, adaugă întâi planner-ul pe ecranul principal.': 'This browser has no notifications. Reminders appear only inside the planner while it is open. On iPhone, add the planner to the Home Screen first.', 'Blocate de browser sau de telefon. Memento-urile apar doar în planner, cât e deschis. Ca să le permiți: ține apăsat pe iconița Planner → Informații aplicație → Notificări sau, în Chrome, Setări site → Notificări.': 'Blocked by the browser or the phone. Reminders appear only inside the planner while it is open. To allow them: long-press the Planner icon → App info → Notifications or, in Chrome, Site settings → Notifications.', 'Trebuie permisiunea sistemului.': 'System permission is needed.', 'Permite': 'Allow',
+      'La ora exactă vin cât planner-ul e deschis sau abia trimis în fundal. Dacă Android l-a oprit, memento-ul apare când îl redeschizi.': 'They arrive on time while the planner is open or was just sent to the background. If Android has stopped it, the reminder appears when you reopen it.', 'În plus, Chrome verifică singur în fundal, de obicei cel mult de 1–2 ori pe zi, la ore alese de el.': 'In addition, Chrome checks in the background by itself, usually at most once or twice a day, at times it chooses.',
+      'Ora de culcare': 'Bedtime', 'Seara, când e timpul să te pregătești de somn': 'In the evening, when it is time to get ready for bed', 'Completează somnul': 'Log your sleep', 'Dimineața, doar dacă noaptea nu e trecută': 'In the morning, only if last night is not logged', 'Obiceiuri nebifate': 'Unchecked habits', 'Înainte să se termine ziua': 'Before the day ends', 'Toate cele nebifate': 'All unchecked', 'Doar cele în pericol': 'Only those at risk', 'În pericol = restante (de exemplu un obicei la 2 zile, amânat ieri) sau cu seria care se pierde azi.': 'At risk = overdue (for example an every-2-days habit put off yesterday) or with a streak that ends today.', 'Task-uri și termene': 'Tasks and deadlines', 'Cele de azi, rămase deschise': 'Those for today, still open', 'Azi și restante': 'Today and overdue', 'Doar cele de azi': 'Only today', 'Începutul orelor': 'Start of classes', 'Înaintea primei lecții din zi': 'Before the first class of the day', 'min înainte': 'min before', 'Ghiozdanul': 'School bag', 'Seara, cu lecțiile de a doua zi': 'In the evening, with the next day’s classes', 'Doar la eroare, cel mult una la 6 ore': 'Only on errors, at most one every 6 hours', 'Testează': 'Test', 'Ora': 'Time', 'Regula': 'Rule',
+      'E timpul de somn': 'Time for bed', 'Ținta ta:': 'Your goal:', 'Cât ai dormit?': 'How long did you sleep?', 'Trece somnul de azi-noapte, durează 5 secunde.': 'Log last night’s sleep, it takes 5 seconds.', 'Obiceiuri de bifat azi': 'Habits to check today', 'restant': 'overdue', 'seria se pierde azi': 'streak ends today', 'Task-uri pentru azi': 'Tasks for today', 'restante': 'overdue', 'Prima lecție:': 'First class:', 'Pregătește ghiozdanul': 'Pack your school bag', 'Mâine:': 'Tomorrow:', 'Sincronizarea nu merge': 'Sync is not working', 'Acesta e un test. Acum nu ai nimic de amintit aici.': 'This is a test. There is nothing to remind you of right now.', 'Test trimis.': 'Test sent.', 'Test în planner: notificările de sistem nu sunt permise.': 'Test inside the planner: system notifications are not allowed.', 'Scrie ora ca 21:30.': 'Write the time like 21:30.', 'Deschide planner-ul ca să bifezi ce a mai rămas.': 'Open the planner to check what is left.', 'Deschide planner-ul ca să vezi ce ai de făcut.': 'Open the planner to see what you have to do.'
+    }
+  }
+};
+const DLP = [...DL]; /* numele românești ale zilelor, pentru scrierea rapidă („luni”, „@marți”), indiferent de limbă */
+let lang = 'ro';
+const T = s => LANGS[lang].t[s] ?? s;
+/* listele de zile și luni sunt folosite peste tot, deci se schimbă conținutul lor, nu lista */
+function setLang(l) { lang = LANGS[l] ? l : 'ro'; for (const [a, k] of [[D3, 'D3'], [DL, 'DL'], [MO, 'MO'], [ML, 'ML']]) a.splice(0, a.length, ...LANGS[lang][k]); document.documentElement.lang = lang; }
 
 /* =====================================================================
    3b. SINCRONIZARE PRIN DROPBOX (opțională)
@@ -3505,7 +3578,7 @@ const Sync = {
         this.c.rev = rev; this.c.salt = b64(salt); if (this.ed === mark) this.c.dirty = 0; else this.again = true; ok = true; break;
       }
       this.c.last = Date.now(); this.save(); this.fails = 0; return true;
-    } catch (e) { this.err = e instanceof TypeError ? 'Nu am putut ajunge la Dropbox. Reîncerc automat.' : e.message; this.fails++; return ok = false; }
+    } catch (e) { this.err = e instanceof TypeError ? 'Nu am putut ajunge la Dropbox. Reîncerc automat.' : e.message; this.fails++; Notif.syncErr(this.err, this.fails, e instanceof TypeError); return ok = false; }
     finally { this.busy = false; this.seen = Date.now(); if (man) this.paint(); else this.end(); if (this.again) { this.again = false; if (ok) this.schedule(1000); } this.next(); }
   },
   state() { return !this.on() ? 'off' : (this.busy && this.show) || this.hold ? 'busy' : this.err ? 'err' : navigator.onLine === false ? 'wait' : this.c.dirty ? 'dirty' : 'ok'; },
@@ -3542,18 +3615,18 @@ for (const n of ['pointerdown', 'keydown']) addEventListener(n, () => { const wa
    ===================================================================== */
 const VIEWS = {
   azi: ['Azi', 'sun'], intrari: ['Intrări', 'inbox'], planificator: ['Planificator', 'calendar-days'], lucru: ['Azi', 'list-checks'], orar: ['Orar', 'calendar-clock'],
-  obiceiuri: ['Obiceiuri', 'heart'], somn: ['Somn', 'moon'], jurnal: ['Jurnal', 'notebook-pen'], arhiva: ['Arhivă', 'archive'], evenimente: ['Evenimente', 'flag']
+  obiceiuri: ['Obiceiuri', 'heart'], somn: ['Somn', 'moon'], jurnal: ['Jurnal', 'notebook-pen'], arhiva: ['Arhivă', 'archive'], evenimente: ['Evenimente', 'flag'], setari: ['Setări', 'settings']
 };
 const NOF = () => ({ q: '', project: '', tag: '', status: '', prio: '', sort: '', range: '', from: '', to: '' });
-const ui = Object.assign({ railX: false, hub: 'lucru', hubHide: false, scale: 100, foldL: false, foldP: false, foldT: false, foldU: false, doneOpen: false, repOpen: true, jLines: true, planMode: 'week', fold: {}, habMode: 'week', chartN: 7, collapsed: {}, lastExport: null }, lsGet(UIKEY, {}), {
+const ui = Object.assign({ lang: 'ro', railX: false, hub: 'lucru', hubHide: false, scale: 100, foldL: false, foldP: false, foldT: false, foldU: false, doneOpen: false, repOpen: true, jLines: true, planMode: 'week', fold: {}, habMode: 'week', chartN: 7, collapsed: {}, lastExport: null }, lsGet(UIKEY, {}), {
   view: 'azi', id: null, sel: null, detail: null, edit: null, addSub: null, showF: false, f: NOF(), planFrom: null, pop: null, habSel: null, habRef: null, ttRef: null, ttDay: null, ttEdit: false, hw: null, cd: null, cm: null, jd: null, jm: null, jq: '', hubOpen: false, cust: false, evOld: false, arcN: 150, nf: null, focus: null, sf: null
 });
 if (ui.hub === 'toate') ui.hub = 'lucru'; if (ui.planMode === 'fit') ui.planMode = 'week'; /* preferințe din versiunile vechi */
-const saveUi = () => { const { scale, jLines, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport } = ui; lsSet(UIKEY, { scale, jLines, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport }); };
+const saveUi = () => { const { lang, scale, jLines, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport } = ui; lsSet(UIKEY, { lang, scale, jLines, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport }); };
 
 function go(view, id = null) { const h = '#/' + view + (id ? '/' + encodeURIComponent(id) : ''); if (location.hash === h) route(); else location.hash = h; }
 function route() {
-  flushJ();
+  flushJ(); if (typing()) document.activeElement.blur();
   const [, v0, id] = location.hash.split('/'), v = v0 === 'toate' ? 'lucru' : v0, rid = id ? decodeURIComponent(id) : null;
   const ok = VIEWS[v] || (v === 'proiect' && get('projects', rid)) || (v === 'eticheta' && get('tags', rid));
   const nv = ok ? v : 'azi', ni = ok && !VIEWS[v] ? rid : null;
@@ -3564,12 +3637,17 @@ function route() {
 
 /* Redesenarea se amână cât timp butonul mouse-ului e apăsat; altfel blur → render ar înghiți click-ul următor. */
 let pdown = false, queued = false, painting = false;
-function render() { if (queued) return; queued = true; if (!pdown && !hold) requestAnimationFrame(paint); }
+/* Cât scrii în Orar (Editează) sau în Setări, pagina nu se redesenează: înlocuirea câmpului închidea și redeschidea tastatura pe telefon.
+   Redesenarea așteaptă până ieși din câmpuri. */
+const typing = () => { const a = document.activeElement; return !!a?.matches?.('input,select,textarea') && !!a.closest('.sch.edit,.setv,.g3'); };
+let idle = false, skipFlip = false;
+document.addEventListener('focusout', () => setTimeout(() => { if (idle && !typing()) { idle = false; render(); } }, 60));
+function render() { if (typing()) { idle = true; return; } if (queued) return; queued = true; if (!pdown && !hold) requestAnimationFrame(paint); }
 addEventListener('pointerdown', () => { pdown = true; }, true);
 for (const e of ['pointerup', 'pointercancel', 'dragend']) addEventListener(e, () => { pdown = false; if (queued) setTimeout(paint, 0); }, true);
 
 /* Înlocuirea DOM-ului declanșează focusout pe câmpul scos; `painting` îl deosebește de ieșirea reală din câmp. */
-function paint() { if (!queued || pdown || hold) return; queued = false; painting = true; try { draw(); } finally { painting = false; } }
+function paint() { if (!queued || pdown || hold) return; if (typing()) { queued = false; idle = true; return; } queued = false; painting = true; try { draw(); } finally { painting = false; } }
 function draw() {
   memo.clear();
   if ((ui.view === 'proiect' && !get('projects', ui.id)) || (ui.view === 'eticheta' && !get('tags', ui.id))) { ui.view = ui.hub = 'lucru'; ui.id = null; try { history.replaceState(null, '', '#/lucru'); } catch {} }
@@ -3577,7 +3655,7 @@ function draw() {
   const act = !fid && a?.dataset?.act ? [a.dataset.act, a.dataset.id, a.dataset.d] : null;
   document.documentElement.dataset.theme = cfg().theme;
   const S0 = $('#scroll'), sx = new Map($$('[data-sx]', S0).map(e => [e.dataset.sx, e.scrollLeft])), sy = new Map($$('[data-sy]', S0).map(e => [e.dataset.sy, e.scrollTop])), left = S0.scrollLeft;
-  const old = entering ? null : rects(), D = $('#detail'), hadD = !D.hidden && !D.classList.contains('out');
+  const old = entering || skipFlip ? null : rects(), D = $('#detail'), hadD = !D.hidden && !D.classList.contains('out');
   $('#app').classList.toggle('rail-x', ui.railX); paintRail(); $('#top').innerHTML = topHtml(); const ar = ui.view === 'arhiva'; $('#filters').innerHTML = ar ? filterHtml() : ''; $('#filters').hidden = !ar; S0.classList.toggle('fit', ui.view === 'azi'); S0.classList.toggle('pfit', ui.view === 'planificator'); $('#app').style.setProperty('--ctx', ctxColor());
   S0.innerHTML = viewHtml(); $('#bottom').innerHTML = bottomHtml();
   S0.scrollLeft = left; $$('[data-sx]', S0).forEach(e => { if (sx.has(e.dataset.sx)) e.scrollLeft = sx.get(e.dataset.sx); });
@@ -3589,7 +3667,7 @@ function draw() {
   paintFocus(); drawPop();
   runFolds(); S0.classList.remove('enter', 'part'); $('#top').classList.remove('enter');
   if (entering === 'part') { replay(S0, 'part'); scrollHome(S0); } else if (entering) { replay(S0, 'enter'); replay($('#top'), 'enter'); scrollHome(S0); } else flip(old);
-  entering = false;
+  entering = skipFlip = false;
   for (const [q, c] of fx.splice(0)) $$(q).forEach(e => e.classList.add(c));
   document.title = (timer && get('tasks', timer.id) ? '▶ ' + get('tasks', timer.id).title + ' · ' : '') + 'Planner';
   if (ui.edit) { const e = $('input.ed'); if (e && document.activeElement !== e) { e.focus(); e.select(); } }
@@ -3650,9 +3728,9 @@ const railOn = v => v === 'hub' ? inHub() : v === 'planificator' ? ui.view === v
 const goRail = v => v === 'hub' ? ACT.hub() : go(v);
 function sideHtml() {
   const open = openTasks().filter(t => !projHidden(t)), C = { azi: open.filter(inToday).length, hub: open.length };
-  const it = (v, n, i, k, act) => `<button class="ri ${!act && railOn(v) ? 'on' : ''}" data-act="${act || 'rail'}" data-id="${v}" ${!act && railOn(v) ? 'aria-current="page"' : ''} title="${n}${k ? ` (${k})` : ''}" aria-label="${n}">${ic(i)}<span class="lb" aria-hidden="true">${v === 'planificator' ? 'Plan' : n}</span><span class="lt">${n}</span>${C[v] ? `<em aria-label="${pl(C[v], 'task', 'task-uri')}">${C[v]}</em>` : ''}</button>`;
-  return `<button class="radd" data-act="addMenu" title="Adaugă task (N) sau eveniment (E)" aria-label="Adaugă">${ic('plus')}<span class="lt">Adaugă</span></button><div class="rail"><div class="rmain"><i class="rind"></i>${RAIL.map(([v, n, i], k) => it(v, n, i, k + 1)).join('')}</div></div>
-  <div class="rsys"><button class="ri" data-act="settings" title="Setări și backup" aria-label="Setări și backup">${ic('settings')}<span class="lt">Setări și backup</span></button>${it('arhiva', 'Arhivă', 'archive', 8)}<button class="ri" data-act="help" title="Scurtături (?)" aria-label="Scurtături">${ic('keyboard')}<span class="lt">Scurtături</span></button><button class="ri rx" data-act="side" title="Extinde bara (B)" aria-label="Extinde bara">${ic('chevron-right')}<span class="lt">Restrânge</span></button></div>`;
+  const it = (v, n, i, k, act) => `<button class="ri ${!act && railOn(v) ? 'on' : ''}" data-act="${act || 'rail'}" data-id="${v}" ${!act && railOn(v) ? 'aria-current="page"' : ''} title="${T(n)}${k ? ` (${k})` : ''}" aria-label="${n = T(n)}">${ic(i)}<span class="lb" aria-hidden="true">${v === 'planificator' ? T('Plan') : n}</span><span class="lt">${n}</span>${C[v] ? `<em aria-label="${pl(C[v], 'task', 'task-uri')}">${C[v]}</em>` : ''}</button>`;
+  return `<button class="radd" data-act="addMenu" title="Adaugă task (N) sau eveniment (E)" aria-label="Adaugă">${ic('plus')}<span class="lt">${T('Adaugă')}</span></button><div class="rail"><div class="rmain"><i class="rind"></i>${RAIL.map(([v, n, i], k) => it(v, n, i, k + 1)).join('')}</div></div>
+  <div class="rsys"><button class="ri ${ui.view === 'setari' ? 'on' : ''}" data-act="settings" title="${T('Setări')}" aria-label="${T('Setări')}" ${ui.view === 'setari' ? 'aria-current="page"' : ''}>${ic('settings')}<span class="lt">${T('Setări')}</span></button>${it('arhiva', 'Arhivă', 'archive', 8)}<button class="ri" data-act="help" title="Scurtături (?)" aria-label="Scurtături">${ic('keyboard')}<span class="lt">${T('Scurtături')}</span></button><button class="ri rx" data-act="side" title="Extinde bara (B)" aria-label="Extinde bara">${ic('chevron-right')}<span class="lt">${T('Restrânge')}</span></button></div>`;
 }
 /* fundalul secțiunii active alunecă din poziția veche în cea nouă */
 let railY = null;
@@ -3719,8 +3797,8 @@ function subTitle() {
 }
 function curTitle() {
   if (ui.view === 'proiect') { const p = get('projects', ui.id); return [p.name + (p.archived ? ' (arhivat)' : ''), p.icon]; }
-  if (ui.view === 'eticheta') return [get('tags', ui.id).name, get('tags', ui.id).icon];
-  return VIEWS[ui.view];
+  if (ui.view === 'eticheta') return [get('tags', ui.id).name, tagIcon(get('tags', ui.id))];
+  return [T(VIEWS[ui.view][0]), VIEWS[ui.view][1]];
 }
 function topHtml() {
   const [t, i] = curTitle(), d = today(), own = ui.view === 'proiect' || ui.view === 'eticheta';
@@ -3735,7 +3813,7 @@ function topHtml() {
     ${btn('addMenu', 'plus', 'Adaugă task sau eveniment', '', 'on tadd')}
     <div class="hq">${hq}<button class="ib ${s ? 'on' : ''}" data-act="sleepDay" data-d="${d}" title="Somn – azi" aria-label="Somn azi">${ic('moon')}${s ? `<span class="sub">${fmtMin(sleepMin(s)).replace(' ', '')}</span>` : ''}</button></div>`;
 }
-const bottomHtml = () => RAIL.map(([v, n, i]) => `<button data-act="rail" data-id="${v}" class="${railOn(v) ? 'on' : ''}" ${railOn(v) ? 'aria-current="page"' : ''} aria-label="${n}" title="${n}">${ic(i)}</button>`).join('');
+const bottomHtml = () => RAIL.map(([v, n, i]) => `<button data-act="rail" data-id="${v}" class="${railOn(v) ? 'on' : ''}" ${railOn(v) ? 'aria-current="page"' : ''} aria-label="${T(n)}" title="${T(n)}">${ic(i)}</button>`).join('');
 const tagMark = g => `<span style="color:${g.color}">${ic(tagIcon(g), 's')}</span>`;
 const opt = (v, t, cur) => `<option value="${esc(v)}" ${String(cur ?? '') === String(v) ? 'selected' : ''}>${esc(t)}</option>`;
 const projOpts = (cur, none = 'Fără proiect (Intrări)') => opt('', none, cur) + all('projects').filter(p => !p.archived || p.id === cur).sort(byOrder).map(p => opt(p.id, p.name, cur)).join('');
@@ -3756,7 +3834,7 @@ function applyF(l) {
   return l.sort({ prio: (a, b) => (a.priority || 9) - (b.priority || 9) || byOrder(a, b), due: (a, b) => dk(a).localeCompare(dk(b)) || byOrder(a, b), az: (a, b) => a.title.localeCompare(b.title, 'ro') }[f.sort] || byOrder);
 }
 
-const viewHtml = () => ({ planificator: planHtml, obiceiuri: habitsHtml, somn: sleepHtml, orar: orarHtml, jurnal: journalHtml, evenimente: eventsHtml, azi: azilHtml, arhiva: archHtml }[ui.view] || listHtml)();
+const viewHtml = () => ({ planificator: planHtml, obiceiuri: habitsHtml, somn: sleepHtml, orar: orarHtml, jurnal: journalHtml, evenimente: eventsHtml, azi: azilHtml, arhiva: archHtml, setari: setariHtml }[ui.view] || listHtml)();
 
 /* ---------- liste de task-uri ---------- */
 function taskHtml(t, o = {}) {
@@ -3960,11 +4038,11 @@ function pxCard(o, y) {
 }
 function yearHtml(y, hs, sel) {
   const a = `${y}-01-01`, t0 = today(), b = `${y}-12-31` < t0 ? `${y}-12-31` : t0, ds = []; for (let d = a; d <= b; d = addDays(d, 1)) ds.push(d);
-  const hc = h => { const n = ds.filter(d => logged(h.id, d)), fst = n[0], sc = fst ? ds.filter(d => d >= fst && habDue(h, d)).length : 0; return pxCard({ id: h.id, hid: !sel, name: h.name, style: hCol(h), cls: d => logged(h.id, d) ? 'on' : d <= t0 && !habReq(h, d) ? 'off' : '', head: `${sel ? '' : hGrip(h)}<button data-act="editHabit" data-id="${esc(h.id)}" title="Editează"><span style="color:${h.color || 'inherit'}">${ic(h.icon)}</span><b>${esc(h.name)}</b></button><small>${pl(n.length, 'bifă', 'bife')}${sc ? ` · ${Math.min(100, Math.round(n.length / sc * 100))}% de la prima bifă` : ''}${h.streak ? ` · record ${bestRun(h, a, b)}` : ''}</small>${flameHtml(h)}` }, y); };
+  const hc = h => { const n = ds.filter(d => logged(h.id, d)), fst = n[0], sc = fst ? ds.filter(d => d >= fst && habDue(h, d)).length : 0; return pxCard({ id: h.id, hid: !sel, name: h.name, style: hCol(h), cls: d => logged(h.id, d) ? 'on' : d <= t0 && !habReq(h, d) ? 'off' : '', head: `${sel ? '' : hGrip(h)}<button data-act="editHabit" data-id="${esc(h.id)}" title="${esc(h.name)}: editează"><span style="color:${h.color || 'inherit'}">${ic(h.icon)}</span><b class="hbn">${esc(h.name)}</b></button><small>${pl(n.length, 'bifă', 'bife')}${sc ? ` · ${Math.min(100, Math.round(n.length / sc * 100))}%<span class="hbn"> de la prima bifă</span>` : ''}${h.streak ? ` · record ${bestRun(h, a, b)}` : ''}</small>${flameHtml(h)}` }, y); };
   const lv = r => r <= 0 ? '' : 'l' + Math.max(1, Math.min(4, Math.ceil(r * 4)));
   const allc = () => pxCard({ id: 'all', name: 'Toate obiceiurile', style: '', cls: d => { const s = hs.filter(h => habOn(h, d)); return d > t0 || !s.length ? '' : lv(s.filter(h => logged(h.id, d)).length / s.length); }, head: `<span class="pxt">${ic('heart')}<b>Toate la un loc</b></span><span class="pxl">puține<i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i>toate</span>` }, y);
   const slc = () => { const g = cfg().sleepGoal, n = ds.map(d => get('sleep', d)).filter(Boolean); return pxCard({ id: 'sleep', name: 'Somn', style: '', cls: d => { const s = get('sleep', d); return s ? lv(Math.max(.01, (sleepMin(s) / g - .6) / .4)) : ''; }, head: `<span class="pxt">${ic('moon')}<b>Somn</b></span><small>${n.length ? `${pl(n.length, 'noapte', 'nopți')} · media ${fmtMin(n.reduce((q, s) => q + sleepMin(s), 0) / n.length)}` : 'nicio noapte înregistrată'}</small>` }, y); };
-  return `<div class="chips" style="margin-bottom:14px"><button class="chip ${sel ? '' : 'on'}" data-act="habSel" data-id="">Toate</button>${hs.map(h => `<button class="chip ${sel?.id === h.id ? 'on' : ''}" style="--c:${h.color || 'var(--accent)'}" data-act="habSel" data-id="${esc(h.id)}">${ic(h.icon, 's')}${esc(h.name)}</button>`).join('')}</div><div class="pxs">${sel ? hc(sel) : (hs.length ? allc() : '') + hs.map(hc).join('') + slc()}</div>`;
+  return `<div class="chips" style="margin-bottom:14px"><button class="chip ${sel ? '' : 'on'}" data-act="habSel" data-id="">Toate</button>${hs.map(h => `<button class="chip ${sel?.id === h.id ? 'on' : ''}" style="--c:${h.color || 'var(--accent)'}" data-act="habSel" data-id="${esc(h.id)}" title="${esc(h.name)}">${ic(h.icon, 's')}<span class="hbn">${esc(h.name)}</span></button>`).join('')}</div><div class="pxs">${sel ? hc(sel) : (hs.length ? allc() : '') + hs.map(hc).join('') + slc()}</div>`;
 }
 function pxTip(e) {
   const c = e.target.closest?.('.px i[data-d]'); if (!c) return null; const d = c.dataset.d, id = c.parentElement.dataset.id, t = `${D3[dow(d)]} ${ddmm(d)}.${d.slice(0, 4)}`; if (d > today()) return t;
@@ -3983,8 +4061,29 @@ function placeHabit(id, before) {
 let hd = null;
 document.addEventListener('pointerdown', e => { if (e.button || hd || ui.cust || ui.focus) return; const g = e.target.closest?.('[data-hgrip]'), n = e.target.closest?.('[data-hid]'); if (!n || (!g && (e.pointerType !== 'mouse' || e.target.closest('.hc,.cd,.px,.fl')))) return; hd = { n, box: n.parentNode, X: e.clientX, Y: e.clientY, pid: e.pointerId, on: false }; });
 const hPos = n => { const p = n.offsetParent.getBoundingClientRect(), q = n.offsetParent; return { l: p.left + q.clientLeft - q.scrollLeft + n.offsetLeft, t: p.top + q.clientTop - q.scrollTop + n.offsetTop, w: n.offsetWidth, h: n.offsetHeight }; };
+/* Pe telefon (o singură coloană) DOM-ul nu se schimbă în timpul tragerii: cardurile înalte se strâng la antet, iar celelalte alunecă prin transform.
+   Ordinea se scrie o singură dată, la ridicarea degetului, fără animația de redesenare. */
+const hOneCol = () => { const l = $$(':scope>[data-hid]', hd.box).map(x => Math.round(x.getBoundingClientRect().left)); return l.every(x => Math.abs(x - l[0]) < 3); };
+function sStart(e) {
+  const { box, n } = hd, S = $('#scroll'), t0 = n.getBoundingClientRect().top; hd.on = hd.tf = true; hd.h0 = n.offsetHeight; box.classList.add('hsort'); n.classList.add('hlift'); document.body.classList.add('k-move');
+  S.scrollTop += n.getBoundingClientRect().top - t0;
+  { const gap = t0 - n.getBoundingClientRect().top; if (gap > 1) box.style.paddingTop = gap + 'px'; } /* pagina s-a scurtat: cardul rămâne totuși sub deget */
+  const B = box.getBoundingClientRect().top, r = n.getBoundingClientRect(); hd.gy = clampN(hd.Y - r.top, 8, r.height - 4);
+  hd.it = $$(':scope>[data-hid]', box).map(x => { const q = x.getBoundingClientRect(); return { x, t: q.top - B, h: q.height }; }); hd.i = hd.j = hd.it.findIndex(o => o.x === n); hd.step = hd.it[1] ? hd.it[1].t - hd.it[0].t - hd.it[0].h : 0; hd.e = e; requestAnimationFrame(hScroll); sMove(e);
+}
+function sMove(e) {
+  hd.e = e; const B = hd.box.getBoundingClientRect().top, l = hd.it, a = l[hd.i], z = l.at(-1), y = clampN(e.clientY - hd.gy - B, l[0].t - 10, z.t + z.h - a.h + 10), c = y + a.h / 2; let j = hd.i;
+  l.forEach((o, k) => { if (k < hd.i && c < o.t + o.h / 2) j = Math.min(j, k); if (k > hd.i && c > o.t + o.h / 2) j = Math.max(j, k); }); hd.j = j;
+  a.x.style.transform = `translateY(${y - a.t}px)`; const w = a.h + hd.step; l.forEach((o, k) => { if (k !== hd.i) o.x.style.transform = k > hd.i && k <= j ? `translateY(${-w}px)` : k < hd.i && k >= j ? `translateY(${w}px)` : ''; });
+}
+function sEnd(x, ok) {
+  const ids = x.it.map(o => o.x.dataset.hid), id = ids[x.i], top = x.n.getBoundingClientRect().top; ids.splice(x.i, 1); ids.splice(x.j, 0, id); pdown = false; skipFlip = true;
+  if (ok && x.j !== x.i) { const l = all('habits').filter(h => !h.archived && h.id !== id).sort(byOrder), pv = ids[x.j - 1]; placeHabit(id, ids[x.j + 1] || l[l.findIndex(h => h.id === pv) + 1]?.id || null); }
+  render(); paint(); const n = $(`#scroll [data-hid="${CSS.escape(id)}"]`); if (n) $('#scroll').scrollTop += n.getBoundingClientRect().top - Math.max(70, top);
+}
 function hMove(e) {
-  if (!hd.on) { if (Math.hypot(e.clientX - hd.X, e.clientY - hd.Y) < 5) return; const p = hPos(hd.n); hd.on = true; hd.gx = hd.X - p.l; hd.gy = hd.Y - p.t; hd.grid = getComputedStyle(hd.box).display === 'grid' && $$(':scope>[data-hid]', hd.box).some(x => Math.abs(hPos(x).l - p.l) > 9); hd.n.classList.add('hlift'); document.body.classList.add('k-move'); requestAnimationFrame(hScroll); }
+  if (hd.tf) return sMove(e);
+  if (!hd.on) { if (Math.hypot(e.clientX - hd.X, e.clientY - hd.Y) < 5) return; if (e.pointerType !== 'mouse' && hOneCol()) return sStart(e); const p = hPos(hd.n); hd.on = true; hd.gx = hd.X - p.l; hd.gy = hd.Y - p.t; hd.grid = getComputedStyle(hd.box).display === 'grid' && $$(':scope>[data-hid]', hd.box).some(x => Math.abs(hPos(x).l - p.l) > 9); hd.n.classList.add('hlift'); document.body.classList.add('k-move'); requestAnimationFrame(hScroll); }
   hd.e = e; const x = e.clientX, y = e.clientY, sib = $$(':scope>[data-hid]', hd.box), i = sib.indexOf(hd.n), t = sib.findIndex(o => { if (o === hd.n) return false; const p = hPos(o); return y >= p.t && y <= p.t + p.h && (!hd.grid || (x >= p.l && x <= p.l + p.w)); });
   if (t >= 0) { const p = hPos(sib[t]), k = hd.grid ? (x - p.l) / p.w : (y - p.t) / p.h; if (hd.grid ? k > .2 && k < .8 : t > i ? k > .5 : k < .5) { const old = new Map(sib.map(o => [o, o.getBoundingClientRect()])); t > i ? sib[t].after(hd.n) : sib[t].before(hd.n); if (!calm()) sib.forEach(o => { if (o === hd.n) return; o.getAnimations().forEach(a => a.cancel()); const a = old.get(o), b = o.getBoundingClientRect(); if (Math.abs(a.left - b.left) + Math.abs(a.top - b.top) > 1) o.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px)` }, { transform: 'none' }], { duration: 240, easing: 'cubic-bezier(.25,.8,.3,1)' }); }); } }
   const p = hPos(hd.n); hd.n.style.transform = `translate(${hd.grid ? x - hd.gx - p.l : 0}px,${y - hd.gy - p.t}px)`;
@@ -3992,6 +4091,7 @@ function hMove(e) {
 function hScroll() { if (!hd?.on) return; const y = hd.e?.clientY ?? 300, S = $('#scroll'), v = y < 90 ? -12 : y > innerHeight - 90 ? 12 : 0; if (v) { const t = S.scrollTop; S.scrollTop += v; if (S.scrollTop !== t) hMove(hd.e); } requestAnimationFrame(hScroll); }
 function hEnd(ok) {
   const x = hd; hd = null; if (!x?.on) return; document.body.classList.remove('k-move'); x.n.classList.remove('hlift'); const stop = e => { e.stopPropagation(); e.preventDefault(); }; addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => removeEventListener('click', stop, true), 60);
+  if (x.tf) return sEnd(x, ok);
   let nx = x.n.nextElementSibling; while (nx && !nx.dataset.hid) nx = nx.nextElementSibling; let pv = x.n.previousElementSibling; pdown = false;
   if (ok) { let b = nx?.dataset.hid || null; if (!b && pv?.dataset.hid) { const l = all('habits').filter(h => !h.archived && h.id !== x.n.dataset.hid).sort(byOrder); b = l[l.findIndex(h => h.id === pv.dataset.hid) + 1]?.id || null; } placeHabit(x.n.dataset.hid, b); } render();
 }
@@ -4007,21 +4107,21 @@ function habitsHtml() {
   if (mode === 'week') {
     const ds = Array.from({ length: 7 }, (_, i) => addDays(ref, i - 6)); end = ds[6] >= t0; lbl = `${+ds[0].slice(8)} ${MO[+ds[0].slice(5, 7) - 1]} – ${+ds[6].slice(8)} ${MO[+ds[6].slice(5, 7) - 1]}`;
     const goal = cfg().sleepGoal, ok = ds.filter(d => { const s = get('sleep', d); return s && sleepMin(s) >= goal; }).length;
-    body = `<div class="hscroll" data-sx="hab"><table class="hab wk"><thead><tr><th></th>${ds.map(d => `<th class="${d === t0 ? 't' : ''}">${D3[dow(d)].toUpperCase()}<br>${+d.slice(8)}</th>`).join('')}<th></th></tr></thead><tbody>${hs.map(h => `<tr data-hid="${esc(h.id)}"><td class="hn"><div class="hnw">${hGrip(h)}<button data-act="editHabit" data-id="${esc(h.id)}" title="Editează"><span style="color:${h.color || 'inherit'}">${ic(h.icon)}</span>${esc(h.name)}</button></div></td>${ds.map(d => `<td>${cellBtn(h, d, 'hc', ic('check'))}</td>`).join('')}<td class="stk">${flameHtml(h)}</td></tr>`).join('')}
-    <tr><td class="hn"><button data-act="goalPop" title="Schimbă ținta">${ic('moon')}Somn ${fmtMin(goal)}</button></td>${ds.map(d => `<td>${sleepCell(d, 'hc', (s, m) => s ? `<span>${shortDur(m)}</span>` : '')}</td>`).join('')}<td class="stk"><small title="nopți cu ținta atinsă">${ok}/7 nopți</small></td></tr></tbody></table></div>`;
+    body = `<div class="hscroll" data-sx="hab"><table class="hab wk"><thead><tr><th></th>${ds.map(d => `<th class="${d === t0 ? 't' : ''}">${D3[dow(d)].toUpperCase()}<br>${+d.slice(8)}</th>`).join('')}<th></th></tr></thead><tbody>${hs.map(h => `<tr data-hid="${esc(h.id)}"><td class="hn"><div class="hnw">${hGrip(h)}<button data-act="editHabit" data-id="${esc(h.id)}" title="${esc(h.name)}: editează"><span style="color:${h.color || 'inherit'}">${ic(h.icon)}</span><span class="hbn">${esc(h.name)}</span></button></div></td>${ds.map(d => `<td>${cellBtn(h, d, 'hc', ic('check'))}</td>`).join('')}<td class="stk">${flameHtml(h)}</td></tr>`).join('')}
+    <tr><td class="hn"><button data-act="goalPop" title="Schimbă ținta">${ic('moon')}<span class="hbn">Somn ${fmtMin(goal)}</span></button></td>${ds.map(d => `<td>${sleepCell(d, 'hc', (s, m) => s ? `<span>${shortDur(m)}</span>` : '')}</td>`).join('')}<td class="stk"><small title="nopți cu ținta atinsă">${ok}/7<span class="hbn"> nopți</span></small></td></tr></tbody></table></div>`;
   } else if (mode === 'month') {
     const f = ref.slice(0, 8) + '01', n = lastDom(f), last = addDays(f, n - 1); end = last >= t0; lbl = ML[+f.slice(5, 7) - 1] + ' ' + f.slice(0, 4);
     const ds = []; for (let d = monday(f); d <= last || dow(d); d = addDays(d, 1)) ds.push(d);
     const cal = cell => `<div class="cal">${D3.map(x => `<span class="cw">${x[0].toUpperCase()}</span>`).join('')}${ds.map(d => d.slice(0, 7) === f.slice(0, 7) ? cell(d, `cd ${d === t0 ? 'now' : ''}`) : '<span></span>').join('')}</div>`;
     const past = ds.filter(d => d >= f && d <= last && d <= t0);
-    body = `<div class="cards">${hs.map(h => { const dn = past.filter(d => logged(h.id, d)).length; return `<section class="panel hcard" data-fk="hc-${esc(h.id)}" data-hid="${esc(h.id)}"><header>${hGrip(h)}<button data-act="editHabit" data-id="${esc(h.id)}" title="Editează"><span style="color:${h.color || 'inherit'}">${ic(h.icon)}</span><b>${esc(h.name)}</b></button><small>${pl(dn, 'bifă', 'bife')}</small>${flameHtml(h)}</header>${cal((d, c) => cellBtn(h, d, c, +d.slice(8)))}</section>`; }).join('')}
+    body = `<div class="cards">${hs.map(h => { const dn = past.filter(d => logged(h.id, d)).length; return `<section class="panel hcard" data-fk="hc-${esc(h.id)}" data-hid="${esc(h.id)}"><header>${hGrip(h)}<button data-act="editHabit" data-id="${esc(h.id)}" title="${esc(h.name)}: editează"><span style="color:${h.color || 'inherit'}">${ic(h.icon)}</span><b class="hbn">${esc(h.name)}</b></button><small>${pl(dn, 'bifă', 'bife')}</small>${flameHtml(h)}</header>${cal((d, c) => cellBtn(h, d, c, +d.slice(8)))}</section>`; }).join('')}
     <section class="panel hcard"><header><button data-act="goalPop" title="Schimbă ținta">${ic('moon')}<b>Somn ${fmtMin(cfg().sleepGoal)}</b></button><small>${pl(past.filter(d => get('sleep', d)).length, 'noapte', 'nopți')}</small></header>${cal((d, c) => sleepCell(d, c + ' sc', (s, m) => `${+d.slice(8)}${s ? `<small>${shortDur(m)}</small>` : ''}`))}</section></div>`;
   } else {
     const y = +ref.slice(0, 4), sel = get('habits', ui.habSel); lbl = String(y); end = y >= +t0.slice(0, 4);
     body = yearHtml(y, hs, sel && !sel.archived ? sel : null);
   }
-  return `<div class="wrap wide"><div class="bar"><div class="seg">${MODES.map(m => `<button class="${mode === m[0] ? 'on' : ''}" data-act="habMode" data-id="${m[0]}">${m[1]}</button>`).join('')}</div>${btn('habNav', 'chevron-left', 'Înapoi', 'data-d="-1"')}<span class="lbl">${lbl}</span>${btn('habNav', 'chevron-right', 'Înainte', `data-d="1" ${end ? 'disabled' : ''}`)}<button class="chip" data-act="habNav" data-d="0" ${end ? 'disabled' : ''}>Azi</button></div>
-  <div data-part>${body}</div><div style="text-align:center;margin:22px 0"><button class="btn" data-act="newHabit">${ic('plus')}Adaugă un obicei nou</button></div>
+  return `<div class="wrap wide"><div class="hbar"><div class="seg">${MODES.map(m => `<button class="${mode === m[0] ? 'on' : ''}" data-act="habMode" data-id="${m[0]}">${T(m[1])}</button>`).join('')}</div><div class="hnv">${btn('habNav', 'chevron-left', T('Înapoi'), 'data-d="-1"')}<span class="lbl">${lbl}</span>${btn('habNav', 'chevron-right', T('Înainte'), `data-d="1" ${end ? 'disabled' : ''}`)}</div><button class="chip" data-act="habNav" data-d="0" ${end ? 'disabled' : ''}>${T('Azi')}</button></div>
+  <div data-part>${body}</div><div style="text-align:center;margin:22px 0"><button class="btn" data-act="newHabit">${ic('plus')}${T('Adaugă un obicei nou')}</button></div>
   ${off.length ? `<div style="max-width:420px;margin:0 auto"><div class="fold">Obiceiuri dezactivate (${off.length})</div>${off.map(h => `<div class="rep">${ic(h.icon)}<span class="n">${esc(h.name)}</span>${btn('habitOn', 'archive-restore', 'Reactivează', `data-id="${esc(h.id)}"`, 'sm')}${btn('delHabit', 'trash-2', 'Șterge', `data-id="${esc(h.id)}"`, 'sm')}</div>`).join('')}</div>` : ''}</div>`;
 }
 
@@ -4254,12 +4354,13 @@ function cleanDash(o) {
 }
 /* ---------- telefon și tabletă ---------- grilă de 2 coloane; m = lățimea (1 = jumătate, 2 = tot rândul) și înălțimea (rânduri de MU px) alese aici, ord = ordinea.
    Pozițiile se calculează: fiecare chenar urcă în prima coloană liberă, deci două înguste stau alături. Layout-ul de laptop (g) nu e atins. */
-const MU = 20, MDEF = { intro: [2, 9], task: [2, 13], ob: [1, 13], orar: [1, 13], cal: [2, 20], somn: [1, 9], jur: [1, 9] }, MMIN = { intro: [1, 6], task: [1, 7], ob: [1, 6], orar: [1, 6], cal: [1, 13], somn: [1, 6], jur: [1, 6] }, MMAX = 40;
+const MU = 20, MDEF = { intro: [2, 9], task: [2, 13], ob: [1, 13], orar: [1, 13], cal: [2, 17], somn: [1, 9], jur: [1, 9] }, MMIN = { intro: [1, 6], task: [1, 7], ob: [1, 6], orar: [1, 6], cal: [1, 11], somn: [1, 6], jur: [1, 6] }, MMAX = 40;
 const cleanM = m => { const o = {}; if (m && typeof m === 'object') for (const id of Object.keys(CARDS)) if (Array.isArray(m[id])) o[id] = [m[id][0] === 2 ? 2 : 1, clampN(Math.round(m[id][1]) || MDEF[id][1], MMIN[id][1], MMAX)]; return o; };
 /* pe tabletă încap toate fără derulare, câte unul pe jumătate de rând */
 const MTAB = { intro: [1, 9], task: [1, 22], ob: [1, 12], orar: [1, 12], cal: [1, 20], somn: [1, 9], jur: [1, 9] };
-const mOf = (id, m = dash.m) => m?.[id] || (dashW() >= 540 ? MTAB : MDEF)[id];
-function mPack(ord, m = dash.m) { const c = [0, 0]; return ord.map(id => { const [w, h] = mOf(id, m); let x = 0, y; if (w === 2) { y = Math.max(...c); c[0] = c[1] = y + h; } else { x = c[1] < c[0] ? 1 : 0; y = c[x]; c[x] = y + h; } return { id, x, y, w, h }; }); }
+/* calendarul pe jumătate de rând nu se întinde peste cât îi trebuie lunii */
+const mOf = (id, m = dash.m) => { const v = m?.[id] || (dashW() >= 540 ? MTAB : MDEF)[id]; return id === 'cal' && v[0] === 1 && dashW() < 540 ? [1, Math.min(v[1], 13)] : v; };
+function mPack(ord, m = dash.m) { const c = [0, 0]; return ord.map(id => { const [w, h] = mOf(id, m); let x = 0, y; if (w === 2) { y = Math.max(...c); c[0] = c[1] = y + h; } else { x = c[1] < c[0] ? 1 : 0; y = c[x]; c[x] = y + h; } return { id, x, y, w, h }; }).map((a, i, l) => i === l.length - 1 && i && a.w === 1 && !m?.[a.id] && !l.some(o => o !== a && o.y + o.h > a.y) ? { ...a, x: 0, w: 2 } : a); }
 /* unde ajunge chenarul `id` dacă e lăsat la (x, y) px: ordinea al cărei loc e cel mai aproape */
 function mMove(id, L, T, cw) { const l = dash.ord.filter(i => i !== id); let b = null; for (let k = 0; k <= l.length; k++) { const o = [...l.slice(0, k), id, ...l.slice(k)], r = mPack(o), a = r.find(q => q.id === id), d = Math.abs(a.y * MU - T) + Math.abs(a.x * cw - L) * 1.2 + (a.w === 2 ? 0 : 0); if (!b || d < b.d - .5) b = { d, o, r }; } return Object.assign(b.r, { ord: b.o }); }
 function mSize(id, dir, dx, dy, cw) { const [w, h] = mOf(id), gx = dir.includes('e') ? dx : dir.includes('w') ? -dx : 0, nw = w === 1 ? gx > cw * .3 ? 2 : 1 : gx < -cw * .3 ? 1 : 2, nh = dir.includes('s') ? clampN(h + Math.round(dy / MU), MMIN[id][1], MMAX) : h, m = { ...dash.m, [id]: [nw, nh] }; return Object.assign(mPack(dash.ord, m), { m }); }
@@ -4333,7 +4434,7 @@ function paintRing() {
 }
 const lnk = (v, n) => `<button class="lnk" data-act="go" data-id="${v}">${n}</button>`;
 const CARD = {
-  intro() { const d = today(); return card('intro', '', '', '', `<div class="int"><div><b class="idt">${+d.slice(8)} ${MO[+d.slice(5, 7) - 1].replace('.', '').toUpperCase()}</b><span>${DL[dow(d)]} · <em class="iwb">Welcome back</em></span><p class="iq">${esc(quoteOf(d))}</p></div>${ringHtml()}</div>`); },
+  intro() { const d = today(); return card('intro', '', '', '', `<div class="int"><div><b class="idt">${+d.slice(8)} ${MO[+d.slice(5, 7) - 1].replace('.', '').toUpperCase()}</b><span>${DL[dow(d)]}<em class="iwb"><i> · </i>Welcome back</em></span><p class="iq">${esc(quoteOf(d))}</p></div>${ringHtml()}</div>`); },
   task() {
     const n = openTasks().filter(t => inToday(t) && !projHidden(t)).length, on = Object.values(ui.f).some(Boolean);
     return card('task', 'list-checks', `Task-uri${n ? ` · ${n}` : ''}`, `${btn('filter', 'list-filter', 'Filtrează (/)', `aria-expanded="${ui.showF}"`, 'sm ' + (on ? 'on' : ''))}${lnk('planificator', 'Planificator')}`,
@@ -4507,7 +4608,7 @@ function pickDate(v) {
 document.addEventListener('click', e => { const b = e.target.closest?.('[data-dpick]'); if (b) { e.preventDefault(); openDate(b); } });
 document.addEventListener('pointerdown', e => { if (dp && !dp.box.contains(e.target) && !e.target.closest?.('[data-dpick]')) closeDate(); }, true);
 document.addEventListener('cancel', e => { if (dp) { e.preventDefault(); e.stopPropagation(); closeDate(true); } }, true);
-addEventListener('resize', () => closeDate()); document.addEventListener('scroll', e => { if (dp && !dp.box.contains(e.target) && Math.abs(dp.btn.getBoundingClientRect().top - dp.y) > 4) closeDate(); }, true);
+{ let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 1) { w = innerWidth; closeDate(); } }); } document.addEventListener('scroll', e => { if (dp && !dp.box.contains(e.target) && Math.abs(dp.btn.getBoundingClientRect().top - dp.y) > 4) closeDate(); }, true);
 
 /* buttons: [etichetă, clasă, funcție(form) → false ca să rămână deschis]; ultimul buton .pri răspunde la Enter */
 function dialog({ title, body, buttons, cls = '', init }) {
@@ -4664,7 +4765,7 @@ function quickAdd(day) {
     const val = { p: p?.name, d: o.planned && nice(o.planned) + (o.time ? ' ' + o.time : ''), u: o.due && nice(o.due), g: tg.length && (tg.length > 2 ? `${tg[0]} +${tg.length - 1}` : tg.join(', ')), r: o.priority && PR[o.priority][1], e: o.est && fmtMin(o.est), x: f.x.value && REP[f.x.value] };
     const st = $('.qst', f), L = st.scrollLeft; st.innerHTML = OP.map(([k, i, n]) => `<button type="button" class="qo ${val[k] ? 'on' : ''} ${k === 'r' && o.priority ? 'p' + o.priority : ''}" data-o="${k}" aria-expanded="${open === k}" aria-label="${n}${val[k] ? ': ' + esc(val[k]) : ''}" ${k === 'p' && p ? `style="--c:${p.color}"` : ''}>${ic(k === 'p' && p ? p.icon : i, 's')}<span>${esc(val[k] || n)}</span></button>`).join(''); st.scrollLeft = L;
     const w = f.q.value.slice(0, f.q.selectionStart).match(/(?:^|\s)([+#@])(\S*)$/); sug = []; si = -1;
-    if (w && !open) { const q = norm(w[2]); sug = w[1] === '@' ? ['azi', 'mâine', 'poimâine', ...DL.map(x => x.toLowerCase())].filter(x => norm(x).startsWith(q)).map(n => ['calendar-days', n, 'var(--muted)']) : all(w[1] === '+' ? 'projects' : 'tags').filter(x => !x.archived && x.name.split(/[\s_.-]+/).concat(x.name).some(z => norm(z).startsWith(q))).sort(byOrder).map(x => [x.icon || TAGICON, x.name, x.color]); sug = sug.slice(0, 6).map(x => [...x, w[1], w[2].length + 1]); }
+    if (w && !open) { const q = norm(w[2]); sug = w[1] === '@' ? ['azi', 'mâine', 'poimâine', ...DLP.map(x => x.toLowerCase())].filter(x => norm(x).startsWith(q)).map(n => ['calendar-days', n, 'var(--muted)']) : all(w[1] === '+' ? 'projects' : 'tags').filter(x => !x.archived && x.name.split(/[\s_.-]+/).concat(x.name).some(z => norm(z).startsWith(q))).sort(byOrder).map(x => [x.icon || TAGICON, x.name, x.color]); sug = sug.slice(0, 6).map(x => [...x, w[1], w[2].length + 1]); }
     ps(f);
   };
   const ps = f => { $('.sug', f).innerHTML = sug.map((x, i) => `<button type="button" data-s="${i}" class="${i === si ? 'on' : ''}" tabindex="-1"><span style="color:${x[2]}">${ic(x[0])}</span>${esc(x[1])}</button>`).join(''); };
@@ -4706,27 +4807,8 @@ function quickAdd(day) {
   return d0;
 }
 
-/* ---------- setări, export, import ---------- */
-function settingsDlg() {
-  const c = cfg();
-  dialog({ cls: 'setd', title: `Setări și backup · versiunea ${APP}`, body: `<div class="srow"><span>Temă</span><div class="seg" role="group" aria-label="Temă">${[['dark', 'Întunecată'], ['light', 'Luminoasă']].map(x => `<button type="button" data-th="${x[0]}">${x[1]}</button>`).join('')}</div></div>
-    <div class="srow"><span>Mărimea paginii<small>Doar pe acest dispozitiv</small></span><div class="sczr"><div class="seg" role="group" aria-label="Mărimea paginii">${SCALES.map(x => `<button type="button" data-z="${x}">${x}%</button>`).join('')}</div><div class="scz"><button type="button" class="ib sm" data-zs="-5" title="Mai mică" aria-label="Mai mică">${ic('minus', 's')}</button><output aria-live="polite"></output><button type="button" class="ib sm" data-zs="5" title="Mai mare" aria-label="Mai mare">${ic('plus', 's')}</button></div></div></div>
-    <div class="two"><label class="lab">Țintă de somn<input class="fld" name="sg" value="${fmtMin(c.sleepGoal)}"></label><label class="lab">Timp disponibil pe zi<input class="fld" name="cap" value="${fmtMin(c.capacity)}"></label></div><p class="hint sauto">${ic('check', 's')}Modificările se aplică și se salvează imediat.</p>
-    <h2 style="margin:12px 0 6px;font-size:15px">Date</h2><p class="hint" style="margin-bottom:10px">${Sync.on() ? 'Datele se salvează aici și, criptat, în Dropbox.' : 'Totul e salvat doar în acest browser.'} ${ui.lastExport ? 'Ultimul backup: ' + nice(ui.lastExport) + '.' : 'Nu ai făcut încă niciun backup.'}</p><div class="btns"><button type="button" class="btn" data-k="sync">${ic('refresh-cw')}Sincronizare</button><button type="button" class="btn" data-k="exp">${ic('download')}Exportă JSON</button><button type="button" class="btn" data-k="copy">${ic('copy')}Copiază</button><button type="button" class="btn" data-k="imp">${ic('upload')}Importă</button><button type="button" class="btn dng" data-k="reset">Șterge tot</button></div>${inst ? `<div class="srow" style="margin:14px 0 0"><span>Aplicație<small>Se deschide separat de browser, cu aceleași date</small></span><button type="button" class="btn" data-k="inst">${ic('smartphone')}Instalează</button></div>` : ''}`,
-    init: (f, d) => {
-      const sync = () => { $$('[data-th]', f).forEach(b => { const on = b.dataset.th === cfg().theme; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $$('[data-z]', f).forEach(b => { const on = +b.dataset.z === ui.scale; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); $('output', f).textContent = ui.scale + '%'; $('[data-zs="-5"]', f).disabled = ui.scale <= SMIN; $('[data-zs="5"]', f).disabled = ui.scale >= SMAX; }; sync();
-      const F = { sg: ['sleepGoal', v => v && v >= 60 && v <= 900, 'Ținta de somn: între 1h și 15h, de exemplu 7h 30m.'], cap: ['capacity', v => v !== null && v <= 1440, 'Timp disponibil: de exemplu 3h.'] };
-      const save = n => { const [k, ok, msg] = F[n], v = parseDur(f[n].value); if (!ok(v)) { d.err(msg); return false; } d.err(''); if (v !== cfg()[k]) commit('setări', () => upd('settings', 'main', { [k]: v })); return true; };
-      for (const n in F) { let tm = 0; f[n].oninput = () => { clearTimeout(tm); tm = setTimeout(() => { if (d.open && F[n][1](parseDur(f[n].value))) save(n); }, 600); }; f[n].onchange = () => { clearTimeout(tm); if (save(n)) f[n].value = fmtMin(cfg()[F[n][0]]); }; }
-      /* închiderea cu Esc sau din afară nu pierde ce ai scris */
-      d.addEventListener('close', () => { for (const n in F) if (F[n][1](parseDur(f[n].value))) save(n); });
-      f.addEventListener('click', e => { const b = e.target.closest('[data-th],[data-z],[data-zs]'); if (!b) return; if (b.dataset.th) { if (b.dataset.th !== cfg().theme) commit('temă', () => upd('settings', 'main', { theme: b.dataset.th })); } else setScale(b.dataset.z || ui.scale + +b.dataset.zs); sync(); });
-      f.addEventListener('click', e => { const k = e.target.closest('[data-k]')?.dataset.k;
-      if (k === 'exp') exportJson(); if (k === 'copy') copyJson(); if (k === 'sync') { d.close(); syncDlg(); } if (k === 'imp') { d.close(); importDlg(); } if (k === 'inst' && inst) { inst.prompt(); inst = null; d.close(); }
-      if (k === 'reset') { d.close(); confirmDlg('Ștergi toate datele?', 'Task-urile, obiceiurile, somnul și orarul din acest browser revin la starea inițială. Fă întâi un export dacă vrei să le păstrezi.' + (Sync.on() ? ' Sincronizarea e activă, deci se șterg și de pe celelalte dispozitive.' : ''), 'Șterge tot', () => { stopTimer(); ui.detail = null; commit('ștergere totală', () => replaceWith(seed())); go('azi'); toast('Datele au fost șterse.', { label: 'Anulează', fn: undo }, 12000); }); } }); },
-    buttons: [['Închide', '', () => {}]] });
-}
-const backup = () => { flushTimer(); flushJ(); return JSON.stringify({ app: 'planner', version: SCHEMA, appVersion: APP, exportedAt: new Date().toISOString(), azi: dash, ...dbToRows() }, null, 1); };
+/* ---------- export, import ---------- (secțiunea Setări e în set.js) */
+const backup = () => { flushTimer(); flushJ(); return JSON.stringify({ app: 'planner', version: SCHEMA, appVersion: APP, exportedAt: new Date().toISOString(), azi: dash, notif: (({ last, ...n }) => n)(Notif.c), ...dbToRows() }, null, 1); };
 function exportJson() {
   const a = document.createElement('a'), u = URL.createObjectURL(new Blob([backup()], { type: 'application/json' })); a.href = u; a.download = `planner-backup-${today()}.json`; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 10000);
   ui.lastExport = today(); saveUi(); toast('Backup exportat.');
@@ -4737,17 +4819,18 @@ async function copyJson() {
   catch { dialog({ title: 'Copiază manual', body: `<textarea class="fld" name="x" readonly rows="9" style="width:100%">${esc(s)}</textarea>`, init: f => f.x.select(), buttons: [['Închide', '', () => {}]] }); }
 }
 let backTags = []; // etichetele brute din ultimul backup, pentru regula iconițelor
+let backNotif = null; // regulile de notificare din backup, puse înapoi doar la „Înlocuiește”
 let backDash = null; // layout-ul din „Azi” găsit în ultimul backup citit
 function parseBackup(txt) {
   let o; try { o = JSON.parse(txt); } catch { throw Error('Textul nu e un JSON valid.'); }
   if (!o || typeof o !== 'object' || !COLLS.every(c => o[c] === undefined || Array.isArray(o[c])) || !Array.isArray(o.tasks) || !Array.isArray(o.projects)) throw Error('Fișierul nu e un backup al acestui planner.');
-  backDash = o.azi ? cleanDash(o.azi) : null;
+  backDash = o.azi ? cleanDash(o.azi) : null; backNotif = o.notif || null;
   backTags = A(o.tags); return upgrade(rowsToDb(o), N(o.version, 1));
 }
 function importDlg() {
   let next = null;
   const chk = (f, d, txt) => { next = null; const i = $('.inf', f); i.textContent = ''; d.err(''); if (txt.trim()) try { next = parseBackup(txt); const n = c => [...next[c].values()].filter(r => !r.deletedAt).length; i.textContent = `Conține: ${pl(n('tasks'), 'task', 'task-uri')}, ${pl(n('projects'), 'proiect', 'proiecte')}, ${pl(n('habits'), 'obicei', 'obiceiuri')}, ${pl(n('sleep'), 'noapte', 'nopți')}, ${pl(n('classes'), 'lecție', 'lecții')} în orar, ${pl(n('journal'), 'intrare', 'intrări')} în jurnal, ${pl(n('events'), 'eveniment', 'evenimente')}.`; } catch (e) { d.err(e.message); } };
-  const run = merge => (f, d) => { if (!next) return d.err('Alege un fișier sau lipește textul unui backup.'); stopTimer(); ui.detail = null; ui.sf = null; let n; commit('import', () => { if (merge) { mergeLook(next, backTags); n = mergeDb(next); } else { replaceWith(next); if (backDash) { dash = backDash; lsSet(DKEY, dash); } } runRepeats(); }); route(); toast(merge ? `Date îmbinate: ${pl(n, 'element preluat', 'elemente preluate')}.` : 'Datele au fost restaurate.', { label: 'Anulează', fn: undo }, 12000); };
+  const run = merge => (f, d) => { if (!next) return d.err('Alege un fișier sau lipește textul unui backup.'); stopTimer(); ui.detail = null; ui.sf = null; let n; commit('import', () => { if (merge) { mergeLook(next, backTags); n = mergeDb(next); } else { replaceWith(next); if (backDash) { dash = backDash; lsSet(DKEY, dash); } if (backNotif) { Notif.c = cleanNotif({ ...backNotif, last: Notif.c.last }); Notif.save(); } } runRepeats(); }); route(); toast(merge ? `Date îmbinate: ${pl(n, 'element preluat', 'elemente preluate')}.` : 'Datele au fost restaurate.', { label: 'Anulează', fn: undo }, 12000); };
   dialog({ title: 'Importă date', body: `<label class="lab">Fișier backup<input type="file" class="fld" name="file" accept=".json,application/json"></label><label class="lab">sau lipește textul copiat<textarea class="fld" name="x" rows="4"></textarea></label><p class="inf" style="font-weight:600;margin-bottom:8px"></p><p class="hint"><b>Îmbină</b>: păstrează ce ai aici și adaugă din backup; la conflict rămâne varianta mai recentă.<br><b>Înlocuiește</b>: datele de aici devin exact cele din backup${Sync.on() ? ', iar schimbarea ajunge și pe celelalte dispozitive' : ''}.</p>`,
     init: (f, d) => { f.file.onchange = async () => { const x = f.file.files[0]; if (x) { f.x.value = ''; chk(f, d, await x.text()); } }; f.x.oninput = () => { f.file.value = ''; chk(f, d, f.x.value); }; },
     buttons: [['Înlocuiește', 'dng', run(false)], ['Îmbină', 'pri', run(true)]] });
@@ -4759,7 +4842,7 @@ const helpDlg = () => dialog({ title: 'Scurtături', body: `<div class="keys">${
 /* =====================================================================
    6. EVENIMENTE (delegare pe data-act)
    ===================================================================== */
-let inst = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); inst = e; }); addEventListener('appinstalled', () => { inst = null; toast('Aplicația e instalată.'); });
+let inst = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); inst = e; if (ui.view === 'setari') render(); }); addEventListener('appinstalled', () => { inst = null; toast('Aplicația e instalată.'); });
 const findTasks = () => { if (!listView()) goRail('hub'); setTimeout(() => { if (inHub()) { if (hubHid()) setHub(false); ui.showF = false; } else ui.showF = true; render(); requestAnimationFrame(() => $('[data-f=q]')?.focus()); }, 30); };
 const editSub = (k, fn) => { const [t, s] = k.split('|'), x = get('tasks', t); return x && { t: x, subs: fn(x.subs.map(y => ({ ...y })), s) }; };
 const ACT = {
@@ -4776,7 +4859,7 @@ const ACT = {
   lateToday: () => { const d = today(), l = pastTasks(); if (!l.length) return; commit('mutare pe azi', () => l.forEach(t => upd('tasks', t.id, { planned: d }))); toast(`${pl(l.length, 'task mutat', 'task-uri mutate')} pe azi.`, { label: 'Anulează', fn: undo }); },
   foldP: () => { ui.foldP = !ui.foldP; saveUi(); render(); }, foldT: () => { ui.foldT = !ui.foldT; saveUi(); render(); },
   doneOpen: () => { ui.doneOpen = !ui.doneOpen; saveUi(); render(); }, repOpen: () => { ui.repOpen = !ui.repOpen; saveUi(); render(); },
-  newProject: () => projectDlg(), newTag: () => tagDlg(), settings: settingsDlg, sync: syncDlg, syncNow: () => Sync.on() ? Sync.now() : syncDlg(), help: helpDlg,
+  newProject: () => projectDlg(), newTag: () => tagDlg(), settings: () => go('setari'), sync: syncDlg, syncNow: () => Sync.on() ? Sync.now() : syncDlg(), help: helpDlg,
   menuProject: (id, d, el) => openMenu(el, sideItems('projects', id)), menuTag: (id, d, el) => openMenu(el, sideItems('tags', id)), menuFolder: (id, d, el) => openMenu(el, sideItems('folders', id)),
   unarchP: id => { commit('reactivare proiect', () => upd('projects', id, { archived: false })); toast('Proiect reactivat.'); }, delProject: delProjectDlg,
   done: id => { const on = !get('tasks', id).done; if (on) finishFx(id); setDone(id, on); }, edit: id => { ui.edit = id; if (!id.includes('|')) ui.sel = id; render(); },
@@ -4804,7 +4887,7 @@ const ACT = {
   sleepDel: id => { commit('ștergere somn', () => del('sleep', id)); if (ui.sf?.date === id) ui.sf = null; toast('Înregistrare ștearsă.', { label: 'Anulează', fn: undo }); }, chartN: id => { ui.chartN = +id; saveUi(); render(); },
   bedNow: () => { commit('culcare', () => upd('settings', 'main', { sleepStart: Date.now() })); toast('Noapte bună. Dimineața apasă „M-am trezit”.'); }, bedCancel: () => commit('renunțare', () => upd('settings', 'main', { sleepStart: null })),
   wakeNow: () => { const s = new Date(cfg().sleepStart), h = (Date.now() - s) / 3600000; if (h > 20 || h < 1 / 60) { commit('renunțare', () => upd('settings', 'main', { sleepStart: null })); return toast(h > 20 ? 'Au trecut peste 20 de ore de la culcare. Completează manual orele.' : 'A trecut sub un minut; înregistrarea a fost oprită.'); } const d = today(); commit('somn', () => { put('sleep', { ...(get('sleep', d) || {}), id: d, date: d, bed: toHM(s.getHours() * 60 + s.getMinutes()), wake: nowHM(), only: false }); upd('settings', 'main', { sleepStart: null }); }); sleepForm(d); toast(`Salvat: ${durTxt(ui.sf)}. Alege calitatea și apasă „Actualizează”.`); },
-  ttNav: (id, d) => { ui.ttRef = +d ? addDays(weekOf(), +d) : null; if (ui.ttRef === monday(today()) && dow(today()) < 5) ui.ttRef = null; ui.hw = null; entering = 'part'; render(); }, ttDay: id => { ui.ttDay = +id; render(); }, ttEdit: () => { ui.ttEdit = !ui.ttEdit; ui.hw = null; entering = 'part'; render(); }, classEdit: id => classDlg(id),
+  ttNav: (id, d) => { ui.ttRef = +d ? addDays(weekOf(), +d) : null; if (ui.ttRef === monday(today()) && dow(today()) < 5) ui.ttRef = null; ui.hw = null; entering = 'part'; render(); }, ttDay: id => { ui.ttDay = +id; render(); }, ttEdit: () => { if (typing()) document.activeElement.blur(); ui.ttEdit = !ui.ttEdit; ui.hw = null; entering = 'part'; render(); }, classEdit: id => classDlg(id),
   hwAdd: (id, d, el) => { ui.addSub = ui.edit = null; ui.hw = `${el.dataset.w}|${id}|${d}`; render(); },
   perGen: () => { const s = readTime($('#pg0').value), l = +$('#pg1').value, b = +$('#pg2').value; if (!s || !(l >= 10 && l <= 240) || !(b >= 0 && b <= 120)) return toast('Verifică valorile: ora ca 08:00, lecția 10–240 min, pauza 0–120 min.'); const p = []; for (let m = toMin(s), i = 0; i < 12 && m + l < 1440; i++, m += l + b) p.push({ s: toHM(m), e: toHM(m + l) }); commit('orele lecțiilor', () => upd('settings', 'main', { periods: p, lessonMin: l, breakMin: b })); toast('Orele au fost actualizate.', { label: 'Anulează', fn: undo }); },
   brkAdd: () => { const a = $('#bk0').value, b = $('#bk1').value || a; if (!isDate(a) || !isDate(b) || b < a) return toast('Alege prima și ultima zi liberă.'); ui.bk0 = ui.bk1 = ''; commit('zile libere', () => put('events', { title: b > a ? 'Vacanță' : 'Zi liberă', kind: 'liber', date: a, endDate: b > a ? b : null })); }, brkDel: id => commit('ștergere zile libere', () => upd('settings', 'main', { breaks: cfg().breaks.filter((_, i) => i !== +id) })),
@@ -4870,7 +4953,7 @@ document.addEventListener('keydown', e => {
   if ($('dialog[open]')) return;
   if (ui.cust && t.dataset?.card && kKey(e, t.dataset.card)) return e.preventDefault();
   if (e.key === 'Escape') { if (kd) return kEnd(false); if (ui.pop) return closePop(); if (ui.focus) return closeFocus(); if ($('#app').classList.contains('drawer')) return $('#app').classList.remove('drawer'); if (t.matches('input,textarea,select') && t.closest('#detail')) return t.blur(); if (ui.detail) ui.detail = null; else if (ui.showF && ui.fo) ui.fo = null; else if (ui.showF) { ui.showF = false; if (!inHub()) ui.f = NOF(); } else if (inHub() && ui.f.q) ui.f.q = ''; else if (ui.cust) ui.cust = false; else ui.sel = null; t.blur?.(); return render(); }
-  if (t.matches('input,textarea,select')) { if (e.key === 'Enter' && (t.dataset.ch || t.dataset.se || t.dataset.goal) && t.tagName === 'INPUT') { t.blur(); if (ui.pop) closePop(); } return; }
+  if (t.matches('input,textarea,select')) { if (e.key === 'Enter' && (t.dataset.ch || t.dataset.se || t.dataset.goal || t.dataset.cl || t.dataset.per || t.dataset.cfg || t.dataset.nt) && t.tagName === 'INPUT') { t.blur(); if (ui.pop) closePop(); } return; }
   const k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
   if (mod && k === 'z' && !e.shiftKey) { e.preventDefault(); return undo(); }
   const ids = [...new Set($$('#scroll .task[data-id]').filter(x => !x.closest('[inert]')).map(x => x.dataset.id))], cur = ids.includes(ui.sel) ? ui.sel : null, i = ids.indexOf(cur);
@@ -5192,11 +5275,136 @@ function sdTouch(t, x, y, e) {
 }
 
 /* =====================================================================
+   10. NOTIFICĂRI
+   Regulile stau în planner.notif, pe fiecare dispozitiv (permisiunea e tot a dispozitivului). `last` = ce s-a anunțat deja, ca nimic să nu vină de două ori.
+   Un site fără server nu poate programa o notificare la oră fixă după ce Android oprește pagina. De aceea:
+   1) cât pagina trăiește, verificarea se face la fiecare minut; 2) la redeschidere apare ce s-a ratat recent;
+   3) lista următoarelor memento-uri se lasă în cache-ul „notif-planner”, de unde sw.js le arată dacă Chrome îl trezește (periodicsync).
+   ===================================================================== */
+const NKEY = 'planner.notif';
+const NDEF = () => ({ on: false, bed: { on: true, time: '22:30' }, sleep: { on: true, time: '07:30' }, hab: { on: true, time: '20:00', rule: 'all' }, task: { on: true, time: '16:00', rule: 'late' }, cls: { on: false, min: 15 }, bag: { on: false, time: '19:30' }, sync: { on: true }, last: {} });
+const NTIME = ['bed', 'sleep', 'hab', 'task', 'cls', 'bag'], isHM = v => /^([01]\d|2[0-3]):[0-5]\d$/.test(v);
+function cleanNotif(o) {
+  const D = NDEF(); if (!o || typeof o !== 'object') return D; const n = { ...o, on: !!o.on, last: o.last && typeof o.last === 'object' ? o.last : {} };
+  for (const k of [...NTIME, 'sync']) { const a = o[k] && typeof o[k] === 'object' ? o[k] : {}; n[k] = { ...D[k], ...a, on: 'on' in a ? !!a.on : D[k].on }; if (D[k].time && !isHM(n[k].time)) n[k].time = D[k].time; }
+  if (!['all', 'risk'].includes(n.hab.rule)) n.hab.rule = 'all'; if (!['late', 'today'].includes(n.task.rule)) n.task.rule = 'late'; n.cls.min = Math.min(120, Math.max(1, Math.round(+n.cls.min) || 15)); return n;
+}
+/* cât mai are rost un memento după ora lui, dacă planner-ul era închis (minute) */
+const NWIN = { bed: 90, sleep: 360, hab: 240, task: 360, cls: 0, bag: 240 };
+/* restant (de exemplu obiceiul la 2 zile, nefăcut ieri) sau cu seria care s-ar rupe dacă ziua trece fără bifă */
+function habRisk(h) {
+  const d = today(); if (h.archived || logged(h.id, d) || !habReq(h, d)) return ''; if (habState(h, d) === 'c') return 'late'; if (!h.streak || !streak(h)) return '';
+  let miss = 0; const first = logDates(h)[0]; for (let x = d; x >= first; x = addDays(x, -1)) { if (logged(h.id, x)) return ''; if (habDue(h, x) && ++miss >= h.every) return 'streak'; } return '';
+}
+const NMAKE = {
+  bed: () => ({ t: T('E timpul de somn'), b: `${T('Ținta ta:')} ${fmtMin(cfg().sleepGoal)}.`, h: 'somn' }),
+  sleep: () => get('sleep', today()) ? null : { t: T('Cât ai dormit?'), b: T('Trece somnul de azi-noapte, durează 5 secunde.'), h: 'somn' },
+  hab: () => { const d = today(), l = all('habits').filter(h => !h.archived && !logged(h.id, d) && habReq(h, d)).sort(byOrder).map(h => [h, habRisk(h)]).filter(x => Notif.c.hab.rule === 'all' || x[1]); return l.length ? { t: `${T('Obiceiuri de bifat azi')}: ${l.length}`, b: l.map(([h, r]) => h.name + (r ? ` (${T(r === 'late' ? 'restant' : 'seria se pierde azi')})` : '')).join(', '), h: 'obiceiuri' } : null; },
+  task: () => { const late = new Set(pastTasks().map(t => t.id)), l = openTasks().filter(t => inToday(t) && !projHidden(t) && (Notif.c.task.rule === 'late' || !late.has(t.id))), n = l.filter(t => late.has(t.id)).length; return l.length ? { t: `${T('Task-uri pentru azi')}: ${l.length}${n ? ` (${n} ${T('restante')})` : ''}`, b: l.slice(0, 5).map(t => t.title).join(', ') + (l.length > 5 ? '…' : ''), h: 'lucru' } : null; },
+  cls: (d = today()) => { const c = classesOn(d)[0]; return c ? { t: `${T('Prima lecție:')} ${c.subject}`, b: `${period(c.n).s}${c.room ? ' · ' + c.room : ''}`, h: 'orar' } : null; },
+  bag: (d = today()) => { const l = classesOn(addDays(d, 1)); return l.length ? { t: T('Pregătește ghiozdanul'), b: `${T('Mâine:')} ${[...new Set(l.map(c => c.subject))].join(', ')}`, h: 'orar' } : null; }
+};
+const Notif = {
+  c: cleanNotif(lsGet(NKEY, null)), bg: false,
+  save() { lsSet(NKEY, this.c); this.publish(); },
+  can: () => 'Notification' in window, perm() { return this.can() ? Notification.permission : 'none'; },
+  at(id, d) { if (id !== 'cls') return this.c[id].time; const l = classesOn(d)[0]; if (!l) return null; const m = toMin(period(l.n).s) - this.c.cls.min; return m >= 0 ? toHM(m) : null; },
+  async show(id, x) {
+    if (this.perm() === 'granted') {
+      const o = { body: x.b, tag: 'planner-' + id, icon: './icon-192.png', lang, data: { h: x.h } };
+      try { const r = await navigator.serviceWorker?.getRegistration?.(); if (r?.active) { await r.showNotification(x.t, o); return true; } } catch {}
+      try { const n = new Notification(x.t, o); n.onclick = () => { focus(); go(x.h); n.close(); }; return true; } catch {} /* pe Android merge doar prin service worker */
+    }
+    toast(`${x.t}. ${x.b}`, { label: T(VIEWS[x.h]?.[0] || 'Azi'), fn: () => go(x.h) }, 9000); return false;
+  },
+  check() {
+    this.c.last = { ...this.c.last, ...lsGet(NKEY, {})?.last }; /* altă filă poate să fi anunțat deja */
+    if (!this.c.on) return; const d = today(), m = toMin(nowHM());
+    for (const id of NTIME) { const r = this.c[id]; if (!r.on || this.c.last[id] === d) continue; const a = this.at(id, d); if (!a) continue; const late = m - toMin(a); if (late < 0 || late > (id === 'cls' ? r.min : NWIN[id])) continue; const x = NMAKE[id](); this.c.last[id] = d; lsSet(NKEY, this.c); if (x) this.show(id, x); }
+  },
+  /* eroare de sincronizare care ține: nu la prima cădere a rețelei și cel mult o dată la 6 ore */
+  syncErr(msg, n, net) { if (!this.c.on || !this.c.sync.on || (net && n < 4) || Date.now() - (this.c.last.sync || 0) < 216e5) return; this.c.last.sync = Date.now(); lsSet(NKEY, this.c); this.show('sync', { t: T('Sincronizarea nu merge'), b: msg, h: 'setari' }); },
+  async allow() { if (!this.can()) return false; let p = Notification.permission; if (p === 'default') try { p = await Notification.requestPermission(); } catch {} await this.wire(); render(); return p === 'granted'; },
+  async wire() { try { const r = await navigator.serviceWorker?.getRegistration?.(); if (!r?.periodicSync) return; if (this.c.on && this.perm() === 'granted') { await r.periodicSync.register('planner-notif', { minInterval: 6 * 36e5 }); this.bg = true; } else { await r.periodicSync.unregister('planner-notif'); this.bg = false; } } catch { this.bg = false; } if (ui.view === 'setari') render(); },
+  /* azi și mâine, pentru service worker; el nu poate citi localStorage */
+  async publish() {
+    if (!('caches' in window) || !/^https?:$/.test(location.protocol)) return;
+    try {
+      const l = [], now = Date.now(); if (this.c.on && this.perm() === 'granted') for (let i = 0; i < 2; i++) { const d = addDays(today(), i); for (const id of NTIME) { if (!this.c[id].on || (!i && this.c.last[id] === d)) continue; const a = this.at(id, d); if (!a) continue; const at = +new Date(`${d}T${a}:00`); if (!i && now - at > NWIN[id] * 6e4) continue;
+        const x = !i || id === 'cls' || id === 'bag' ? NMAKE[id](d) : { bed: NMAKE.bed(), sleep: { t: T('Cât ai dormit?'), b: T('Trece somnul de azi-noapte, durează 5 secunde.'), h: 'somn' }, hab: { t: T('Obiceiuri'), b: T('Deschide planner-ul ca să bifezi ce a mai rămas.'), h: 'obiceiuri' }, task: { t: T('Task-uri'), b: T('Deschide planner-ul ca să vezi ce ai de făcut.'), h: 'lucru' } }[id];
+        if (x) l.push({ id, d, at, till: at + Math.max(20, NWIN[id]) * 6e4, ...x }); } }
+      const c = await caches.open('notif-planner'); await c.put('./__notif', new Response(JSON.stringify(l), { headers: { 'Content-Type': 'application/json' } }));
+    } catch {}
+  },
+  /* ce a arătat deja service worker-ul cât planner-ul era închis */
+  async pull() { try { if ('caches' in window && /^https?:$/.test(location.protocol)) { const r = await (await caches.open('notif-planner')).match('./__fired'); if (r) { const f = await r.json(); for (const k in f) if (NTIME.includes(k) && f[k] > (this.c.last[k] || '')) this.c.last[k] = f[k]; lsSet(NKEY, this.c); } } } catch {} this.check(); this.publish(); },
+  start() { this.pull(); this.wire(); navigator.serviceWorker?.addEventListener?.('message', e => { const h = e.data?.go; if (h && VIEWS[h]) go(h); }); document.addEventListener('visibilitychange', () => document.hidden ? this.publish() : this.pull()); }
+};
+
+/* =====================================================================
+   11. SETĂRI — secțiune întreagă (#/setari)
+   Butoanele folosesc data-act, câmpurile data-cfg / data-nt. Cât scrii într-un câmp, redesenarea așteaptă (vezi typing()).
+   ===================================================================== */
+const NROW = [
+  ['bed', 'moon', 'Ora de culcare', 'Seara, când e timpul să te pregătești de somn'], ['sleep', 'alarm-clock', 'Completează somnul', 'Dimineața, doar dacă noaptea nu e trecută'],
+  ['hab', 'heart', 'Obiceiuri nebifate', 'Înainte să se termine ziua'], ['task', 'list-checks', 'Task-uri și termene', 'Cele de azi, rămase deschise'],
+  ['cls', 'clock', 'Începutul orelor', 'Înaintea primei lecții din zi'], ['bag', 'backpack', 'Ghiozdanul', 'Seara, cu lecțiile de a doua zi'], ['sync', 'refresh-cw', 'Sincronizare', 'Doar la eroare, cel mult una la 6 ore']
+];
+const NRULE = { hab: [['all', 'Toate cele nebifate'], ['risk', 'Doar cele în pericol']], task: [['late', 'Azi și restante'], ['today', 'Doar cele de azi']] };
+const swt = (act, on, label, x = '') => `<button class="swt ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" aria-label="${esc(label)}" data-act="${act}" ${x}><i></i></button>`;
+function notifHtml() {
+  const c = Notif.c, p = Notif.perm(), st = !c.on ? T('Oprite.') : p === 'granted' ? T('Pornite. Sistemul permite notificările.') : p === 'none' ? T('Browserul de aici nu are notificări. Memento-urile apar doar în planner, cât e deschis. Pe iPhone, adaugă întâi planner-ul pe ecranul principal.') : p === 'denied' ? T('Blocate de browser sau de telefon. Memento-urile apar doar în planner, cât e deschis. Ca să le permiți: ține apăsat pe iconița Planner → Informații aplicație → Notificări sau, în Chrome, Setări site → Notificări.') : T('Trebuie permisiunea sistemului.');
+  const row = ([id, i, n, s]) => { const r = c[id], on = r.on; return `<div class="ntr ${on ? '' : 'off'}" data-n="${id}"><span class="nti">${ic(i)}</span><div class="ntt"><b>${T(n)}</b><small>${T(s)}</small></div>${swt('ntTog', on, T(n), `data-id="${id}"`)}${on ? `<div class="ntc">${r.time ? `<input class="fld tm" inputmode="numeric" maxlength="5" autocomplete="off" data-nt="${id}" data-fid="nt-${id}" value="${r.time}" aria-label="${T('Ora')}: ${T(n)}">` : ''}${id === 'cls' ? `<label class="ntm"><input class="fld" type="number" inputmode="numeric" min="1" max="120" data-nt="cls" data-fid="nt-cls" value="${r.min}" aria-label="${T(n)}">${T('min înainte')}</label>` : ''}${NRULE[id] ? `<select class="fld" data-ntr="${id}" data-fid="ntr-${id}" aria-label="${T('Regula')}: ${T(n)}">${NRULE[id].map(([v, t]) => `<option value="${v}" ${r.rule === v ? 'selected' : ''}>${T(t)}</option>`).join('')}</select>` : ''}<button class="btn" data-act="ntTest" data-id="${id}">${ic('bell', 's')}${T('Testează')}</button></div>${id === 'hab' ? `<p class="hint">${T('În pericol = restante (de exemplu un obicei la 2 zile, amânat ieri) sau cu seria care se pierde azi.')}</p>` : ''}` : ''}</div>`; };
+  return `<section class="panel" id="st-notif"><h2>${ic(c.on ? 'bell' : 'bell-off')}${T('Notificări')}</h2><div class="srow"><span>${T('Pe acest dispozitiv')}</span>${swt('ntAll', c.on, T('Notificări'))}</div>
+   <p class="nst ${c.on && p !== 'granted' ? 'bad' : ''}" role="status">${ic(c.on && p === 'granted' ? 'circle-check' : 'info', 's')}<span>${st}</span>${c.on && p === 'default' ? `<button class="btn pri" data-act="ntAllow">${T('Permite')}</button>` : ''}</p>
+   ${c.on ? `${p === 'granted' ? `<p class="hint">${T('La ora exactă vin cât planner-ul e deschis sau abia trimis în fundal. Dacă Android l-a oprit, memento-ul apare când îl redeschizi.')}${Notif.bg ? ' ' + T('În plus, Chrome verifică singur în fundal, de obicei cel mult de 1–2 ori pe zi, la ore alese de el.') : ''}</p>` : ''}<div class="ntl">${NROW.map(row).join('')}</div>` : ''}</section>`;
+}
+function setariHtml() {
+  const c = cfg(), seg = (act, l, cur, lbl) => `<div class="seg" role="group" aria-label="${lbl}">${l.map(([v, n]) => `<button class="${v === cur ? 'on' : ''}" aria-pressed="${v === cur}" data-act="${act}" data-id="${v}" ${act === 'stTh' ? `data-th="${v}"` : act === 'stZ' ? `data-z="${v}"` : ''}>${n}</button>`).join('')}</div>`;
+  return `<div class="wrap setv"><section class="panel"><h2>${ic('palette')}${T('Aspect')}</h2>
+    <div class="srow"><span>${T('Limbă')}${LANGS[lang].part ? `<small>${T('Traducere parțială: meniul, Setările și notificările. Restul rămâne în română.')}</small>` : ''}</span><select class="fld" data-lang data-fid="lang" aria-label="${T('Limba aplicației')}">${Object.entries(LANGS).map(([k, l]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select></div>
+    <div class="srow"><span>${T('Temă')}</span>${seg('stTh', [['dark', T('Întunecată')], ['light', T('Luminoasă')]], c.theme, T('Temă'))}</div>
+    <div class="srow"><span>${T('Mărimea paginii')}<small>${T('Doar pe acest dispozitiv')}</small></span><div class="sczr">${seg('stZ', SCALES.map(x => [x, x + '%']), ui.scale, T('Mărimea paginii'))}<div class="scz"><button class="ib sm" data-act="stZs" data-id="-5" data-zs="-5" ${ui.scale <= SMIN ? 'disabled' : ''} title="${T('Mai mică')}" aria-label="${T('Mai mică')}">${ic('minus', 's')}</button><output aria-live="polite">${ui.scale}%</output><button class="ib sm" data-act="stZs" data-id="5" data-zs="5" ${ui.scale >= SMAX ? 'disabled' : ''} title="${T('Mai mare')}" aria-label="${T('Mai mare')}">${ic('plus', 's')}</button></div></div></div></section>
+   <section class="panel"><h2>${ic('target')}${T('Obiective')}</h2><div class="two"><label class="lab">${T('Țintă de somn')}<input class="fld" name="sg" data-cfg="sg" data-fid="cfg-sg" value="${fmtMin(c.sleepGoal)}" autocomplete="off"></label><label class="lab">${T('Timp disponibil pe zi')}<input class="fld" name="cap" data-cfg="cap" data-fid="cfg-cap" value="${fmtMin(c.capacity)}" autocomplete="off"></label></div><div class="err" role="alert"></div><p class="hint sauto">${ic('check', 's')}${T('Modificările se aplică și se salvează imediat.')}</p></section>
+   ${notifHtml()}
+   <section class="panel"><h2>${ic('database')}${T('Date și sincronizare')}</h2><p class="hint" style="margin-bottom:12px">${T(Sync.on() ? 'Datele se salvează aici și, criptat, în Dropbox.' : 'Totul e salvat doar în acest browser.')} ${ui.lastExport ? `${T('Ultimul backup:')} ${nice(ui.lastExport)}.` : T('Nu ai făcut încă niciun backup.')}</p><div class="btns">${[['sync', 'refresh-cw', 'Sincronizare'], ['exp', 'download', 'Exportă JSON'], ['copy', 'copy', 'Copiază'], ['imp', 'upload', 'Importă']].map(([k, i, n]) => `<button class="btn" data-act="stDo" data-id="${k}" data-k="${k}">${ic(i)}${T(n)}</button>`).join('')}</div></section>
+   <section class="panel"><h2>${ic('smartphone')}${T('Aplicație')}</h2>${inst ? `<div class="srow"><span>${T('Instalează')}<small>${T('Se deschide separat de browser, cu aceleași date')}</small></span><button class="btn" data-act="stDo" data-id="inst" data-k="inst">${ic('download')}${T('Instalează')}</button></div>` : ''}<p class="sver">Planner · ${T('Versiunea')} <b>${APP}</b> · ${T('creată la')} <b>${BUILD}</b></p></section>
+   <section class="panel dz"><h2>${ic('triangle-alert')}${T('Zonă periculoasă')}</h2><div class="srow"><span>${T('Șterge tot')}<small>${T('Task-urile, obiceiurile, somnul, jurnalul și orarul revin la starea inițială.')}</small></span><button class="btn dng" data-act="stDo" data-id="reset" data-k="reset">${ic('trash-2')}${T('Șterge tot')}</button></div></section></div>`;
+}
+const settingsDlg = () => go('setari');
+/* Șterge tot, în doi pași: confirmare, apoi întrebarea despre backup; abia butonul final șterge */
+function wipeDlg() {
+  dialog({ title: T('Ștergi toate datele?'), body: `<p>${T('Task-urile, obiceiurile, somnul, jurnalul și orarul revin la starea inițială.')}${Sync.on() ? ' ' + T('Sincronizarea e activă, deci se șterg și de pe celelalte dispozitive.') : ''}</p>`, buttons: [[T('Renunță'), '', () => {}], [T('Continuă'), 'dng', () => { setTimeout(() =>
+    dialog({ cls: 'wipe', title: T('Vrei întâi un backup?'), body: `<p>${T('După ștergere, doar un backup JSON mai poate aduce datele înapoi.')}</p>`, buttons: [[T('Renunță'), 'l', () => {}], [T('Descarcă backup JSON'), '', (f, d) => { exportJson(); d.err(T('Backup descărcat. Acum poți șterge.')); $('.err', d).classList.add('okk'); return false; }], [T('Șterge definitiv'), 'wipeb', () => { stopTimer(); ui.detail = null; commit('ștergere totală', () => replaceWith(seed())); go('azi'); toast(T('Datele au fost șterse.'), { label: T('Anulează'), fn: undo }, 12000); }]] }), 0); }]] });
+}
+const CFGF = { sg: ['sleepGoal', v => v && v >= 60 && v <= 900, 'Ținta de somn: între 1h și 15h, de exemplu 7h 30m.'], cap: ['capacity', v => v !== null && v <= 1440, 'Timp disponibil: de exemplu 3h.'] };
+function saveCfg(e, quiet) { const [k, ok, msg] = CFGF[e.dataset.cfg], v = parseDur(e.value), m = $('.setv .err'); if (!ok(v)) { if (!quiet && m) m.textContent = T(msg); return false; } if (m) m.textContent = ''; if (v !== cfg()[k]) commit('setări', () => upd('settings', 'main', { [k]: v })); return true; }
+let cfgT = 0;
+document.addEventListener('input', e => { const t = e.target; if (!t.dataset?.cfg) return; clearTimeout(cfgT); cfgT = setTimeout(() => { if (t.isConnected) saveCfg(t, true); }, 600); });
+document.addEventListener('change', e => {
+  const t = e.target, D = t.dataset || {}, c = Notif.c;
+  if (D.cfg) { clearTimeout(cfgT); if (saveCfg(t)) t.value = fmtMin(cfg()[CFGF[D.cfg][0]]); }
+  if (D.lang !== undefined) { ui.lang = t.value; setLang(ui.lang); saveUi(); Notif.publish(); t.blur(); render(); }
+  if (D.nt) { if (D.nt === 'cls') c.cls.min = t.value = Math.min(120, Math.max(1, Math.round(+t.value) || 15)); else { t.value = readTime(t.value) || ''; if (!isHM(t.value)) { t.value = c[D.nt].time; return toast(T('Scrie ora ca 21:30.')); } c[D.nt].time = t.value; } delete c.last[D.nt]; skipNow(D.nt); Notif.save(); }
+  if (D.ntr) { c[D.ntr].rule = t.value; Notif.save(); }
+});
+/* o oră mutată în trecut nu sună pe loc, ci de mâine */
+function skipNow(id) { const a = Notif.at(id, today()); if (a && toMin(a) < toMin(nowHM())) Notif.c.last[id] = today(); }
+Object.assign(ACT, {
+  stTh: id => { if (id !== cfg().theme) commit('temă', () => upd('settings', 'main', { theme: id })); }, stZ: id => setScale(id), stZs: id => setScale(ui.scale + +id),
+  stDo: id => ({ sync: syncDlg, exp: () => { exportJson(); render(); }, copy: copyJson, imp: importDlg, reset: wipeDlg, inst: () => { if (inst) { inst.prompt(); inst = null; render(); } } })[id]?.(),
+  ntAll: async () => { const c = Notif.c; c.on = !c.on; if (c.on) NTIME.forEach(skipNow); Notif.save(); render(); if (c.on) await Notif.allow(); Notif.wire(); Notif.publish(); },
+  ntAllow: async () => { await Notif.allow(); Notif.publish(); }, ntTog: id => { const r = Notif.c[id]; r.on = !r.on; if (r.on && id !== 'sync') skipNow(id); Notif.save(); render(); },
+  ntTest: async id => { const x = (id === 'sync' ? { t: T('Sincronizarea nu merge'), b: T('Acesta e un test. Acum nu ai nimic de amintit aici.'), h: 'setari' } : NMAKE[id]()) || { t: T(NROW.find(r => r[0] === id)[2]), b: T('Acesta e un test. Acum nu ai nimic de amintit aici.'), h: 'setari' }; if (await Notif.show(id, x)) toast(T('Test trimis.')); else if (Notif.perm() !== 'granted') setTimeout(() => toast(T('Test în planner: notificările de sistem nu sunt permise.')), 0); }
+});
+
+/* =====================================================================
    7. PORNIRE
    ===================================================================== */
 const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch { return false; } })(); db = Local.load();
 { const old = Date.now() - 90 * 864e5; for (const c of COLLS) for (const [id, r] of db[c]) if (r.deletedAt && r.deletedAt < old) db[c].delete(id); }
 { const r = runRepeats(), f = fileSubj(); Local.save(); if ((r || f) && Sync.on()) { Sync.c.dirty = 1; Sync.save(); } }
+setLang(ui.lang); $('#ver').textContent = 'v' + APP;
 $('#syncB').innerHTML = `<span class="sr1">${ic('refresh-cw')}</span><span class="sc1">${ic('check')}</span><span class="so1">${ic('cloud-off')}</span>`;
 { const t = lsGet(TIMERKEY, null); if (t && get('tasks', t.id) && !get('tasks', t.id).done && Number.isFinite(t.last)) { timer = { id: t.id, last: t.last, sess: 0 }; flushTimer(); } else lsSet(TIMERKEY, null); }
 addEventListener('hashchange', route); route();
@@ -5210,7 +5418,7 @@ let day = today(), minute = nowHM(), ticks = 0;
 function tick() {
   if (timer) { if (++ticks % 15 === 0 || Date.now() - timer.last > GAP) flushTimer(); const t = timer && get('tasks', timer.id); if (t) { $$('[data-live]').filter(x => x.dataset.live === t.id).forEach(x => x.textContent = timeTxt(t)); $$('[data-tv]').forEach(x => { if (x.dataset.tv === t.id) x.textContent = fmtClock(liveSpent(t)); }); if (ui.focus === t.id && $('#fclk')) { const s = liveSpent(t); $('#fclk').textContent = fmtClock(s); if ($('#fbar')) { $('#fbar').style.width = Math.min(100, s / 60 / t.est * 100) + '%'; $('#fest').textContent = estTxt(t, s); } } } }
   if (today() !== day) { flushJ(); day = today(); ui.sf = null; if (runRepeats()) persist(); render(); }
-  if (nowHM() !== minute) { minute = nowHM(); if (ui.view === 'orar' || ui.view === 'azi') render(); }
+  if (nowHM() !== minute) { minute = nowHM(); Notif.check(); if (ui.view === 'orar' || ui.view === 'azi') render(); }
 }
 setInterval(tick, 1000);
 /* butoanele de derulare din Planificator se ascund la capete */
@@ -5220,8 +5428,9 @@ addEventListener('pagehide', () => { flushTimer(); flushJ(); });
 document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && ui.focus) closeFocus(); });
 /* a doua filă deschisă: preia modificările, ca filele să nu se suprascrie */
 addEventListener('storage', e => { if (e.key === KEY && e.newValue) { try { db = rowsToDb(JSON.parse(e.newValue)); undoStack.length = 0; render(); } catch {} } if (e.key === DKEY) { dash = cleanDash(lsGet(DKEY, null)); render(); } if (e.key === TIMERKEY) { timer = lsGet(TIMERKEY, null); render(); } });
-addEventListener('online', () => Cloud.sync()); addEventListener('resize', render);
-if (Sync.on()) Sync.schedule(200); Sync.paint();
+addEventListener('online', () => Cloud.sync()); /* doar la altă lățime: pe Android, tastatura și bara de adrese schimbă înălțimea întruna, iar o redesenare atunci făcea ecranul să clipească */
+{ let w = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - w) > 1) { w = innerWidth; render(); } }); }
+if (Sync.on()) Sync.schedule(200); Sync.paint(); Notif.start();
 
 document.addEventListener('wheel', e => { const x = e.target.closest?.('.dc .ues,.dc .cpv'); if (!x || x.scrollWidth <= x.clientWidth + 1 || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; const l = x.scrollLeft; x.scrollLeft += e.deltaY; if (x.scrollLeft !== l) e.preventDefault(); }, { passive: false });
 
