@@ -1097,8 +1097,9 @@ html,body{overflow:hidden;overscroll-behavior:none}#app,#app.has-detail,#app.rai
 /* ===== 2.0.2 ===== */
 #ver{position:fixed;left:7px;bottom:2px;z-index:3;font-size:9px;line-height:1.2;color:var(--text);opacity:.32;pointer-events:none;user-select:none}@media (max-width:820px){#ver{display:none}}
 /* câmpurile de task: neutru, ca rândul „Intrări”, nu albastru. O singură pereche de culori de schimbat */
-:root{--inp:#d5d7e0;--inp-ink:#14151b}:root[data-theme=light]{--inp:#3c3f4b;--inp-ink:#fff}
-dialog.qbar,input.ed,.addsub,.hw+.addsub{--accent:var(--inp);--on-accent:var(--inp-ink);--ctx:var(--inp);caret-color:var(--inp)}.qbar .ql:focus-within>.ic{color:var(--inp)}
+/* --inp = culoarea exactă, --inp-l = aceeași nuanță pentru linii și focus, mai închisă pe fundal deschis */
+:root{--inp:#90BBA5;--inp-l:#90BBA5;--inp-ink:#0d1a14}:root[data-theme=light]{--inp-l:#4a7a62}
+dialog.qbar,input.ed,.addsub,.hw+.addsub{--accent:var(--inp);--on-accent:var(--inp-ink);--ctx:var(--inp);caret-color:var(--inp-l)}.qbar .ql:focus-within>.ic{color:var(--inp-l)}
 /* Obiceiuri: perioada mereu pe mijloc, cu lățime fixă, deci săgețile nu se mută între moduri */
 .hbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:18px}.hbar .seg{justify-self:start}.hbar>.chip{justify-self:start}.hnv{display:flex;align-items:center;gap:4px}.hnv .lbl{width:164px;text-align:center;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pxs.hsort .pxw,.cards.hsort .cal,.hsort header small{display:none}.hsort>:not([data-hid]){opacity:.3}.hsort>[data-hid]:not(.hlift){transition:transform .18s cubic-bezier(.25,.8,.3,1)}.hsort>.panel{padding-top:9px;padding-bottom:9px}.hsort>.panel header{margin:0!important}tr.hlift{display:table-row}
@@ -1129,6 +1130,34 @@ dialog.qbar,input.ed,.addsub,.hw+.addsub{--accent:var(--inp);--on-accent:var(--i
 .iwb i{font-style:normal;color:var(--muted)}
 @container dc (max-width:300px){.iwb{white-space:normal}}.gm .dc .mcal{flex:1 0 182px}.gm #dc-cal .cbl{min-height:0;overflow:hidden}
 .ntc .fld.tm{width:78px;text-align:center;font-weight:600}
+
+/* ===== 2.0.3 ===== */
+dialog.qbar{border-color:color-mix(in srgb,var(--inp-l) 55%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--inp) 14%,transparent),0 24px 70px #0009}.qbar .btn.pri:hover{filter:none;background:color-mix(in srgb,var(--inp) 86%,#fff)}.qbar :focus-visible,.addsub:focus,input.ed:focus{outline-color:var(--inp-l);border-color:var(--inp-l)}
+.dend{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+/* Jurnal: hârtie albă, puțin caldă, pe cadrul întunecat */
+.jtl{display:flex;align-items:center;gap:8px;margin-bottom:12px}.jtl>span{flex:1}.jtl .seg button,.jrg .seg button{display:inline-flex;align-items:center;gap:6px;min-height:30px}
+.jrg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.jrg .dpf{width:142px}.jrg>.btn{margin-left:auto;min-height:34px;padding:5px 12px}
+.sheet{--text:#2b2a26;--muted:#625e53;--faint:#767062;--line:#dfdacd;--line2:#c3bcab;--hover:#ebe6d9;--card:#fffdf7;color-scheme:light;color:var(--text);container:sh/inline-size;display:flex;flex-direction:column;position:relative;min-height:440px;background:linear-gradient(90deg,transparent 0 21px,#d9857a3d 21px 22px,transparent 22px),#f5f2ea;border:1px solid #cfc9bb;border-radius:7px;padding:18px 24px 0 42px;box-shadow:0 1px 1px #0005,0 16px 40px #0006}.sheet:focus-within{border-color:#cfc9bb}
+.jmd{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:13px;color:var(--muted);min-height:38px}.jmd>span{font-weight:600}.jmd>div{display:flex;gap:2px}.jmd button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--faint);transition:background-color .15s,color .15s}.jmd button .ic{width:22px;height:22px}.jmd button:hover{background:var(--hover);color:var(--text)}.jmd button.on{background:#ffe27a;color:#3a3110}.jmd b{color:var(--text);font-weight:650}
+.jbd{flex:1 0 auto;display:flex;flex-wrap:wrap;align-items:flex-start;align-content:flex-start;gap:16px;padding:20px 0 14px;--sw:178px}.mt .jbd{min-height:150px}
+.mst{position:relative;width:var(--sw);max-width:100%;rotate:var(--rt);background:var(--mc);color:#2b2a26;border-radius:3px 3px 11px 3px;box-shadow:0 1px 1px #0000001f,0 6px 12px -5px #0000004d;transition:rotate .16s,box-shadow .16s,background-color .18s}.mst:focus-within{rotate:0deg;box-shadow:0 0 0 2px #2b2a2659,0 8px 16px -6px #0005}
+.c-yellow{--mc:#ffe27a}.c-peach{--mc:#f9cfa8}.c-pink{--mc:#f5c6d1}.c-mint{--mc:#c5e3c8}.c-sky{--mc:#c6dcf0}
+.mgr{height:24px;display:grid;place-items:center;cursor:grab;touch-action:none;margin-right:26px}.mgr i{width:44px;height:11px;margin-left:26px;background:#ffffff80;box-shadow:0 0 1px #0003;translate:0 -5px}.mst textarea{display:block;width:100%;background:none;border:0;outline:0;resize:none;overflow:hidden;color:inherit;font-size:14.5px;line-height:1.45;padding:0 12px 13px;min-height:50px;overflow-wrap:break-word}.mst textarea::placeholder{color:#2b2a2699}
+.mmo{position:absolute;right:1px;top:1px;width:27px;height:27px;display:grid;place-items:center;border-radius:6px;color:#2b2a26a6}.mmo:hover{background:#0000001a;color:#2b2a26}
+.mst.up{z-index:30;rotate:0deg;pointer-events:none;box-shadow:0 14px 28px -6px #0007;transition:none;opacity:.95}.jmk{position:fixed;z-index:29;width:3px;border-radius:2px;background:#b98a00;pointer-events:none;transition:left .1s,top .1s,height .1s}
+.jgf{position:relative;display:flex;flex-wrap:wrap;gap:16px;max-width:100%;padding:28px 14px 16px;margin-top:12px;border:1.5px solid #8d8674;border-radius:16px 13px 17px 14px/14px 17px 13px 16px;transition:background-color .15s,border-color .15s}.jgf.over{background:#e9dfb866;border-color:#b98a00}
+.jgt{position:absolute;left:16px;top:-14px;max-width:calc(100% - 28px);display:flex;align-items:center;background:#fffdf7;border-radius:2px;rotate:-.7deg;box-shadow:0 1px 1px #0002,0 3px 6px -2px #0004;border-left:4px solid #e2c04e}.jgl{min-width:0;background:none;border:0;outline:0;font-size:13.5px;font-weight:650;color:#2b2a26;padding:5px 4px 5px 10px}.jgl::placeholder{color:#767062;font-weight:500}.jgt:focus-within{box-shadow:0 0 0 2px #2b2a2659}.jgt button{width:26px;height:28px;display:grid;place-items:center;color:#767062;flex:none}.jgt button:hover{color:#2b2a26}
+.jadd{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:4px 0 20px}.jadd span{flex:1 1 150px;color:var(--muted);font-size:13px}.jb{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 13px;border-radius:8px;border:1px solid var(--line2);font-weight:600;font-size:13.5px;color:var(--text);background:#fffdf7;transition:background-color .14s}.jb:hover{background:var(--hover)}.jb.mom,.jb.pri{background:#ffe27a;border-color:#e2c04e}.jb.mom:hover,.jb.pri:hover:not(:disabled){background:#ffd95a}
+.jbd.sel .mst{rotate:0deg}.msel{position:absolute;inset:0;border-radius:inherit;border:2px solid transparent}.msel .ic{position:absolute;right:6px;top:6px;width:20px;height:20px;padding:3px;border-radius:50%;background:#fffdf7;color:transparent;box-shadow:0 0 0 1.5px #2b2a2680}.msel.on{border-color:#2b2a26}.msel.on .ic{background:#2b2a26;color:#fff}
+.jdet{margin:0 -24px 0 -42px;background:#fffdf7;border-top:1px solid #d5cfc0;border-radius:14px 14px 6px 6px;box-shadow:0 -5px 14px -8px #0003}.jdh{position:relative;display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:10px 18px 6px;text-align:left;color:var(--text)}.jdh>i{position:absolute;left:50%;top:6px;width:34px;height:4px;margin-left:-17px;border-radius:2px;background:#cfc8b7}.jdh span{flex:1;min-width:0;display:flex;gap:12px;align-items:baseline}.jdh em{font-style:normal;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.jdh>.ic{color:var(--faint);transition:transform .2s}.jdet.open .jdh>.ic{transform:rotate(180deg)}
+.jdb{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .2s cubic-bezier(.25,.8,.3,1),visibility 0s .2s}.jdet.open .jdb{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .2s cubic-bezier(.25,.8,.3,1),visibility 0s}.jdb>div{overflow:hidden;min-height:0}
+.sheet .jt{color:var(--text);font-size:16px;line-height:32px;min-height:224px;max-width:none;padding:0 20px}.jt.lined{background-image:linear-gradient(transparent 31px,#2b2a261c 31px);background-size:100% 32px}.jt::placeholder{color:var(--faint)}.sheet footer{border-top:1px solid var(--line);margin:8px 18px 0;padding:6px 0}
+.jtx{display:block;min-height:260px;padding-bottom:28px;padding-top:24px;user-select:text;font-size:15.5px;line-height:1.6}.jtx section+section{border-top:1px solid var(--line2);margin-top:26px;padding-top:22px}.jtx h3{font-size:18px;margin-bottom:6px}.jtx h4{margin:18px 0 6px;font-size:15px}.jtx p{white-space:pre-wrap;overflow-wrap:anywhere}.ji{color:var(--muted);font-size:14px}.jgap{height:14px}.jmo{position:relative;padding-left:20px;margin:5px 0}.jmo::before{content:'';position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:2px;background:var(--mc);box-shadow:0 0 0 1px #0003}
+@container sh (max-width:480px){.jbd{gap:12px;--sw:calc((100cqw - 12px)/2)}.jgf{gap:12px;padding:28px 10px 12px;width:100%;--sw:calc((100cqw - 35px)/2)}.mst textarea{padding:0 9px 11px}}
+@container sh (max-width:265px){.jbd,.jgf{--sw:100%}}
+@media (max-width:820px){.sheet{padding:14px 14px 0;background:#f5f2ea;min-height:400px}.jdet{margin:0 -14px}.mst textarea,.jgl,.sheet .jt{font-size:16px}.mgr{height:32px;margin-right:34px}.mgr i{margin-left:34px;translate:0 -8px}.mmo{width:36px;height:34px}.jgt button{width:34px;height:34px}.jmd button{width:42px;height:42px}.jb{min-height:42px}.jtl .seg button,.jrg .seg button{min-height:34px}.jrg .seg{flex:1 1 100%;display:flex}.jrg .seg button{flex:1;justify-content:center;padding:4px 6px}.jrg>.btn{margin-left:0}.jrg .dpf{flex:1}}
+#app:has(.sheet) #bottom{background:color-mix(in srgb,var(--card) 93%,transparent)}
+@container sh (max-width:480px){.jmd>span{display:none}.jmd{flex-wrap:nowrap;gap:8px}.jmd>div{gap:0}.jmd b{white-space:nowrap}}@container sh (max-width:320px){.jmd button{width:36px}}
 .hide{display:none}
 </style>
 </head>
@@ -1154,6 +1183,7 @@ const ICONS = {
   "alarm-clock-check": "<circle cx=\"12\" cy=\"13\" r=\"8\"/> <path d=\"M5 3 2 6\"/> <path d=\"m22 6-3-3\"/> <path d=\"M6.38 18.7 4 21\"/> <path d=\"M17.64 18.67 20 21\"/> <path d=\"m9 13 2 2 4-4\"/>",
   "alarm-smoke": "<path d=\"M11 21c0-2.5 2-2.5 2-5\"/> <path d=\"M16 21c0-2.5 2-2.5 2-5\"/> <path d=\"m19 8-.8 3a1.25 1.25 0 0 1-1.2 1H7a1.25 1.25 0 0 1-1.2-1L5 8\"/> <path d=\"M21 3a1 1 0 0 1 1 1v2a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a1 1 0 0 1 1-1z\"/> <path d=\"M6 21c0-2.5 2-2.5 2-5\"/>",
   "align-justify": "<path d=\"M3 5h18\"/> <path d=\"M3 12h18\"/> <path d=\"M3 19h18\"/>",
+  "align-left": "<path d=\"M21 5H3\"/> <path d=\"M15 12H3\"/> <path d=\"M17 19H3\"/>",
   "ambulance": "<path d=\"M10 10H6\"/> <path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/> <path d=\"M19 18h2a1 1 0 0 0 1-1v-3.28a1 1 0 0 0-.684-.948l-1.923-.641a1 1 0 0 1-.578-.502l-1.539-3.076A1 1 0 0 0 16.382 8H14\"/> <path d=\"M8 8v4\"/> <path d=\"M9 18h6\"/> <circle cx=\"17\" cy=\"18\" r=\"2\"/> <circle cx=\"7\" cy=\"18\" r=\"2\"/>",
   "ampersand": "<path d=\"M16 12h3\"/> <path d=\"M17.5 12a8 8 0 0 1-8 8A4.5 4.5 0 0 1 5 15.5c0-6 8-4 8-8.5a3 3 0 1 0-6 0c0 3 2.5 8.5 12 13\"/>",
   "amphora": "<path d=\"M10 2v5.632c0 .424-.272.795-.653.982A6 6 0 0 0 6 14c.006 4 3 7 5 8\"/> <path d=\"M10 5H8a2 2 0 0 0 0 4h.68\"/> <path d=\"M14 2v5.632c0 .424.272.795.652.982A6 6 0 0 1 18 14c0 4-3 7-5 8\"/> <path d=\"M14 5h2a2 2 0 0 1 0 4h-.68\"/> <path d=\"M18 22H6\"/> <path d=\"M9 2h6\"/>",
@@ -1192,11 +1222,8 @@ const ICONS = {
   "baseball": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M2 12A10 10 0 0 0 12 2\"/> <path d=\"M22 12a10 10 0 0 0-10 10\"/> <path d=\"m11.5 8.5-2-2\"/> <path d=\"m14.5 17.5-2-2\"/> <path d=\"m17.5 14.5-2-2\"/> <path d=\"m8.5 11.5-2-2\"/>",
   "basketball": "<path d=\"M19 4.9 5 19.1\"/> <path d=\"M2 12A10 10 0 0 0 12 2\"/> <path d=\"M22 12a10 10 0 0 0-10 10\"/> <path d=\"m5 4.9 14 14.2\"/> <circle cx=\"12\" cy=\"12\" r=\"10\"/>",
   "bath": "<path d=\"M10 4 8 6\"/> <path d=\"M17 19v2\"/> <path d=\"M2 12h20\"/> <path d=\"M7 19v2\"/> <path d=\"M9 5 7.621 3.621A2.121 2.121 0 0 0 4 5v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5\"/>",
-  "battery": "<path d=\"M22 14v-4\"/> <rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>",
   "battery-charging": "<path d=\"m11 7-3 5h4l-3 5\"/> <path d=\"M14.856 6H16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.935\"/> <path d=\"M22 14v-4\"/> <path d=\"M5.14 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h2.936\"/>",
   "battery-full": "<path d=\"M10 10v4\"/> <path d=\"M14 10v4\"/> <path d=\"M22 14v-4\"/> <path d=\"M6 10v4\"/> <rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>",
-  "battery-low": "<path d=\"M22 14v-4\"/> <path d=\"M6 14v-4\"/> <rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>",
-  "battery-medium": "<path d=\"M10 14v-4\"/> <path d=\"M22 14v-4\"/> <path d=\"M6 14v-4\"/> <rect x=\"2\" y=\"6\" width=\"16\" height=\"12\" rx=\"2\"/>",
   "beach-ball": "<circle cx=\"12\" cy=\"12\" r=\"10\"/> <path d=\"M19.07 4.93A10 4 135 0 0 4.93 19.07 10 4 135 0 0 19.07 4.93\"/>",
   "beaker": "<path d=\"M4.5 3h15\"/> <path d=\"M6 3v16a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V3\"/> <path d=\"M6 14h12\"/>",
   "bean": "<path d=\"M10.165 6.598C9.954 7.478 9.64 8.36 9 9s-1.521.954-2.402 1.165A6 6 0 0 0 8 22c7.732 0 14-6.268 14-14a6 6 0 0 0-11.835-1.402\"/> <path d=\"M5.341 10.62a4 4 0 1 0 5.279-5.28\"/>",
@@ -1478,6 +1505,7 @@ const ICONS = {
   "folder-check": "<path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/> <path d=\"m9 13 2 2 4-4\"/>",
   "folder-git": "<circle cx=\"12\" cy=\"13\" r=\"2\"/> <path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/> <path d=\"M14 13h3\"/> <path d=\"M7 13h3\"/>",
   "folder-heart": "<path d=\"M10.638 20H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v3.417\"/> <path d=\"M14.62 18.8A2.25 2.25 0 1 1 18 15.836a2.25 2.25 0 1 1 3.38 2.966l-2.626 2.856a.998.998 0 0 1-1.507 0z\"/>",
+  "folder-input": "<path d=\"M2 13h8\"/> <path d=\"M2 9V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H20a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1\"/> <path d=\"m7 16 3-3-3-3\"/>",
   "folder-kanban": "<path d=\"M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2\"/> <path d=\"M8 10v4\"/> <path d=\"M12 10v2\"/> <path d=\"M16 10v6\"/>",
   "folder-open": "<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>",
   "folder-plus": "<path d=\"M12 10v6\"/> <path d=\"M9 13h6\"/> <path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/>",
@@ -1516,6 +1544,7 @@ const ICONS = {
   "grid": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/> <path d=\"M3 9h18\"/> <path d=\"M3 15h18\"/> <path d=\"M9 3v18\"/> <path d=\"M15 3v18\"/>",
   "grip-vertical": "<circle cx=\"9\" cy=\"12\" r=\"1\"/> <circle cx=\"9\" cy=\"5\" r=\"1\"/> <circle cx=\"9\" cy=\"19\" r=\"1\"/> <circle cx=\"15\" cy=\"12\" r=\"1\"/> <circle cx=\"15\" cy=\"5\" r=\"1\"/> <circle cx=\"15\" cy=\"19\" r=\"1\"/>",
   "groceries": "<path d=\"M10 15h4\"/> <path d=\"M19.424 11.095a2.5 2.5 0 0 0 .471-2.309 2 2 0 0 0 .424-3.286 2 2 0 0 0-2.143-3.322 2 2 0 0 0-.676.502 2 2 0 0 0-3.287.424 2.5 2.5 0 0 0-3.189 2.06A3 3 0 0 0 12 11l4-4\"/> <path d=\"M4 12.006A1 1 0 0 1 4.994 11H19a1 1 0 0 1 1 1v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/> <path d=\"M7 11a4 4 0 0 1-4-4V5a1 1 0 0 1 1-1h2a4 4 0 0 1 3.584 2.222\"/>",
+  "group": "<path d=\"M3 7V5c0-1.1.9-2 2-2h2\"/> <path d=\"M17 3h2c1.1 0 2 .9 2 2v2\"/> <path d=\"M21 17v2c0 1.1-.9 2-2 2h-2\"/> <path d=\"M7 21H5c-1.1 0-2-.9-2-2v-2\"/> <rect width=\"7\" height=\"5\" x=\"7\" y=\"7\" rx=\"1\"/> <rect width=\"7\" height=\"5\" x=\"10\" y=\"12\" rx=\"1\"/>",
   "guitar": "<path d=\"m11.9 12.1 4.514-4.514\"/> <path d=\"M20.1 2.3a1 1 0 0 0-1.4 0l-1.114 1.114A2 2 0 0 0 17 4.828v1.344a2 2 0 0 1-.586 1.414A2 2 0 0 1 17.828 7h1.344a2 2 0 0 0 1.414-.586L21.7 5.3a1 1 0 0 0 0-1.4z\"/> <path d=\"m6 16 2 2\"/> <path d=\"M8.23 9.85A3 3 0 0 1 11 8a5 5 0 0 1 5 5 3 3 0 0 1-1.85 2.77l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4 6 6 0 0 1-6-6 4 4 0 0 1 4-4 2 2 0 0 0 1.85-1.23z\"/>",
   "guitar-electric": "<path d=\"m12.172 11.828 4.242-4.242\"/> <path d=\"M16.414 7.586A2 2 0 0 0 17 6.172V5a2 2 0 0 1 1.177-1.823L20.59 2.09a1 1 0 0 1 1.32 1.32l-1.088 2.412A2 2 0 0 1 19 7h-1a2 2 0 0 0-1.586.586\"/> <path d=\"m6 16 2 2\"/> <path d=\"M8.23 9.85a3 3 0 0 1 1.28-1.454 1 1 0 0 1 1.496.815 4 4 0 0 0 3.783 3.783 1 1 0 0 1 .815 1.496 3 3 0 0 1-1.454 1.28l-.92.38A2 2 0 0 0 12 18a4 4 0 0 1-4 4 6 6 0 0 1-6-6 4 4 0 0 1 4-4 2 2 0 0 0 1.85-1.23z\"/>",
   "half-note": "<circle cx=\"12\" cy=\"18\" r=\"4\"/> <path d=\"M16 18V2\"/>",
@@ -1641,6 +1670,7 @@ const ICONS = {
   "lock": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/> <path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>",
   "lock-keyhole": "<circle cx=\"12\" cy=\"16\" r=\"1\"/> <rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/> <path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>",
   "lock-open": "<rect width=\"18\" height=\"11\" x=\"3\" y=\"11\" rx=\"2\" ry=\"2\"/> <path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/>",
+  "log-out": "<path d=\"m16 17 5-5-5-5\"/> <path d=\"M21 12H9\"/> <path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>",
   "lollipop": "<circle cx=\"11\" cy=\"11\" r=\"8\"/> <path d=\"m21 21-4.3-4.3\"/> <path d=\"M11 11a2 2 0 0 0 4 0 4 4 0 0 0-8 0 6 6 0 0 0 12 0\"/>",
   "luggage": "<path d=\"M6 20a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2\"/> <path d=\"M8 18V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v14\"/> <path d=\"M10 20h4\"/> <circle cx=\"16\" cy=\"20\" r=\"2\"/> <circle cx=\"8\" cy=\"20\" r=\"2\"/>",
   "magnet": "<path d=\"m12 15 4 4\"/> <path d=\"M2.352 10.648a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.029-6.029a1 1 0 1 1 3 3l-6.029 6.029a1.205 1.205 0 0 0 0 1.704l2.296 2.296a1.205 1.205 0 0 0 1.704 0l6.365-6.367A1 1 0 0 0 8.716 4.282z\"/> <path d=\"m5 8 4 4\"/>",
@@ -1825,6 +1855,7 @@ const ICONS = {
   "settings": "<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/> <circle cx=\"12\" cy=\"12\" r=\"3\"/>",
   "shapes": "<path d=\"M8.3 10a.7.7 0 0 1-.626-1.079L11.4 3a.7.7 0 0 1 1.198-.043L16.3 8.9a.7.7 0 0 1-.572 1.1Z\"/> <rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/> <circle cx=\"17.5\" cy=\"17.5\" r=\"3.5\"/>",
   "share-2": "<circle cx=\"18\" cy=\"5\" r=\"3\"/> <circle cx=\"6\" cy=\"12\" r=\"3\"/> <circle cx=\"18\" cy=\"19\" r=\"3\"/> <line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/> <line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>",
+  "sheet": "<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/> <line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\"/> <line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\"/> <line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\"/> <line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\"/>",
   "shell": "<path d=\"M14 11a2 2 0 1 1-4 0 4 4 0 0 1 8 0 6 6 0 0 1-12 0 8 8 0 0 1 16 0 10 10 0 1 1-20 0 11.93 11.93 0 0 1 2.42-7.22 2 2 0 1 1 3.16 2.44\"/>",
   "shelving-unit": "<path d=\"M12 12V9a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3\"/> <path d=\"M16 20v-3a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v3\"/> <path d=\"M20 22V2\"/> <path d=\"M4 12h16\"/> <path d=\"M4 20h16\"/> <path d=\"M4 2v20\"/> <path d=\"M4 4h16\"/>",
   "shield": "<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>",
@@ -1911,6 +1942,7 @@ const ICONS = {
   "test-tube": "<path d=\"M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2\"/> <path d=\"M8.5 2h7\"/> <path d=\"M14.5 16h-5\"/>",
   "test-tube-diagonal": "<path d=\"M21 7 6.82 21.18a2.83 2.83 0 0 1-3.99-.01 2.83 2.83 0 0 1 0-4L17 3\"/> <path d=\"m16 2 6 6\"/> <path d=\"M12 16H4\"/>",
   "test-tubes": "<path d=\"M9 2v17.5A2.5 2.5 0 0 1 6.5 22 2.5 2.5 0 0 1 4 19.5V2\"/> <path d=\"M20 2v17.5a2.5 2.5 0 0 1-2.5 2.5 2.5 2.5 0 0 1-2.5-2.5V2\"/> <path d=\"M3 2h7\"/> <path d=\"M14 2h7\"/> <path d=\"M9 16H4\"/> <path d=\"M20 16h-5\"/>",
+  "text": "<path d=\"M21 5H3\"/> <path d=\"M15 12H3\"/> <path d=\"M17 19H3\"/>",
   "theater": "<path d=\"M2 10s3-3 3-8\"/> <path d=\"M22 10s-3-3-3-8\"/> <path d=\"M10 2c0 4.4-3.6 8-8 8\"/> <path d=\"M14 2c0 4.4 3.6 8 8 8\"/> <path d=\"M2 10s2 2 2 5\"/> <path d=\"M22 10s-2 2-2 5\"/> <path d=\"M8 15h8\"/> <path d=\"M2 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1\"/> <path d=\"M14 22v-1a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1\"/>",
   "thermometer": "<path d=\"M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0\"/>",
   "thermometer-snowflake": "<path d=\"m10 20-1.25-2.5L6 18\"/> <path d=\"M10 4 8.75 6.5 6 6\"/> <path d=\"M10.585 15H10\"/> <path d=\"M2 12h6.5L10 9\"/> <path d=\"M20 14.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0z\"/> <path d=\"m4 10 1.5 2L4 14\"/> <path d=\"m7 21 3-6-1.5-3\"/> <path d=\"m7 3 3 6h2\"/>",
@@ -1959,6 +1991,7 @@ const ICONS = {
   "tv-minimal-play": "<path d=\"M15.033 9.44a.647.647 0 0 1 0 1.12l-4.065 2.352a.645.645 0 0 1-.968-.56V7.648a.645.645 0 0 1 .967-.56z\"/> <path d=\"M7 21h10\"/> <rect width=\"20\" height=\"14\" x=\"2\" y=\"3\" rx=\"2\"/>",
   "type": "<path d=\"M12 4v16\"/> <path d=\"M4 7V5a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v2\"/> <path d=\"M9 20h6\"/>",
   "umbrella": "<path d=\"M12 13v7a2 2 0 0 0 4 0\"/> <path d=\"M12 2v2\"/> <path d=\"M20.992 13a1 1 0 0 0 .97-1.274 10.284 10.284 0 0 0-19.923 0A1 1 0 0 0 3 13z\"/>",
+  "ungroup": "<rect x=\"11\" y=\"14\" width=\"10\" height=\"7\" rx=\"2\"/> <rect x=\"3\" y=\"3\" width=\"10\" height=\"7\" rx=\"2\"/>",
   "university": "<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/> <path d=\"M18 12h.01\"/> <path d=\"M18 16h.01\"/> <path d=\"M22 7a1 1 0 0 0-1-1h-2a2 2 0 0 1-1.143-.359L13.143 2.36a2 2 0 0 0-2.286-.001L6.143 5.64A2 2 0 0 1 5 6H3a1 1 0 0 0-1 1v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z\"/> <path d=\"M6 12h.01\"/> <path d=\"M6 16h.01\"/> <circle cx=\"12\" cy=\"10\" r=\"2\"/>",
   "upload": "<path d=\"M12 3v12\"/> <path d=\"m17 8-5-5-5 5\"/> <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>",
   "usb": "<circle cx=\"10\" cy=\"7\" r=\"1\"/> <circle cx=\"4\" cy=\"20\" r=\"1\"/> <path d=\"M4.7 19.3 19 5\"/> <path d=\"m21 3-3 1 2 2Z\"/> <path d=\"M9.26 7.68 5 12l2 5\"/> <path d=\"m10 14 5 2 3.5-3.5\"/> <path d=\"m18 12 1-1 1 1-1 1Z\"/>",
@@ -3004,7 +3037,11 @@ const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
 const p2 = n => String(n).padStart(2, '0');
 const ymd = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
 const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
-const today = () => ymd(new Date());
+/* Sfârșitul zilei (Setări, settings.dayEnd, în minute după miezul nopții). Până la ora aceea, „azi” e încă ziua de ieri: task-uri, restanțe,
+   obiceiuri, jurnal, notificări. Orice „ce zi e” trece prin dayOf() / today(), iar orice comparație de ore cu ziua curentă prin dayHM(). */
+const dayEnd = () => db?.settings?.get('main')?.dayEnd || 0;
+const dayOf = ms => ymd(new Date(ms - dayEnd() * 6e4));
+const today = () => dayOf(Date.now());
 const addDays = (s, n) => { const d = toDate(s); d.setDate(d.getDate() + n); return ymd(d); };
 const dow = s => (toDate(s).getDay() + 6) % 7;
 const monday = s => addDays(s, -dow(s));
@@ -3019,6 +3056,8 @@ const nice = s => { const t = today(); return s === t ? T('azi') : s === addDays
 const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
 const toHM = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return p2(Math.floor(m / 60)) + ':' + p2(m % 60); };
 const nowHM = () => { const d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+/* 00:30 dintr-o zi care se termină la 01:00 = 24:30, deci după toate orele acelei zile */
+const dayHM = () => { const n = nowHM(); return toMin(n) < dayEnd() ? p2(+n.slice(0, 2) + 24) + n.slice(2) : n; };
 const fmtMin = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h}h${r ? ' ' + r + 'm' : ''}` : `${r}m`; };
 const fmtClock = s => { s = Math.floor(s); const h = Math.floor(s / 3600); return (h ? h + ':' + p2(Math.floor(s / 60) % 60) : p2(Math.floor(s / 60))) + ':' + p2(s % 60); };
 /* ore în format de 24h, scrise liber: „7”, „730”, „7:30”, „23.15” → „HH:MM”; altfel null */
@@ -3047,7 +3086,7 @@ function parseDur(t) {
    BUILD = data creării versiunii, afișată în Setări și schimbată la fiecare livrare.
    `python3 build.py next` le schimbă pe amândouă singur și pune aceeași versiune în numele cache-ului din sw.js.
    SCHEMA e separată: crește numai când se schimbă formatul datelor, împreună cu un pas în upgrade(). */
-const KEY = 'planner.v1', UIKEY = 'planner.ui', TIMERKEY = 'planner.timer', SCHEMA = 5, APP = '2.0.2', BUILD = '27.12.2026';
+const KEY = 'planner.v1', UIKEY = 'planner.ui', TIMERKEY = 'planner.timer', SCHEMA = 6, APP = '2.0.3', BUILD = '28.12.2026';
 const PALETTE = ['#ef5350', '#ff7043', '#ef8e19', '#e6c229', '#9ccc65', '#22c55e', '#26a69a', '#22b8cf', '#42a5f5', '#6f86f0', '#a78bfa', '#ec6ead', '#a1887f', '#90a4ae'];
 
 const S = (v, d = '') => typeof v === 'string' ? v : d;
@@ -3071,6 +3110,9 @@ function mergeLook(next, raw) {
   const has = new Set((raw || []).filter(r => ICONS[r?.icon]).map(r => r.id)), hex = new Set((raw || []).filter(r => isHex(r?.color)).map(r => r.id));
   for (const [id, r] of next.tags) { const c = db.tags.get(id); if (!c || c.deletedAt || r.deletedAt) continue; if (!has.has(id)) r.icon = c.icon; if (!hex.has(id)) r.color = c.color; if (r.updatedAt === c.updatedAt && (r.icon !== c.icon || r.color !== c.color)) next.tags.set(id, { ...c, icon: r.icon, color: r.color, updatedAt: Math.max(Date.now(), c.updatedAt + 1) }); }
 }
+/* culorile stickerelor și dispoziția scrisă ca text (într-un backup editat de mână); în date rămâne 1–5 */
+const MCOLS = ['yellow', 'peach', 'pink', 'mint', 'sky'];
+const MOODS = { awful: 1, terrible: 1, 'foarte rea': 1, bad: 2, sad: 2, tired: 2, rea: 2, neutral: 3, ok: 3, meh: 3, neutra: 3, calm: 4, good: 4, buna: 4, great: 5, happy: 5, excited: 5, 'foarte buna': 5 };
 const CLEAN = {
   projects: r => ({ name: S(r.name, 'Proiect'), color: isHex(r.color) ? r.color : PALETTE[8], icon: ICONS[r.icon] ? r.icon : 'folder', order: N(r.order), archived: !!r.archived, folderId: S(r.folderId) || null }),
   tags: r => ({ name: S(r.name, 'Etichetă'), color: isHex(r.color) ? r.color : PALETTE[13], icon: tagIcon(r), folderId: S(r.folderId) || null, order: N(r.order) }),
@@ -3094,8 +3136,16 @@ const CLEAN = {
   events: r => isDate(r.date) ? { title: S(r.title, 'Eveniment'), kind: ['examen', 'simulare', 'concurs', 'programare', 'liber', 'altul'].includes(r.kind) ? r.kind : 'altul', date: r.date, endDate: isDate(r.endDate) && r.endDate > r.date ? r.endDate : null, start: isTime(r.start) ? r.start : null, end: isTime(r.start) && isTime(r.end) ? r.end : null, color: isHex(r.color) ? r.color : null, icon: ICONS[r.icon] ? r.icon : null, place: S(r.place), notes: S(r.notes) } : null,
   /* orarul lecțiilor; vechile `lessons` (ore fixe) rămân în date și backup, dar nu mai sunt afișate */
   classes: r => Number.isInteger(r.day) && r.day >= 0 && r.day < 7 && Number.isInteger(r.n) && r.n > 0 && r.n < 13 && S(r.subject).trim() ? { day: r.day, n: r.n, subject: r.subject.trim(), room: S(r.room), tagId: S(r.tagId) || null, projectId: S(r.projectId) || null } : null,
-  journal: r => isDate(r.date) ? { date: r.date, title: S(r.title), text: S(r.text), mood: [1, 2, 3, 4, 5].includes(r.mood) ? r.mood : null, energy: [1, 2, 3, 4, 5].includes(r.energy) ? r.energy : null, tags: [...new Set(A(r.tags).filter(x => typeof x === 'string' && x))] } : null,
-  settings: r => ({ periods: A(r.periods).slice(0, 12).filter(p => p && isTime(p.s) && isTime(p.e) && p.s < p.e).map(p => ({ s: p.s, e: p.e })), breaks: A(r.breaks).filter(b => b && isDate(b.from) && isDate(b.to) && b.from <= b.to).map(b => ({ from: b.from, to: b.to })), theme: r.theme === 'light' ? 'light' : 'dark', sleepGoal: Math.min(900, Math.max(60, N(r.sleepGoal, 450))), capacity: Math.min(1440, Math.max(0, N(r.capacity, 180))), lessonMin: Math.min(240, Math.max(10, N(r.lessonMin, 45))), breakMin: Math.min(120, Math.max(0, N(r.breakMin, 10))), snap: [5, 10, 15, 30].includes(r.snap) ? r.snap : 15, sleepStart: N(r.sleepStart, 0) || null })
+  journal: r => {
+    if (!isDate(r.date)) return null; const seen = new Set(), uq = (id, k) => { let x = S(id) || k; while (seen.has(x)) x += '_'; seen.add(x); return x; };
+    /* jurnalul vechi (≤ 2.0.2) avea title și text: devin detalii; nimic nu se pierde, nici dacă un dispozitiv neactualizat mai scrie în ele */
+    const old = [S(r.title).trim(), S(r.text).trim()].filter(Boolean).join('\n\n'); let details = S(r.details); if (old && !details.includes(old)) details = [details.trimEnd(), S(r.title).trim() ? old : S(r.text)].filter(Boolean).join('\n\n');
+    const groups = A(r.groups).filter(g => g && typeof g === 'object' && typeof g.id === 'string' && g.id).filter((g, i, l) => l.findIndex(x => x.id === g.id) === i).map(g => ({ ...g, label: S(g.label) })), gi = new Set(groups.map(g => g.id));
+    const moments = A(r.moments).filter(m => m && typeof m === 'object' && S(m.text).trim()).map((m, i) => ({ ...m, id: uq(m.id, `m${i + 1}-${r.date}`), text: m.text, color: MCOLS.includes(m.color) ? m.color : 'yellow', groupId: gi.has(m.groupId) ? m.groupId : null, order: N(m.order, i) })).sort((a, b) => a.order - b.order).map((m, i) => ({ ...m, order: i })), used = new Set(moments.map(m => m.groupId));
+    const mood = typeof r.mood === 'string' ? MOODS[norm(r.mood)] || null : r.mood, gone = Object.fromEntries(Object.entries(r.gone && typeof r.gone === 'object' ? r.gone : {}).filter(([, t]) => typeof t === 'number').sort((a, b) => b[1] - a[1]).slice(0, 100));
+    return { date: r.date, mood: [1, 2, 3, 4, 5].includes(mood) ? mood : null, moments, groups: groups.filter(g => used.has(g.id)), details, gone: Object.keys(gone).length ? gone : undefined, title: undefined, text: undefined, energy: [1, 2, 3, 4, 5].includes(r.energy) ? r.energy : null, tags: [...new Set(A(r.tags).filter(x => typeof x === 'string' && x))] };
+  },
+  settings: r => ({ periods: A(r.periods).slice(0, 12).filter(p => p && isTime(p.s) && isTime(p.e) && p.s < p.e).map(p => ({ s: p.s, e: p.e })), breaks: A(r.breaks).filter(b => b && isDate(b.from) && isDate(b.to) && b.from <= b.to).map(b => ({ from: b.from, to: b.to })), theme: r.theme === 'light' ? 'light' : 'dark', sleepGoal: Math.min(900, Math.max(60, N(r.sleepGoal, 450))), capacity: Math.min(1440, Math.max(0, N(r.capacity, 180))), lessonMin: Math.min(240, Math.max(10, N(r.lessonMin, 45))), breakMin: Math.min(120, Math.max(0, N(r.breakMin, 10))), snap: [5, 10, 15, 30].includes(r.snap) ? r.snap : 15, sleepStart: N(r.sleepStart, 0) || null, dayEnd: Math.min(360, Math.max(0, Math.round(N(r.dayEnd, 0)))) })
 };
 const COLLS = Object.keys(CLEAN);
 
@@ -3185,6 +3235,7 @@ const Local = {
       /* Migrările doar adaugă: v2 – câmpuri noi (task.time, tag.icon, habit.streak/color, sleep.only); v3 – colecțiile classes și journal, settings.periods/breaks;
          v4 (1.1) – colecțiile folders și events, project/tag.folderId, journal.title, task.completedAt; task-urile finalizate trec în Arhivă;
          v5 (1.2) – event.icon; ora evenimentelor trece în note.
+         v6 (2.0.3) – jurnalul: title + text → details, plus moments și groups; settings.dayEnd.
          Valorile implicite vin din CLEAN. Originalul rămâne o dată în KEY + '.v<N>-copie'. */
       const ver = N(o.version, 1), kc = `${KEY}.v${ver}-copie`; if (ver < SCHEMA && !localStorage.getItem(kc)) try { localStorage.setItem(kc, raw); } catch {}
       return upgrade(rowsToDb(o), ver); }
@@ -3221,7 +3272,7 @@ function undo() {
   if (!u) return toast('Nimic de anulat.');
   /* Jurnalul are salvare automată, deci anularea altei acțiuni nu are voie să șteargă ce s-a scris între timp. */
   flushJ(); const nx = rowsToDb(JSON.parse(u.snap));
-  if (!/^(import|ștergere totală)$/.test(u.label)) { const old = nx.journal; nx.journal = new Map(db.journal); if (u.jid && old.has(u.jid)) nx.journal.set(u.jid, old.get(u.jid)); }
+  if (!/^(import|ștergere totală)$/.test(u.label)) { const old = nx.journal; nx.journal = new Map(db.journal); if (u.jid && old.has(u.jid)) { const r = old.get(u.jid), t = Date.now(); nx.journal.set(u.jid, r.moments ? { ...r, moments: r.moments.map(m => ({ ...m, u: t })) } : r); } }
   replaceWith(nx);
   persist(); toast(`Anulat: ${u.label}`);
 }
@@ -3240,10 +3291,18 @@ function replaceWith(next) {
   }
   if (running) { const t = get('tasks', running.id); if (t) t.spent = Math.max(t.spent, running.spent); else stopTimer(true); }
 }
+/* Aceeași zi de jurnal scrisă pe două dispozitive: rândul mai nou e baza, dar stickerele care lipsesc din el și nu au fost șterse se păstrează, iar la fiecare sticker și la detalii câștigă textul mai nou. */
+function mergeJ(a, b) {
+  const [n, o] = a.updatedAt > b.updatedAt ? [a, b] : [b, a], gone = { ...o.gone, ...n.gone }, dead = m => gone[m.id] && gone[m.id] >= (m.u || 0), om = new Map(o.moments.map(m => [m.id, m]));
+  const ms = n.moments.map(m => { const x = om.get(m.id); return x && (x.u || 0) > (m.u || 0) ? { ...x, order: m.order } : m; }), ids = new Set(ms.map(m => m.id)); for (const m of o.moments) if (!ids.has(m.id)) ms.push({ ...m, order: ms.length + 1e3 });
+  const gs = [...n.groups, ...o.groups.filter(g => !n.groups.some(x => x.id === g.id))], det = (o.du || 0) > (n.du || 0) ? { details: o.details, du: o.du } : {};
+  const c = CLEAN.journal({ ...n, ...det, moments: ms.filter(m => !dead(m)), groups: gs, gone }), same = x => JSON.stringify([x.moments, x.groups, x.details, Object.keys(x.gone || {}).sort()]);
+  return same(c) === same(n) ? n : { ...n, ...det, ...c, id: n.id, updatedAt: n.updatedAt + 1 };
+}
 /* Îmbinare „ultima modificare câștigă” – folosită de import și de cloud. Întoarce numărul de rânduri preluate. */
 function mergeDb(next) {
   let n = 0;
-  for (const c of Object.keys(next)) for (const [id, r] of next[c]) { db[c] ||= new Map(); const cur = db[c].get(id); if (!cur || r.updatedAt > cur.updatedAt) { db[c].set(id, r); n++; } }
+  for (const c of Object.keys(next)) for (const [id, r] of next[c]) { db[c] ||= new Map(); const cur = db[c].get(id); if (c === 'journal' && cur && !cur.deletedAt && !r.deletedAt && cur.updatedAt !== r.updatedAt) { const x = mergeJ(cur, r); if (x !== cur) { db[c].set(id, x); n++; } } else if (!cur || r.updatedAt > cur.updatedAt) { db[c].set(id, r); n++; } }
   return n;
 }
 
@@ -3305,7 +3364,7 @@ const Cloud = {
 const projHidden = t => { const p = t.projectId && get('projects', t.projectId); return !!(p && p.archived); };
 const openTasks = () => all('tasks').filter(t => !t.archived);
 const isLate = t => { const d = today(); return !t.done && ((t.due && t.due < d) || (t.planned && t.planned < d)); };
-const inToday = t => { const d = today(); return t.done ? ymd(new Date(t.doneAt)) === d : (t.planned && t.planned <= d) || (t.due && t.due <= d); };
+const inToday = t => { const d = today(); return t.done ? dayOf(t.doneAt) === d : (t.planned && t.planned <= d) || (t.due && t.due <= d); };
 const lastOrder = () => Math.max(0, ...all('tasks').map(t => t.order)) + 1024;
 
 /* --- recurențe: o singură instanță per dată, cu ID determinist (nu se dublează între dispozitive) --- */
@@ -3478,6 +3537,7 @@ const LANGS = {
       'Săptămână': 'Week', 'Lună': 'Month', 'An': 'Year', 'Înapoi': 'Back', 'Înainte': 'Forward', 'Renunță': 'Cancel', 'Închide': 'Close', 'Adaugă un obicei nou': 'Add a new habit',
       'Aspect': 'Appearance', 'Limbă': 'Language', 'Limba aplicației': 'App language', 'Traducere parțială: meniul, Setările și notificările. Restul rămâne în română.': 'Partial translation: menu, Settings and notifications. The rest stays in Romanian.', 'Temă': 'Theme', 'Întunecată': 'Dark', 'Luminoasă': 'Light', 'Mărimea paginii': 'Page size', 'Doar pe acest dispozitiv': 'Only on this device', 'Mai mică': 'Smaller', 'Mai mare': 'Larger',
       'Obiective': 'Goals', 'Țintă de somn': 'Sleep goal', 'Timp disponibil pe zi': 'Time available per day', 'Modificările se aplică și se salvează imediat.': 'Changes apply and save immediately.', 'Ținta de somn: între 1h și 15h, de exemplu 7h 30m.': 'Sleep goal: between 1h and 15h, for example 7h 30m.', 'Timp disponibil: de exemplu 3h.': 'Time available: for example 3h.',
+      'Ziua se termină la': 'The day ends at', 'Până la ora aleasă, planner-ul rămâne pe ziua de ieri: Azi, restanțe, obiceiuri, jurnal.': 'Until then, the planner stays on the previous day: Today, overdue, habits, journal.',
       'Date și sincronizare': 'Data and sync', 'Datele se salvează aici și, criptat, în Dropbox.': 'Your data is saved here and, encrypted, in Dropbox.', 'Totul e salvat doar în acest browser.': 'Everything is saved only in this browser.', 'Ultimul backup:': 'Last backup:', 'Nu ai făcut încă niciun backup.': 'You have not made a backup yet.', 'Sincronizare': 'Sync', 'Exportă JSON': 'Export JSON', 'Copiază': 'Copy', 'Importă': 'Import',
       'Aplicație': 'App', 'Se deschide separat de browser, cu aceleași date': 'Opens separately from the browser, with the same data', 'Instalează': 'Install', 'Versiunea': 'Version', 'creată la': 'created on',
       'Zonă periculoasă': 'Danger zone', 'Șterge tot': 'Delete everything', 'Task-urile, obiceiurile, somnul, jurnalul și orarul revin la starea inițială.': 'Tasks, habits, sleep, journal and timetable return to the initial state.', 'Ștergi toate datele?': 'Delete all data?', 'Sincronizarea e activă, deci se șterg și de pe celelalte dispozitive.': 'Sync is on, so they are also deleted from your other devices.', 'Continuă': 'Continue', 'Vrei întâi un backup?': 'Do you want a backup first?', 'După ștergere, doar un backup JSON mai poate aduce datele înapoi.': 'After deletion, only a JSON backup can bring the data back.', 'Descarcă backup JSON': 'Download JSON backup', 'Backup descărcat. Acum poți șterge.': 'Backup downloaded. You can delete now.', 'Șterge definitiv': 'Delete permanently', 'Datele au fost șterse.': 'The data was deleted.', 'Anulează': 'Undo',
@@ -3582,7 +3642,7 @@ const Sync = {
     finally { this.busy = false; this.seen = Date.now(); if (man) this.paint(); else this.end(); if (this.again) { this.again = false; if (ok) this.schedule(1000); } this.next(); }
   },
   state() { return !this.on() ? 'off' : (this.busy && this.show) || this.hold ? 'busy' : this.err ? 'err' : navigator.onLine === false ? 'wait' : this.c.dirty ? 'dirty' : 'ok'; },
-  label() { return this.busy ? 'Se sincronizează…' : this.err ? 'Sincronizare: eroare' : this.c.last ? 'Sincronizat ' + (ymd(new Date(this.c.last)) === today() ? '' : nice(ymd(new Date(this.c.last))) + ' ') + p2(new Date(this.c.last).getHours()) + ':' + p2(new Date(this.c.last).getMinutes()) : 'Sincronizare'; },
+  label() { return this.busy ? 'Se sincronizează…' : this.err ? 'Sincronizare: eroare' : this.c.last ? 'Sincronizat ' + (dayOf(this.c.last) === today() ? '' : nice(dayOf(this.c.last)) + ' ') + p2(new Date(this.c.last).getHours()) + ':' + p2(new Date(this.c.last).getMinutes()) : 'Sincronizare'; },
   paint() {
     const z = this.state(), B = $('#syncB'); if (!B) return;
     /* rotirea se oprește la capătul unei jumătăți de tură: iconița arată la fel ca în repaus, deci nu sare */
@@ -3618,11 +3678,11 @@ const VIEWS = {
   obiceiuri: ['Obiceiuri', 'heart'], somn: ['Somn', 'moon'], jurnal: ['Jurnal', 'notebook-pen'], arhiva: ['Arhivă', 'archive'], evenimente: ['Evenimente', 'flag'], setari: ['Setări', 'settings']
 };
 const NOF = () => ({ q: '', project: '', tag: '', status: '', prio: '', sort: '', range: '', from: '', to: '' });
-const ui = Object.assign({ lang: 'ro', railX: false, hub: 'lucru', hubHide: false, scale: 100, foldL: false, foldP: false, foldT: false, foldU: false, doneOpen: false, repOpen: true, jLines: true, planMode: 'week', fold: {}, habMode: 'week', chartN: 7, collapsed: {}, lastExport: null }, lsGet(UIKEY, {}), {
+const ui = Object.assign({ lang: 'ro', railX: false, hub: 'lucru', hubHide: false, scale: 100, foldL: false, foldP: false, foldT: false, foldU: false, doneOpen: false, repOpen: true, jLines: true, jMode: 'sheet', planMode: 'week', fold: {}, habMode: 'week', chartN: 7, collapsed: {}, lastExport: null }, lsGet(UIKEY, {}), {
   view: 'azi', id: null, sel: null, detail: null, edit: null, addSub: null, showF: false, f: NOF(), planFrom: null, pop: null, habSel: null, habRef: null, ttRef: null, ttDay: null, ttEdit: false, hw: null, cd: null, cm: null, jd: null, jm: null, jq: '', hubOpen: false, cust: false, evOld: false, arcN: 150, nf: null, focus: null, sf: null
 });
 if (ui.hub === 'toate') ui.hub = 'lucru'; if (ui.planMode === 'fit') ui.planMode = 'week'; /* preferințe din versiunile vechi */
-const saveUi = () => { const { lang, scale, jLines, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport } = ui; lsSet(UIKEY, { lang, scale, jLines, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport }); };
+const saveUi = () => { const { lang, scale, jLines, jMode, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport } = ui; lsSet(UIKEY, { lang, scale, jLines, jMode, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport }); };
 
 function go(view, id = null) { const h = '#/' + view + (id ? '/' + encodeURIComponent(id) : ''); if (location.hash === h) route(); else location.hash = h; }
 function route() {
@@ -3639,7 +3699,7 @@ function route() {
 let pdown = false, queued = false, painting = false;
 /* Cât scrii în Orar (Editează) sau în Setări, pagina nu se redesenează: înlocuirea câmpului închidea și redeschidea tastatura pe telefon.
    Redesenarea așteaptă până ieși din câmpuri. */
-const typing = () => { const a = document.activeElement; return !!a?.matches?.('input,select,textarea') && !!a.closest('.sch.edit,.setv,.g3'); };
+const typing = () => { const a = document.activeElement; return !!a?.matches?.('input,select,textarea') && !!a.closest('.sch.edit,.setv,.g3,.je'); };
 let idle = false, skipFlip = false;
 document.addEventListener('focusout', () => setTimeout(() => { if (idle && !typing()) { idle = false; render(); } }, 60));
 function render() { if (typing()) { idle = true; return; } if (queued) return; queued = true; if (!pdown && !hold) requestAnimationFrame(paint); }
@@ -3793,7 +3853,7 @@ function scrollHome() { $$('.pxw').forEach(w => { const c = $('.now', w); if (c)
 function subTitle() {
   const d = today();
   if (inHub()) { const f = { lucru: t => inToday(t) && !projHidden(t), intrari: t => !t.projectId, proiect: t => t.projectId === ui.id, eticheta: t => t.tagIds.includes(ui.id) }[ui.view], l = openTasks().filter(f), e = l.reduce((s, t) => s + Math.max(0, t.est - t.spent / 60), 0), z = ui.view === 'lucru' ? all('tasks').filter(inToday).reduce((s, t) => s + t.spent, 0) / 60 : 0; return `${ui.view === 'lucru' ? `${DL[dow(d)].toLowerCase()}, ${+d.slice(8)} ${ML[+d.slice(5, 7) - 1].toLowerCase()}` : pl(l.length, 'task activ', 'task-uri active')}${e >= 1 ? ` · rămas ${fmtMin(e)}` : ''}${z >= 1 ? ` · lucrat ${fmtMin(z)}` : ''}`; }
-  return ui.view === 'azi' ? `${DL[dow(d)].toLowerCase()}, ${+d.slice(8)} ${ML[+d.slice(5, 7) - 1].toLowerCase()}` : ui.view === 'jurnal' ? pl(all('journal').length, 'intrare', 'intrări') : ui.view === 'evenimente' ? pl(all('events').filter(e => evEnd(e) >= today()).length, 'viitor', 'viitoare') : ui.view === 'arhiva' ? pl(all('tasks').filter(t => t.done).length, 'task finalizat', 'task-uri finalizate') : '';
+  return ui.view === 'azi' ? `${DL[dow(d)].toLowerCase()}, ${+d.slice(8)} ${ML[+d.slice(5, 7) - 1].toLowerCase()}` : ui.view === 'jurnal' ? pl(all('journal').filter(x => !jEmpty(x)).length, 'intrare', 'intrări') : ui.view === 'evenimente' ? pl(all('events').filter(e => evEnd(e) >= today()).length, 'viitor', 'viitoare') : ui.view === 'arhiva' ? pl(all('tasks').filter(t => t.done).length, 'task finalizat', 'task-uri finalizate') : '';
 }
 function curTitle() {
   if (ui.view === 'proiect') { const p = get('projects', ui.id); return [p.name + (p.archived ? ' (arhivat)' : ''), p.icon]; }
@@ -3885,9 +3945,9 @@ function taskList() {
 }
 /* ---------- arhivă ---------- orice task finalizat ajunge aici singur, cu data și ora */
 const RNG = [['', 'Orice dată'], ['0', 'Azi'], ['6', 'Ultimele 7 zile'], ['29', 'Ultimele 30 de zile'], ['m', 'Luna aceasta'], ['c', 'Alege perioada']];
-function inRange(t) { const f = ui.f, d = ymd(new Date(t.doneAt)), T = today(); if (!f.range) return true; if (f.range === 'm') return d.slice(0, 7) === T.slice(0, 7); if (f.range === 'c') return (!f.from || d >= f.from) && (!f.to || d <= f.to); return d >= addDays(T, -f.range) && d <= T; }
+function inRange(t) { const f = ui.f, d = dayOf(t.doneAt), T = today(); if (!f.range) return true; if (f.range === 'm') return d.slice(0, 7) === T.slice(0, 7); if (f.range === 'c') return (!f.from || d >= f.from) && (!f.to || d <= f.to); return d >= addDays(T, -f.range) && d <= T; }
 function archHtml() {
-  const ps = all('projects').filter(p => p.archived).sort(byOrder), any = all('tasks').some(t => t.done), l = applyF(all('tasks').filter(t => t.done && inRange(t))).sort((a, b) => b.doneAt - a.doneAt), n = ui.arcN; let dy = '', h = ''; const by = {}; l.forEach(t => { const k = ymd(new Date(t.doneAt)); (by[k] ||= []).push(t); });
+  const ps = all('projects').filter(p => p.archived).sort(byOrder), any = all('tasks').some(t => t.done), l = applyF(all('tasks').filter(t => t.done && inRange(t))).sort((a, b) => b.doneAt - a.doneAt), n = ui.arcN; let dy = '', h = ''; const by = {}; l.forEach(t => { const k = dayOf(t.doneAt); (by[k] ||= []).push(t); });
   for (const t of l.slice(0, n)) {
     const dt = new Date(t.doneAt), k = ymd(dt), p = get('projects', t.projectId); if (k !== dy) { const c = by[k]; h += `<div class="fold ad"><b>${DL[dow(k)]}, ${+k.slice(8)} ${ML[+k.slice(5, 7) - 1].toLowerCase()} ${k.slice(0, 4)}</b><span>${pl(c.length, 'task', 'task-uri')}${c.some(x => x.spent >= 30) ? ' · ' + fmtMin(c.reduce((s, x) => s + x.spent, 0) / 60) : ''}</span></div>`; dy = k; }
     h += `<div class="task done" data-id="${esc(t.id)}"><div class="row"><span class="time" title="Finalizat la">${p2(dt.getHours())}:${p2(dt.getMinutes())}</span><div class="tb"><button class="tt at" data-act="detail" data-id="${esc(t.id)}">${esc(t.title)}</button><div class="meta">${p ? `<span><span style="color:${p.color}">${ic(p.icon, 's')}</span>${esc(p.name)}</span>` : ''}${t.tagIds.map(i => get('tags', i)).filter(Boolean).map(g => `<span>${tagMark(g)}${esc(g.name)}</span>`).join('')}${t.spent >= 30 ? `<span>${ic('timer', 's')}${fmtMin(t.spent / 60)}</span>` : ''}</div></div>${btn('restore', 'archive-restore', 'Readu în listă', `data-id="${esc(t.id)}"`)}${btn('delTask', 'trash-2', 'Șterge definitiv', `data-id="${esc(t.id)}"`)}</div></div>`;
@@ -4199,23 +4259,23 @@ const hitsClass = (c, t) => !!((c.tagId && t.tagIds.includes(c.tagId)) || (c.pro
 const sameSubj = (a, b) => (a.tagId && a.tagId === b.tagId) || norm(a.subject) === norm(b.subject);
 const classColor = c => get('tags', c.tagId)?.color || get('projects', c.projectId)?.color || '#8f93a3';
 const classIcon = c => { const g = get('tags', c.tagId); return g ? tagIcon(g) : 'book-open'; };
-const classOver = (c, d) => d < today() || (d === today() && nowHM() >= period(c.n).e);
+const classOver = (c, d) => d < today() || (d === today() && dayHM() >= period(c.n).e);
 /* prima zi, de la `from`, în care materia apare în orar (sare peste zilele libere) */
 const subjDate = (c, from, strict) => once(`s${c.tagId || norm(c.subject)}|${from}|${!!strict}`, () => { for (let i = strict ? 1 : 0; i < 150; i++) { const d = addDays(from, i); if (classesOn(d).some(x => sameSubj(x, c))) return d; } return null; });
 const subjOverToday = c => { const l = classesOn(today()).filter(x => sameSubj(x, c)); return l.length > 0 && l.every(x => classOver(x, today())); };
 /* ziua din orar în care se arată un task: termen → prima lecție de la termen; doar planificat → prima lecție de după; fără dată → următoarea lecție */
 function hwDate(t, c) {
   const T = today();
-  if (t.done) return t.due ? subjDate(c, t.due) : t.planned ? subjDate(c, t.planned, true) : subjDate(c, ymd(new Date(t.doneAt)));
+  if (t.done) return t.due ? subjDate(c, t.due) : t.planned ? subjDate(c, t.planned, true) : subjDate(c, dayOf(t.doneAt));
   if (t.due && t.due >= T) return subjDate(c, t.due);
   if (!t.due && t.planned && t.planned >= T) return subjDate(c, t.planned, true);
   return subjDate(c, T, subjOverToday(c));
 }
 /* un task finalizat poate apărea doar aproape de data lui; restul arhivei se sare, ca orarul să rămână rapid */
-const farFrom = (t, d) => { const b = t.due || t.planned || ymd(new Date(t.doneAt)); return b > d || b < addDays(d, -45); };
+const farFrom = (t, d) => { const b = t.due || t.planned || dayOf(t.doneAt); return b > d || b < addDays(d, -45); };
 const classHw = (c, d) => classesOn(d).find(x => sameSubj(x, c))?.id !== c.id ? [] : all('tasks').filter(t => hitsClass(c, t) && !(t.done && farFrom(t, d)) && !projHidden(t) && hwDate(t, c) === d).sort((a, b) => a.done - b.done || byOrder(a, b));
 /* tema scrisă la o lecție care n-a început e pentru acea lecție; altfel, pentru următoarea lecție la aceeași materie */
-const hwDue = (c, d) => d > today() || (d === today() && nowHM() < period(c.n).s) ? d : subjDate(c, d < today() ? today() : d, d === today() || subjOverToday(c));
+const hwDue = (c, d) => d > today() || (d === today() && dayHM() < period(c.n).s) ? d : subjDate(c, d < today() ? today() : d, d === today() || subjOverToday(c));
 function ensureSubjTag(c) {
   if (c.tagId && get('tags', c.tagId)) return c.tagId;
   const g = all('tags').find(x => norm(x.name) === norm(c.subject)) || put('tags', { name: c.subject, color: PALETTE[all('tags').length % PALETTE.length], icon: TAGICON, order: Math.max(0, ...all('tags').map(x => x.order)) + 1 });
@@ -4230,7 +4290,7 @@ function addHomework(id, d, text) {
 const mkTags = l => l.map(n => (findNamed(all('tags'), n) || put('tags', { name: n, color: PALETTE[all('tags').length % PALETTE.length], order: Math.max(0, ...all('tags').map(x => x.order)) + 1 })).id);
 const hwRow = t => { const late = !t.done && t.due && t.due < today(), nd = t.subs.filter(s => s.done).length; return `<div class="hw ${t.done ? 'done' : ''}" data-id="${esc(t.id)}"><button class="ck ${t.done ? 'on' : ''}" data-act="done" data-id="${esc(t.id)}" role="checkbox" aria-checked="${t.done}" aria-label="Finalizat: ${esc(t.title)}">${ic('check')}</button><button class="hwt" data-act="evTask" data-id="${esc(t.id)}">${esc(t.title)}${late ? ' <em class="late">întârziată</em>' : !t.done && t.subs.length ? ` <em>${nd}/${t.subs.length}</em>` : ''}</button></div>`; };
 function classCell(c, d, w) {
-  const k = `${w}|${c.id}|${d}`, p = period(c.n), now = d === today() && nowHM() >= p.s && nowHM() < p.e, due = ui.hw === k ? hwDue(c, d) : null;
+  const k = `${w}|${c.id}|${d}`, p = period(c.n), now = d === today() && dayHM() >= p.s && dayHM() < p.e, due = ui.hw === k ? hwDue(c, d) : null;
   return `<div class="cls ${now ? 'now' : ''} ${classOver(c, d) ? 'past' : ''}" style="--c:${classColor(c)}"><div class="clh">${w === 'z' ? `<span class="cn">${c.n}</span>` : ''}<span class="cli">${ic(classIcon(c), 's')}</span><button class="clt" data-act="classEdit" data-id="${esc(c.id)}" title="Editează lecția">${esc(c.subject)}</button>${w === 'z' ? `<span class="time">${p.s}–${p.e}</span>` : c.room ? `<span class="time">${esc(c.room)}</span>` : ''}${btn('hwAdd', 'plus', 'Adaugă temă la ' + c.subject, `data-id="${esc(c.id)}" data-d="${d}" data-w="${w}"`, 'sm')}</div>${classHw(c, d).map(hwRow).join('')}${ui.hw === k ? `<input class="addsub" data-hw="${esc(c.id)}" data-d="${d}" data-fid="hw" maxlength="200" autocomplete="off" aria-label="Temă la ${esc(c.subject)}" placeholder="Temă pentru ${due ? nice(due) : 'data următoare'}">` : ''}</div>`;
 }
 function weekOf() { if (ui.ttRef) return monday(ui.ttRef); const t = today(), l = classesOn(t); return dow(t) > 4 && !l.length ? addDays(monday(t), 7) : monday(t); }
@@ -4276,16 +4336,7 @@ function classDlg(id) {
 /* ziua de arătat în Azi: azi, cât timp mai sunt lecții, altfel următoarea zi cu lecții */
 function nextSchoolDay() { for (let i = 0; i < 60; i++) { const d = addDays(today(), i), l = classesOn(d); if (l.length && (i || l.some(c => !classOver(c, d)))) return d; } return null; }
 
-/* ---------- jurnal ---------- un rând pe zi, cu id = data; textul se salvează singur la 0,5 s după ultima tastă */
-const MOOD = ['Foarte rea', 'Rea', 'Neutră', 'Bună', 'Foarte bună'], ENRG = ['Epuizat', 'Obosit', 'Normal', 'Energic', 'Plin de energie'], JTAGS = ['școală', 'prieteni', 'familie', 'sport', 'idee', 'recunoștință'];
-let jPend = null, jT = 0, jSaved = '';
-function saveJ(d, patch, quiet) {
-  const o = get('journal', d) || { date: d, title: '', text: '', mood: null, energy: null, tags: [] }, n = { ...o, ...patch, id: d };
-  if (!n.text.trim() && !n.title.trim() && !n.mood && !n.energy && !n.tags.length) del('journal', d); else put('journal', n);
-  jSaved = nowHM(); if (!quiet) return persist(); Local.save(); Sync.touch(); Cloud.schedule(); const s = $('#jst'); if (s) s.textContent = jStat(n.text);
-}
-function flushJ() { clearTimeout(jT); const p = jPend; if (!p) return; jPend = null; const { d, ...x } = p, o = get('journal', d) || { text: '', title: '' }; if (Object.keys(x).some(k => (o[k] || '') !== x[k])) saveJ(d, x, true); $$('[data-j]').forEach(e => { if (e.dataset.d === d && e.value === x[e.dataset.j]) delete e.dataset.dirty; }); }
-const jStat = t => `${pl((t.match(/\S+/g) || []).length, 'cuvânt', 'cuvinte')}${jSaved ? ' · salvat ' + jSaved : ''}`;
+/* ---------- jurnal ---------- foaia e în jurnal.js; aici rămân calendarul mic și navigarea pe zile */
 /* calendar mic, folosit în Jurnal și în Azi */
 function miniCal(ref, sel, act, nav, mark, hl) {
   const f = ref.slice(0, 8) + '01', n = lastDom(f), last = addDays(f, n - 1), t0 = today(), w0 = hl || monday(t0); let h = '';
@@ -4293,30 +4344,10 @@ function miniCal(ref, sel, act, nav, mark, hl) {
   return `<div class="mcal"><div class="mh">${btn(nav, 'chevron-left', 'Luna anterioară', 'data-d="-1"', 'sm')}<b>${ML[+f.slice(5, 7) - 1]} ${f.slice(0, 4)}</b>${btn(nav, 'chevron-right', 'Luna următoare', 'data-d="1"', 'sm')}</div><div class="mw mwh">${D3.map(x => `<span>${x[0].toUpperCase()}</span>`).join('')}</div>${h}</div>`;
 }
 const shiftMonth = (ref, n) => { const d = toDate(ref.slice(0, 8) + '01'); d.setMonth(d.getMonth() + n); return ymd(d); };
-const FACE = ['angry', 'frown', 'meh', 'smile', 'laugh'], BATT = ['battery', 'battery-low', 'battery-medium', 'battery-full', 'zap'];
-/* bară cu 5 segmente: se umple până la valoarea aleasă; un click pe aceeași valoare o șterge */
-const scale = (k, d, names) => { const v = get('journal', d)?.[k] || 0, m = k === 'mood'; return `<div class="sgb ${m ? 'md5' : 'en5'}" role="group" aria-label="${m ? 'Dispoziție' : 'Energie'}"><div class="sgt"><span>${m ? 'Dispoziție' : 'Energie'}</span><b>${v ? names[v - 1] : ''}</b></div><div class="sgs" style="--v:${v}">${names.map((n, i) => `<button class="${i < v ? 'f' : ''} ${v === i + 1 ? 'on' : ''}" data-act="jScale" data-id="${k}|${i + 1}" data-d="${d}" aria-pressed="${v === i + 1}" title="${n}" aria-label="${n}">${ic((m ? FACE : BATT)[i])}</button>`).join('')}</div></div>`; };
+const FACE = ['angry', 'frown', 'meh', 'smile', 'laugh'];
 /* săptămâna ISO: numărul ei e al anului în care cade joia */
 const weekNo = d => { const th = addDays(monday(d), 3); return Math.floor((toDate(th) - toDate(th.slice(0, 4) + '-01-01')) / 6048e5 + 1e-6) + 1; };
-function journalHtml() {
-  const t0 = today(), d = ui.jd || t0, j = get('journal', d), q = norm(ui.jq), P = jPend?.d === d ? jPend : {}, text = P.text ?? j?.text ?? '', title = P.title ?? j?.title ?? '', w = monday(d);
-  const fr = {}; all('journal').forEach(x => x.tags.forEach(t => { fr[t] = (fr[t] || 0) + 1; })); const tags = [...new Set([...(j?.tags || []), ...Object.keys(fr).sort((a, b) => fr[b] - fr[a]).slice(0, 8), ...JTAGS])].slice(0, 14);
-  const dn = all('tasks').filter(t => t.done && ymd(new Date(t.doneAt)) === d).sort((a, b) => b.doneAt - a.doneAt), hs = all('habits').filter(h => !h.archived && habOn(h, d)).sort(byOrder), hb = hs.filter(h => logged(h.id, d)), s = get('sleep', d), ev = eventsOn(d);
-  const line = x => x.title || x.text.trim().split('\n')[0].slice(0, 80) || x.tags.join(', ') || 'fără text', face = x => x?.mood ? `<span class="jf" title="${MOOD[x.mood - 1]}">${ic(FACE[x.mood - 1], 's')}</span>` : '';
-  const found = q ? all('journal').filter(x => norm(x.title + x.text + x.tags.join(' ')).includes(q)).sort((a, b) => b.date.localeCompare(a.date)) : [];
-  const week = Array.from({ length: 7 }, (_, i) => addDays(w, i)).map(x => { const e = get('journal', x), v = eventsOn(x); return `<button class="${x === d ? 'on' : ''} ${x === t0 ? 'now' : ''} ${e ? '' : 'no'}" data-act="jDay" data-d="${x}" ${x > t0 ? 'disabled' : ''} ${x === d ? 'aria-current="date"' : ''}><span class="jd"><b>${+x.slice(8)}</b>${D3[dow(x)]}</span><span class="jx">${e ? esc(line(e)) : x > t0 ? '' : 'nescris'}</span>${v.length ? `<i class="dot" style="--c:${evCol(v[0])}" title="${esc(v.map(z => z.title).join(', '))}"></i>` : ''}${face(e)}</button>`; }).join('');
-  const met = (act, x, icon, n, lab, sub) => `<button class="met" data-act="${act}" ${x}><span class="mi">${ic(icon)}</span><b>${n}</b><span>${lab}</span><small>${sub}</small></button>`;
-  return `<div class="wrap wide jr"><aside class="js">${miniCal(ui.jm || d, d, 'jDay', 'jMonth', x => { const e = get('journal', x); return { off: x > t0, c: e ? 'dt' : '', t: e ? 'are intrare' : '' }; }, w)}
-    <div class="wkh">${btn('jStep', 'chevron-left', 'Săptămâna anterioară', 'data-d="-7"', 'sm')}<span><b>Săptămâna ${weekNo(d)}</b>${ddmm(w)} – ${ddmm(addDays(w, 6))}</span>${btn('jStep', 'chevron-right', 'Săptămâna următoare', `data-d="7" ${w >= monday(t0) ? 'disabled' : ''}`, 'sm')}</div><div class="jw">${week}</div>
-    <input class="fld" style="width:100%;margin:14px 0 6px" data-jq="1" data-fid="jq" value="${esc(ui.jq)}" placeholder="Caută în jurnal" aria-label="Caută în jurnal"><div class="jl">${found.slice(0, 60).map(x => `<button class="${x.date === d ? 'on' : ''}" data-act="jDay" data-d="${x.date}"><b>${nice(x.date)}</b>${face(x)}<span>${esc(line(x))}</span></button>`).join('') || (q ? '<p class="hint" style="padding:8px 4px">Nimic găsit.</p>' : '')}</div></aside>
-  <section class="je" data-part><div class="jbar">${btn('jStep', 'chevron-left', 'Ziua anterioară (←)', 'data-d="-1"')}<h2>${DL[dow(d)]}, ${+d.slice(8)} ${ML[+d.slice(5, 7) - 1].toLowerCase()}${d.slice(0, 4) !== t0.slice(0, 4) ? ' ' + d.slice(0, 4) : ''}</h2>${btn('jStep', 'chevron-right', 'Ziua următoare (→)', `data-d="1" ${d >= t0 ? 'disabled' : ''}`)}<button class="chip" data-act="jDay" data-d="${t0}" ${d === t0 ? 'disabled' : ''}>Azi</button>${dateFld('data-jdate="1"', d, 'Alege data', 'max req')}</div>
-    <article class="sheet ${ui.jLines ? 'lined' : ''}"><input class="jti1" data-j="title" data-d="${d}" data-fid="jh-${d}" maxlength="120" value="${esc(title)}" placeholder="Titlu (opțional)" aria-label="Titlul zilei"><textarea class="jt" data-j="text" data-d="${d}" data-fid="jt-${d}" data-grow="352" placeholder="${d === t0 ? 'Cum a fost ziua?' : 'Scrie despre această zi…'}" aria-label="Textul jurnalului">${esc(text)}</textarea>
-      <footer><span id="jst" aria-live="off">${jStat(text)}</span>${btn('jLines', 'align-justify', 'Linii pe foaie', `aria-pressed="${ui.jLines}"`, 'sm ' + (ui.jLines ? 'on' : ''))}${j ? btn('jDel', 'trash-2', 'Șterge intrarea', `data-d="${d}"`, 'sm') : ''}</footer></article>
-    <div class="jm">${scale('mood', d, MOOD)}${scale('energy', d, ENRG)}</div>
-    <div class="chips">${tags.map(t => `<button class="chip ${j?.tags.includes(t) ? 'on' : ''}" data-act="jTag" data-id="${esc(t)}" data-d="${d}" aria-pressed="${!!j?.tags.includes(t)}">${esc(t)}</button>`).join('')}<input class="fld jti" data-jtag="${d}" data-fid="jti" maxlength="30" placeholder="+ etichetă" aria-label="Etichetă nouă pentru jurnal"></div>
-    <h3 class="jsh">Rezumatul zilei</h3><div class="mets">${met('arcDay', `data-d="${d}"`, 'circle-check', dn.length, dn.length === 1 ? 'task bifat' : 'task-uri bifate', esc(dn.slice(0, 3).map(t => t.title).join(' · ')) || 'Vezi arhiva zilei')}${met('dayHabits', `data-d="${d}"`, 'heart', `${hb.length}/${hs.length}`, 'obiceiuri', esc(hb.map(h => h.name).join(' · ')) || 'Bifează acum')}${met('sleepOpen', `data-d="${d}"`, 'moon', s ? fmtMin(sleepMin(s)) : '–', 'somn', s ? [s.only ? '' : `${s.bed}–${s.wake}`, s.quality ? `calitate ${s.quality}/5` : ''].filter(Boolean).join(' · ') || 'Detalii' : 'Înregistrează')}${met(ev.length === 1 ? 'evEdit' : ev.length ? 'planDay' : 'evNew', `data-id="${ev.length === 1 ? esc(ev[0].id) : ''}" data-d="${d}"`, 'flag', ev.length, ev.length === 1 ? 'eveniment' : 'evenimente', esc(ev.map(e => e.title).join(' · ')) || 'Adaugă')}</div></section></div>`;
-}
-function jGo(d) { flushJ(); if (!isDate(d)) return; if (d > today()) d = today(); if (d !== (ui.jd || today())) entering = 'part'; ui.jd = d === today() ? null : d; ui.jm = null; render(); }
+function jGo(d) { flushJ(); if (!isDate(d)) return; if (typing()) document.activeElement.blur(); jDrop0(); ui.jDet = false; ui.jSel = null; if (d > today()) d = today(); if (d !== (ui.jd || today())) entering = 'part'; ui.jd = d === today() ? null : d; ui.jm = null; render(); }
 
 /* ---------- Azi ---------- chenare pe coloane, care împart exact înălțimea ecranului; doar conținutul unui chenar prea plin derulează */
 const DKEY = 'planner.azi';
@@ -4405,7 +4436,7 @@ function card(id, icon, title, links, body, cls = '') {
 }
 /* progresul zilei: task-uri + obiceiuri bifate azi, din totalul zilei */
 function dayProg() {
-  const d = today(), left = openTasks().filter(t => inToday(t) && !projHidden(t)).length, done = all('tasks').filter(t => t.done && t.doneAt && ymd(new Date(t.doneAt)) === d).length;
+  const d = today(), left = openTasks().filter(t => inToday(t) && !projHidden(t)).length, done = all('tasks').filter(t => t.done && t.doneAt && dayOf(t.doneAt) === d).length;
   const hs = all('habits').filter(h => !h.archived && habOn(h, d)), hd = hs.filter(h => logged(h.id, d)).length, n = left + done + hs.length;
   return { left, done, hl: hs.length - hd, hd, n, p: n ? Math.floor((done + hd) / n * 100) : 0 };
 }
@@ -4456,7 +4487,7 @@ const CARD = {
     const d = today();
     return card('somn', 'moon', 'Somn', lnk('somn', 'Detalii'), `<label class="slw"><span>Cât ai dormit?</span>${seInp(d, 'dur', 'z')}</label>${lunaHtml(d)}`);
   },
-  jur() { const d = today(), x = jPend?.d === d && jPend.text != null ? jPend.text : get('journal', d)?.text || ''; return card('jur', 'notebook-pen', 'Jurnal', lnk('jurnal', 'Deschide'), `<textarea class="fld jq" data-j="text" data-d="${d}" data-fid="jt-${d}" data-grow="70" placeholder="Un gând despre azi…" aria-label="Jurnal rapid">${esc(x)}</textarea>`); }
+  jur() { const d = today(), x = jVal(d, 'details', get('journal', d)?.details || ''); return card('jur', 'notebook-pen', 'Jurnal', lnk('jurnal', 'Deschide'), `<textarea class="fld jq" data-j="details" data-d="${d}" data-fid="jt-${d}" data-grow="70" placeholder="Un gând despre azi…" aria-label="Jurnal rapid">${esc(x)}</textarea>`); }
 };
 /* grilă cât ecranul pe laptop, grilă de 2 coloane, cu derulare, pe telefon și tabletă */
 const dashW = () => innerWidth <= 820 ? innerWidth - 24 : innerWidth - (ui.railX ? 204 : 78) - 48 - (ui.detail && innerWidth > 1180 ? 340 : 0);
@@ -4531,7 +4562,7 @@ function detailHtml(t) {
   <div class="lab" style="margin:0">Sub-task-uri</div><div style="margin:4px 0 12px;margin-left:-42px">${subsHtml({ ...t }).replace('class="subs"', 'class="subs" style="border:0;padding:0;margin-right:0"')}${ui.addSub === t.id ? '' : `<button class="chip" style="margin-left:42px" data-act="addSub" data-id="${id}">${ic('plus', 's')}Adaugă</button>`}</div>
   <label class="lab">Note<textarea class="fld" data-ch="notes" data-fid="d8">${esc(t.notes)}</textarea></label>
   <div class="lab" style="margin-bottom:4px">Cronometru</div><div class="tmb"><div class="tv"><span data-tv="${id}">${fmtClock(liveSpent(t))}</span>${t.est ? ` <small>din ${fmtMin(t.est)}</small>` : ''}</div><div class="btns">${t.done ? '' : `<button class="btn ${timer?.id === t.id ? 'pri' : ''}" data-act="play" data-id="${id}">${ic(timer?.id === t.id ? 'pause' : 'play', 's')}${timer?.id === t.id ? 'Oprește' : 'Pornește'}</button><button class="btn" data-act="focus" data-id="${id}">${ic('maximize', 's')}Focus</button>`}<button class="btn" data-act="tReset" data-id="${id}" ${liveSpent(t) < 1 ? 'disabled' : ''}>${ic('rotate-ccw', 's')}Resetează timpul</button></div></div>
-  ${t.done ? `<p class="hint" style="margin-bottom:12px">Finalizat ${nice(ymd(new Date(t.doneAt)))}, la ${toHM(new Date(t.doneAt).getHours() * 60 + new Date(t.doneAt).getMinutes())}.</p>` : ''}<div class="lab">Repetare<button class="fld" style="text-align:left" data-act="${r ? 'repeat' : 'mkRepeat'}" data-id="${r ? esc(r.id) : id}">${r ? repText(r) : 'Nu se repetă'}</button></div>
+  ${t.done ? `<p class="hint" style="margin-bottom:12px">Finalizat ${nice(dayOf(t.doneAt))}, la ${toHM(new Date(t.doneAt).getHours() * 60 + new Date(t.doneAt).getMinutes())}.</p>` : ''}<div class="lab">Repetare<button class="fld" style="text-align:left" data-act="${r ? 'repeat' : 'mkRepeat'}" data-id="${r ? esc(r.id) : id}">${r ? repText(r) : 'Nu se repetă'}</button></div>
   <div class="btns"><button class="btn" data-act="${t.done ? 'restore' : 'done'}" data-id="${id}">${ic(t.done ? 'archive-restore' : 'check')}${t.done ? 'Readu în listă' : 'Finalizează'}</button><button class="btn dng" data-act="delTask" data-id="${id}">${ic('trash-2')}Șterge</button></div></div>`;
 }
 
@@ -4886,7 +4917,7 @@ const ACT = {
   sleepSave: () => { const f = ui.sf || sleepForm(today()); if (!isDate(f.date) || f.date > today()) return toast('Alege o dată validă, nu din viitor.'); if (durTxt(f) === '–') return toast('Completează ora de culcare și de trezire.'); commit('somn', () => put('sleep', { ...f, only: false, id: f.date })); toast(`Salvat: ${durTxt(f)} de somn.`); },
   sleepDel: id => { commit('ștergere somn', () => del('sleep', id)); if (ui.sf?.date === id) ui.sf = null; toast('Înregistrare ștearsă.', { label: 'Anulează', fn: undo }); }, chartN: id => { ui.chartN = +id; saveUi(); render(); },
   bedNow: () => { commit('culcare', () => upd('settings', 'main', { sleepStart: Date.now() })); toast('Noapte bună. Dimineața apasă „M-am trezit”.'); }, bedCancel: () => commit('renunțare', () => upd('settings', 'main', { sleepStart: null })),
-  wakeNow: () => { const s = new Date(cfg().sleepStart), h = (Date.now() - s) / 3600000; if (h > 20 || h < 1 / 60) { commit('renunțare', () => upd('settings', 'main', { sleepStart: null })); return toast(h > 20 ? 'Au trecut peste 20 de ore de la culcare. Completează manual orele.' : 'A trecut sub un minut; înregistrarea a fost oprită.'); } const d = today(); commit('somn', () => { put('sleep', { ...(get('sleep', d) || {}), id: d, date: d, bed: toHM(s.getHours() * 60 + s.getMinutes()), wake: nowHM(), only: false }); upd('settings', 'main', { sleepStart: null }); }); sleepForm(d); toast(`Salvat: ${durTxt(ui.sf)}. Alege calitatea și apasă „Actualizează”.`); },
+  wakeNow: () => { const s = new Date(cfg().sleepStart), h = (Date.now() - s) / 3600000; if (h > 20 || h < 1 / 60) { commit('renunțare', () => upd('settings', 'main', { sleepStart: null })); return toast(h > 20 ? 'Au trecut peste 20 de ore de la culcare. Completează manual orele.' : 'A trecut sub un minut; înregistrarea a fost oprită.'); } const d = ymd(new Date()); /* dimineața de acum, orice oră ar încheia ziua */ commit('somn', () => { put('sleep', { ...(get('sleep', d) || {}), id: d, date: d, bed: toHM(s.getHours() * 60 + s.getMinutes()), wake: nowHM(), only: false }); upd('settings', 'main', { sleepStart: null }); }); sleepForm(d); toast(`Salvat: ${durTxt(ui.sf)}. Alege calitatea și apasă „Actualizează”.`); },
   ttNav: (id, d) => { ui.ttRef = +d ? addDays(weekOf(), +d) : null; if (ui.ttRef === monday(today()) && dow(today()) < 5) ui.ttRef = null; ui.hw = null; entering = 'part'; render(); }, ttDay: id => { ui.ttDay = +id; render(); }, ttEdit: () => { if (typing()) document.activeElement.blur(); ui.ttEdit = !ui.ttEdit; ui.hw = null; entering = 'part'; render(); }, classEdit: id => classDlg(id),
   hwAdd: (id, d, el) => { ui.addSub = ui.edit = null; ui.hw = `${el.dataset.w}|${id}|${d}`; render(); },
   perGen: () => { const s = readTime($('#pg0').value), l = +$('#pg1').value, b = +$('#pg2').value; if (!s || !(l >= 10 && l <= 240) || !(b >= 0 && b <= 120)) return toast('Verifică valorile: ora ca 08:00, lecția 10–240 min, pauza 0–120 min.'); const p = []; for (let m = toMin(s), i = 0; i < 12 && m + l < 1440; i++, m += l + b) p.push({ s: toHM(m), e: toHM(m + l) }); commit('orele lecțiilor', () => upd('settings', 'main', { periods: p, lessonMin: l, breakMin: b })); toast('Orele au fost actualizate.', { label: 'Anulează', fn: undo }); },
@@ -4894,8 +4925,8 @@ const ACT = {
   foldU: () => { ui.foldU = !ui.foldU; saveUi(); render(); }, planTo: (id, d) => { const x = $('.plan-x'), c = $(`.plan .col[data-day="${d}"]`); x.scrollTo({ left: c.offsetLeft - x.offsetLeft, behavior: calm() ? 'auto' : 'smooth' }); },
   calDay: (id, d) => { ui.cd = d; ui.cm = null; render(); }, calMonth: (id, d) => { ui.cm = shiftMonth(ui.cm || ui.cd || today(), +d); render(); }, jOpen: (id, d) => { ui.jd = d === today() ? null : d; ui.jm = null; go('jurnal'); },
   jDay: (id, d) => jGo(d), jStep: (id, d) => jGo(addDays(ui.jd || today(), +d)), jMonth: (id, d) => { ui.jm = shiftMonth(ui.jm || ui.jd || today(), +d); render(); },
-  jScale: (id, d) => { flushJ(); const [k, v] = id.split('|'); saveJ(d, { [k]: get('journal', d)?.[k] === +v ? null : +v }); }, jTag: (id, d) => { flushJ(); const t = get('journal', d)?.tags || []; saveJ(d, { tags: t.includes(id) ? t.filter(x => x !== id) : [...t, id] }); },
-  jDel: (id, d) => { flushJ(); commit('ștergere jurnal', () => del('journal', d), d); toast('Intrare ștearsă.', { label: 'Anulează', fn: undo }); },
+  jScale: (id, d) => { flushJ(); const [k, v] = id.split('|'); saveJ(d, { [k]: get('journal', d)?.[k] === +v ? null : +v }); },
+  jDel: (id, d) => { flushJ(); jDrop0(); commit('ștergere jurnal', () => del('journal', d), d); toast('Ziua a fost ștearsă din jurnal.', { label: 'Anulează', fn: undo }); },
   px: (id, d, el, e) => { const c = e.target.closest('i[data-d]'); if (!c || c.dataset.d > today()) return; if (id === 'all') dayHabitsDlg(c.dataset.d); else if (id === 'sleep') openPop({ kind: 'sleep', d: c.dataset.d }, c); else toggleHabit(id, c.dataset.d); }
 };
 document.addEventListener('click', e => {
@@ -4948,7 +4979,6 @@ document.addEventListener('keydown', e => {
   if (t.matches?.('input.ed')) { if (e.key === 'Enter') { e.preventDefault(); endEdit(true); } else if (e.key === 'Escape') { e.preventDefault(); endEdit(false); } return; }
   if (t.dataset?.hw) { if (e.key === 'Enter') { e.preventDefault(); const v = t.value.trim(); ui.hw = null; delete t.dataset.dirty; if (v) addHomework(t.dataset.hw, t.dataset.d, v); render(); } else if (e.key === 'Escape') { t.value = ''; ui.hw = null; render(); } return; }
   if (t.dataset?.qa && e.key === 'Enter') { const o = parseQuick(t.value); if (!o.title) return; e.preventDefault(); t.value = ''; delete t.dataset.dirty; const az = ui.view === 'azi' || ui.view === 'lucru', pj = ui.view === 'proiect' && !get('projects', ui.id).archived ? ui.id : null, pd0 = o.planned || (az ? (o.due && o.due > today() ? null : today()) : o.time ? today() : null); commit('task nou', () => newTask({ title: o.title, projectId: o.projectId || pj, tagIds: [...new Set([...(ui.view === 'eticheta' ? [ui.id] : []), ...o.tagIds, ...mkTags(o.newTags)])], planned: pd0, time: o.time || null, due: o.due, priority: o.priority || 0, est: o.est || 0 })); if (az && (o.planned || o.due || today()) > today()) toast(`Task adăugat pentru ${nice(o.planned || o.due)}.`); return; }
-  if (t.dataset?.jtag && e.key === 'Enter') { const v = t.value.trim().toLowerCase(), d = t.dataset.jtag; t.value = ''; delete t.dataset.dirty; const l = get('journal', d)?.tags || []; if (v && !l.includes(v)) { flushJ(); saveJ(d, { tags: [...l, v] }); } return; }
   if (t.matches?.('.addsub')) { if (e.key === 'Enter') { e.preventDefault(); if (!addSubFrom(t)) { ui.addSub = null; render(); } } else if (e.key === 'Escape') { t.value = ''; ui.addSub = null; render(); } return; }
   if ($('dialog[open]')) return;
   if (ui.cust && t.dataset?.card && kKey(e, t.dataset.card)) return e.preventDefault();
@@ -5115,6 +5145,9 @@ function menuFor(t, at) {
   if (near('.sc[data-cell]')) { const [a, b] = n.dataset.cell.split('|').map(Number); x = all('classes').find(c => c.day === a && c.n === b); if (x) return { items: lessonItems(x), title: x.subject, src: n }; }
   if (near('.md[data-d],.mc[data-day],.col[data-day]') && (x = n.dataset.d || n.dataset.day)) return { items: dayMenu(x), title: `${DL[dow(x)]}, ${ddmm(x)}`, src: n };
   if (near('#detail') && ui.detail) return { items: taskItems(ui.detail, at).slice(1), title: get('tasks', ui.detail).title };
+  if (near('.mst[data-m]') && !ui.jSel) return { items: momItems(n.dataset.m), title: 'Momento', src: n };
+  if (near('.jgf[data-g]') && !ui.jSel) return { items: grpItems(n.dataset.g), title: $('.jgl', n).value || 'Grupă', src: n };
+  if (near('.sheet .jbd,.sheet .jadd') && !ui.jSel) return { items: [['sticky-note', 'Adaugă un Momento', () => ACT.jAdd()], ...(get('journal', jDay())?.moments.length > 1 ? [['group', 'Grupează stickere', () => ACT.jSelOn()]] : [])], title: 'Foaia zilei' };
   if (near('.dc[id^=dc-]')) return { items: cardMenu(n.id.slice(3)), title: CARDS[n.id.slice(3)], src: n };
   return { items: blankMenu() };
 }
@@ -5139,7 +5172,7 @@ const lpEnd = () => { if (lp) { clearTimeout(lp.t); lp = null; } };
 const lpFar = e => { if (!lp || Math.hypot(e.clientX - lp.x, e.clientY - lp.y) <= LPPX) return; const o = lp.open; clearTimeout(lp.t); lp.skip = true; if (o && !lp.go) { lp.go = true; sdTouch(lp.el, lp.x, lp.y, e); } };
 document.addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse') return lpEnd(); if (lp && !e.isPrimary) { clearTimeout(lp.t); lp.skip = true; return; } lpEnd(); const t = e.target; if (eat || !t.closest || nativeAt(t) || !t.closest('#app') || t.closest('.ctxm')) return;
-  lp = { el: t, x: e.clientX, y: e.clientY, id: e.pointerId, open: false, skip: ui.cust || !!t.closest('[data-hgrip],[data-grip],.grip,[data-rz]') };
+  lp = { el: t, x: e.clientX, y: e.clientY, id: e.pointerId, open: false, skip: ui.cust || !!t.closest('[data-hgrip],[data-grip],[data-mgrip],.grip,[data-rz]') };
   if (!lp.skip) lp.t = setTimeout(() => { if (!lp || lp.skip || lp.open || hd?.on || sd?.on || kd) return; if (openAt(t, lp.x, lp.y, true)) { lp.open = true; getSelection()?.removeAllRanges(); try { navigator.vibrate?.(12); } catch {} } }, LPMS);
 }, true);
 document.addEventListener('pointermove', e => { if (lp && e.pointerId === lp.id) lpFar(e); }, true);
@@ -5304,6 +5337,8 @@ const NMAKE = {
   cls: (d = today()) => { const c = classesOn(d)[0]; return c ? { t: `${T('Prima lecție:')} ${c.subject}`, b: `${period(c.n).s}${c.room ? ' · ' + c.room : ''}`, h: 'orar' } : null; },
   bag: (d = today()) => { const l = classesOn(addDays(d, 1)); return l.length ? { t: T('Pregătește ghiozdanul'), b: `${T('Mâine:')} ${[...new Set(l.map(c => c.subject))].join(', ')}`, h: 'orar' } : null; }
 };
+/* o oră de după miezul nopții, înainte de sfârșitul zilei, e la capătul zilei, nu la început */
+const nMin = a => toMin(a) + (toMin(a) < dayEnd() ? 1440 : 0);
 const Notif = {
   c: cleanNotif(lsGet(NKEY, null)), bg: false,
   save() { lsSet(NKEY, this.c); this.publish(); },
@@ -5319,8 +5354,8 @@ const Notif = {
   },
   check() {
     this.c.last = { ...this.c.last, ...lsGet(NKEY, {})?.last }; /* altă filă poate să fi anunțat deja */
-    if (!this.c.on) return; const d = today(), m = toMin(nowHM());
-    for (const id of NTIME) { const r = this.c[id]; if (!r.on || this.c.last[id] === d) continue; const a = this.at(id, d); if (!a) continue; const late = m - toMin(a); if (late < 0 || late > (id === 'cls' ? r.min : NWIN[id])) continue; const x = NMAKE[id](); this.c.last[id] = d; lsSet(NKEY, this.c); if (x) this.show(id, x); }
+    if (!this.c.on) return; const d = today(), m = toMin(dayHM());
+    for (const id of NTIME) { const r = this.c[id]; if (!r.on || this.c.last[id] === d) continue; const a = this.at(id, d); if (!a) continue; const late = m - nMin(a); if (late < 0 || late > (id === 'cls' ? r.min : NWIN[id])) continue; const x = NMAKE[id](); this.c.last[id] = d; lsSet(NKEY, this.c); if (x) this.show(id, x); }
   },
   /* eroare de sincronizare care ține: nu la prima cădere a rețelei și cel mult o dată la 6 ore */
   syncErr(msg, n, net) { if (!this.c.on || !this.c.sync.on || (net && n < 4) || Date.now() - (this.c.last.sync || 0) < 216e5) return; this.c.last.sync = Date.now(); lsSet(NKEY, this.c); this.show('sync', { t: T('Sincronizarea nu merge'), b: msg, h: 'setari' }); },
@@ -5330,7 +5365,7 @@ const Notif = {
   async publish() {
     if (!('caches' in window) || !/^https?:$/.test(location.protocol)) return;
     try {
-      const l = [], now = Date.now(); if (this.c.on && this.perm() === 'granted') for (let i = 0; i < 2; i++) { const d = addDays(today(), i); for (const id of NTIME) { if (!this.c[id].on || (!i && this.c.last[id] === d)) continue; const a = this.at(id, d); if (!a) continue; const at = +new Date(`${d}T${a}:00`); if (!i && now - at > NWIN[id] * 6e4) continue;
+      const l = [], now = Date.now(); if (this.c.on && this.perm() === 'granted') for (let i = 0; i < 2; i++) { const d = addDays(today(), i); for (const id of NTIME) { if (!this.c[id].on || (!i && this.c.last[id] === d)) continue; const a = this.at(id, d); if (!a) continue; const at = +new Date(`${toMin(a) < dayEnd() ? addDays(d, 1) : d}T${a}:00`); if (!i && now - at > NWIN[id] * 6e4) continue;
         const x = !i || id === 'cls' || id === 'bag' ? NMAKE[id](d) : { bed: NMAKE.bed(), sleep: { t: T('Cât ai dormit?'), b: T('Trece somnul de azi-noapte, durează 5 secunde.'), h: 'somn' }, hab: { t: T('Obiceiuri'), b: T('Deschide planner-ul ca să bifezi ce a mai rămas.'), h: 'obiceiuri' }, task: { t: T('Task-uri'), b: T('Deschide planner-ul ca să vezi ce ai de făcut.'), h: 'lucru' } }[id];
         if (x) l.push({ id, d, at, till: at + Math.max(20, NWIN[id]) * 6e4, ...x }); } }
       const c = await caches.open('notif-planner'); await c.put('./__notif', new Response(JSON.stringify(l), { headers: { 'Content-Type': 'application/json' } }));
@@ -5365,7 +5400,7 @@ function setariHtml() {
     <div class="srow"><span>${T('Limbă')}${LANGS[lang].part ? `<small>${T('Traducere parțială: meniul, Setările și notificările. Restul rămâne în română.')}</small>` : ''}</span><select class="fld" data-lang data-fid="lang" aria-label="${T('Limba aplicației')}">${Object.entries(LANGS).map(([k, l]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select></div>
     <div class="srow"><span>${T('Temă')}</span>${seg('stTh', [['dark', T('Întunecată')], ['light', T('Luminoasă')]], c.theme, T('Temă'))}</div>
     <div class="srow"><span>${T('Mărimea paginii')}<small>${T('Doar pe acest dispozitiv')}</small></span><div class="sczr">${seg('stZ', SCALES.map(x => [x, x + '%']), ui.scale, T('Mărimea paginii'))}<div class="scz"><button class="ib sm" data-act="stZs" data-id="-5" data-zs="-5" ${ui.scale <= SMIN ? 'disabled' : ''} title="${T('Mai mică')}" aria-label="${T('Mai mică')}">${ic('minus', 's')}</button><output aria-live="polite">${ui.scale}%</output><button class="ib sm" data-act="stZs" data-id="5" data-zs="5" ${ui.scale >= SMAX ? 'disabled' : ''} title="${T('Mai mare')}" aria-label="${T('Mai mare')}">${ic('plus', 's')}</button></div></div></div></section>
-   <section class="panel"><h2>${ic('target')}${T('Obiective')}</h2><div class="two"><label class="lab">${T('Țintă de somn')}<input class="fld" name="sg" data-cfg="sg" data-fid="cfg-sg" value="${fmtMin(c.sleepGoal)}" autocomplete="off"></label><label class="lab">${T('Timp disponibil pe zi')}<input class="fld" name="cap" data-cfg="cap" data-fid="cfg-cap" value="${fmtMin(c.capacity)}" autocomplete="off"></label></div><div class="err" role="alert"></div><p class="hint sauto">${ic('check', 's')}${T('Modificările se aplică și se salvează imediat.')}</p></section>
+   <section class="panel"><h2>${ic('target')}${T('Obiective')}</h2><div class="two"><label class="lab">${T('Țintă de somn')}<input class="fld" name="sg" data-cfg="sg" data-fid="cfg-sg" value="${fmtMin(c.sleepGoal)}" autocomplete="off"></label><label class="lab">${T('Timp disponibil pe zi')}<input class="fld" name="cap" data-cfg="cap" data-fid="cfg-cap" value="${fmtMin(c.capacity)}" autocomplete="off"></label></div><div class="err" role="alert"></div><div class="srow dend"><span>${T('Ziua se termină la')}<small>${T('Până la ora aleasă, planner-ul rămâne pe ziua de ieri: Azi, restanțe, obiceiuri, jurnal.')}</small></span><select class="fld" data-dayend data-fid="dayend" aria-label="${T('Ziua se termină la')}">${[...new Set([...Array.from({ length: 13 }, (_, i) => i * 30), c.dayEnd])].sort((a, b) => a - b).map(m => `<option value="${m}" ${m === c.dayEnd ? 'selected' : ''}>${toHM(m)}</option>`).join('')}</select></div><p class="hint sauto">${ic('check', 's')}${T('Modificările se aplică și se salvează imediat.')}</p></section>
    ${notifHtml()}
    <section class="panel"><h2>${ic('database')}${T('Date și sincronizare')}</h2><p class="hint" style="margin-bottom:12px">${T(Sync.on() ? 'Datele se salvează aici și, criptat, în Dropbox.' : 'Totul e salvat doar în acest browser.')} ${ui.lastExport ? `${T('Ultimul backup:')} ${nice(ui.lastExport)}.` : T('Nu ai făcut încă niciun backup.')}</p><div class="btns">${[['sync', 'refresh-cw', 'Sincronizare'], ['exp', 'download', 'Exportă JSON'], ['copy', 'copy', 'Copiază'], ['imp', 'upload', 'Importă']].map(([k, i, n]) => `<button class="btn" data-act="stDo" data-id="${k}" data-k="${k}">${ic(i)}${T(n)}</button>`).join('')}</div></section>
    <section class="panel"><h2>${ic('smartphone')}${T('Aplicație')}</h2>${inst ? `<div class="srow"><span>${T('Instalează')}<small>${T('Se deschide separat de browser, cu aceleași date')}</small></span><button class="btn" data-act="stDo" data-id="inst" data-k="inst">${ic('download')}${T('Instalează')}</button></div>` : ''}<p class="sver">Planner · ${T('Versiunea')} <b>${APP}</b> · ${T('creată la')} <b>${BUILD}</b></p></section>
@@ -5384,12 +5419,13 @@ document.addEventListener('input', e => { const t = e.target; if (!t.dataset?.cf
 document.addEventListener('change', e => {
   const t = e.target, D = t.dataset || {}, c = Notif.c;
   if (D.cfg) { clearTimeout(cfgT); if (saveCfg(t)) t.value = fmtMin(cfg()[CFGF[D.cfg][0]]); }
+  if (D.dayend !== undefined) { flushJ(); const v = +t.value; t.blur(); commit('sfârșitul zilei', () => upd('settings', 'main', { dayEnd: v })); ui.jd = ui.sf = null; tick(); Notif.publish(); }
   if (D.lang !== undefined) { ui.lang = t.value; setLang(ui.lang); saveUi(); Notif.publish(); t.blur(); render(); }
   if (D.nt) { if (D.nt === 'cls') c.cls.min = t.value = Math.min(120, Math.max(1, Math.round(+t.value) || 15)); else { t.value = readTime(t.value) || ''; if (!isHM(t.value)) { t.value = c[D.nt].time; return toast(T('Scrie ora ca 21:30.')); } c[D.nt].time = t.value; } delete c.last[D.nt]; skipNow(D.nt); Notif.save(); }
   if (D.ntr) { c[D.ntr].rule = t.value; Notif.save(); }
 });
 /* o oră mutată în trecut nu sună pe loc, ci de mâine */
-function skipNow(id) { const a = Notif.at(id, today()); if (a && toMin(a) < toMin(nowHM())) Notif.c.last[id] = today(); }
+function skipNow(id) { const a = Notif.at(id, today()); if (a && nMin(a) < toMin(dayHM())) Notif.c.last[id] = today(); }
 Object.assign(ACT, {
   stTh: id => { if (id !== cfg().theme) commit('temă', () => upd('settings', 'main', { theme: id })); }, stZ: id => setScale(id), stZs: id => setScale(ui.scale + +id),
   stDo: id => ({ sync: syncDlg, exp: () => { exportJson(); render(); }, copy: copyJson, imp: importDlg, reset: wipeDlg, inst: () => { if (inst) { inst.prompt(); inst = null; render(); } } })[id]?.(),
@@ -5397,6 +5433,174 @@ Object.assign(ACT, {
   ntAllow: async () => { await Notif.allow(); Notif.publish(); }, ntTog: id => { const r = Notif.c[id]; r.on = !r.on; if (r.on && id !== 'sync') skipNow(id); Notif.save(); render(); },
   ntTest: async id => { const x = (id === 'sync' ? { t: T('Sincronizarea nu merge'), b: T('Acesta e un test. Acum nu ai nimic de amintit aici.'), h: 'setari' } : NMAKE[id]()) || { t: T(NROW.find(r => r[0] === id)[2]), b: T('Acesta e un test. Acum nu ai nimic de amintit aici.'), h: 'setari' }; if (await Notif.show(id, x)) toast(T('Test trimis.')); else if (Notif.perm() !== 'granted') setTimeout(() => toast(T('Test în planner: notificările de sistem nu sunt permise.')), 0); }
 });
+
+/* =====================================================================
+   12. JURNAL — foaia zilei: dispoziție, stickere Momento, detalii
+   Un rând pe zi (id = data): { mood 1–5, moments: [{ id, text, color, groupId, order, at, u }], groups: [{ id, label }], details, du, gone }
+   u / du = ora ultimei modificări a stickerului / a detaliilor, gone = stickere șterse; cu ele, două dispozitive care scriu în aceeași zi
+   nu-și pierd stickerele la sincronizare (vezi mergeJ în core.js). `energy` și `tags` din versiunile vechi rămân în date și apar în modul Text.
+   Textul se salvează singur la 0,5 s după ultima tastă: input → jPend → flushJ. Cât scrii, foaia nu se redesenează (typing()).
+   ===================================================================== */
+const MOOD = ['Foarte rea', 'Rea', 'Neutră', 'Bună', 'Foarte bună'], ENRG = ['Epuizat', 'Obosit', 'Normal', 'Energic', 'Plin de energie'];
+const MCOL = [['yellow', 'Galben', '#ffe27a'], ['peach', 'Piersică', '#f9cfa8'], ['pink', 'Roz', '#f5c6d1'], ['mint', 'Mentă', '#c5e3c8'], ['sky', 'Bleu', '#c6dcf0']];
+const JNEW = d => ({ id: d, date: d, mood: null, moments: [], groups: [], details: '', energy: null, tags: [] });
+const jEmpty = n => !n.mood && !n.energy && !n.tags.length && !n.moments.length && !n.details.trim();
+const jPut = n => jEmpty(n) && !Object.keys(n.gone || {}).length ? del('journal', n.date) : put('journal', n);
+const jHas = d => { const j = get('journal', d); return j && !jEmpty(j) ? j : null; };
+let jPend = null, jT = 0, jSaved = '', jDraft = null; /* jDraft = sticker nou, încă fără text; nu ajunge în date până nu scrii ceva */
+function saveJ(d, patch, quiet) {
+  jPut({ ...(get('journal', d) || JNEW(d)), ...patch, id: d, date: d }); jSaved = nowHM();
+  if (!quiet) return persist(); Local.save(); Sync.touch(); Cloud.schedule(); $$('.jst').forEach(e => { e.textContent = jStat(); });
+}
+const jStat = () => jSaved ? 'Salvat la ' + jSaved : '';
+function flushJ() {
+  clearTimeout(jT); const p = jPend; if (!p) return; jPend = null; const { d, ...x } = p, o = get('journal', d) || JNEW(d), now = Date.now(), hold = {}; let ch = false, n = { ...o, moments: o.moments.map(m => ({ ...m })), groups: o.groups.map(g => ({ ...g })) };
+  for (const [k, v] of Object.entries(x)) {
+    const id = k.slice(2);
+    if (k === 'details') { if (n.details !== v) { n.details = v; n.du = now; ch = true; } }
+    else if (k[0] === 'g') { const g = n.groups.find(q => q.id === id); if (g && g.label !== v.trim()) { g.label = v.trim(); ch = true; } }
+    else if (!v.trim()) hold[k] = v; /* golit: se hotărăște la ieșirea din câmp */
+    else { const m = n.moments.find(q => q.id === id); if (m) { if (m.text !== v) { m.text = v; m.u = now; ch = true; } } else if (jDraft?.id === id && jDraft.d === d) { n.moments = jPlace(n.moments, { id, text: v, color: jDraft.color, groupId: jDraft.groupId, at: now, u: now }); jDraft = null; ch = true; } }
+  }
+  if (Object.keys(hold).length) jPend = { d, ...hold }; if (ch) saveJ(d, n, true);
+  $$('[data-j]').forEach(e => { if (e.dataset.d === d && e.value === x[e.dataset.j]) delete e.dataset.dirty; });
+}
+/* ordinea pe foaie: unități = sticker liber sau grupă întreagă, la locul primului ei sticker */
+function jUnits(ms) { const l = [], by = {}; for (const m of [...ms].sort((a, b) => a.order - b.order)) { if (m.groupId && by[m.groupId]) by[m.groupId].ms.push(m); else { const u = { g: m.groupId || null, ms: [m] }; l.push(u); if (m.groupId) by[m.groupId] = u; } } return l; }
+const jFlat = us => us.flatMap(u => u.ms).map((m, i) => ({ ...m, order: i }));
+/* pune stickerul m în grupa lui (sau liber), înaintea elementului `before` ({m} sau {g}); fără before, la sfârșit */
+function jPlace(ms, m, before) {
+  const us = jUnits(ms.filter(x => x.id !== m.id)), g = m.groupId && us.find(u => u.g === m.groupId);
+  if (g) { const i = g.ms.findIndex(x => x.id === before?.m); g.ms.splice(i < 0 ? g.ms.length : i, 0, m); }
+  else { const i = us.findIndex(u => before && (before.g ? u.g === before.g : !u.g && u.ms[0].id === before.m)); us.splice(i < 0 ? us.length : i, 0, { g: m.groupId || null, ms: [m] }); }
+  return jFlat(us);
+}
+/* o grupă are rost cu 2 stickere; cu unul singur rămâne doar dacă are titlu */
+const jTidy = n => { n.groups = n.groups.filter(g => { const l = n.moments.filter(m => m.groupId === g.id); if (l.length > 1 || (l.length && g.label)) return true; l.forEach(m => { m.groupId = null; }); return false; }); return n; };
+const jDay = () => ui.jd || today();
+function jEdit(label, fn, d = jDay()) {
+  if (typing()) document.activeElement.blur(); flushJ(); const o = get('journal', d) || JNEW(d);
+  commit(label, () => { const n = { ...o, moments: o.moments.map(m => ({ ...m })), groups: o.groups.map(g => ({ ...g })), gone: { ...o.gone } }; fn(n); jPut(jTidy(n)); }, d);
+}
+const jFocus = q => { render(); paint(); const e = $(q); if (!e) return; e.focus({ preventScroll: true }); e.closest('.mst,.jgf,.jdet')?.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); };
+function jDel1(id, keep) { jEdit('ștergere sticker', n => { const m = n.moments.find(x => x.id === id); if (!m) return; n.moments = n.moments.filter(x => x !== m); n.gone[id] = Date.now(); }); if (!keep) toast('Sticker șters.', { label: 'Anulează', fn: undo }); }
+function jGroup(ids) {
+  const g = uid(); jEdit('grupare stickere', n => { const l = n.moments.filter(m => ids.includes(m.id)); if (l.length < 2) return; const us = jUnits(n.moments), first = us.findIndex(u => u.ms.some(m => ids.includes(m.id)));
+    l.forEach(m => { m.groupId = g; }); us.forEach(u => { u.ms = u.ms.filter(m => !ids.includes(m.id)); }); us.splice(first, 0, { g, ms: l }); n.moments = jFlat(us.filter(u => u.ms.length)); n.groups.push({ id: g, label: '' }); });
+  ui.jSel = null; return g;
+}
+function jUngroup(g) { jEdit('degrupare', n => { n.moments.forEach(m => { if (m.groupId === g) m.groupId = null; }); n.groups = n.groups.filter(x => x.id !== g); }); toast('Grupa a fost desfăcută, stickerele au rămas.', { label: 'Anulează', fn: undo }); }
+const jMoveTo = (id, groupId, before) => jEdit('mutare sticker', n => { const m = n.moments.find(x => x.id === id); if (m) { m.groupId = groupId; m.u = Date.now(); n.moments = jPlace(n.moments, m, before); } });
+function jStep1(id, by) { /* mutare fără tragere: în grupă sau printre unități */
+  const o = get('journal', jDay()), us = jUnits(o.moments), u = us.find(x => x.ms.some(m => m.id === id)), l = u.g ? u.ms : us, i = u.g ? u.ms.findIndex(m => m.id === id) : us.indexOf(u), j = i + by; if (j < 0 || j >= l.length) return;
+  jEdit('mutare sticker', n => { [l[i], l[j]] = [l[j], l[i]]; n.moments = jFlat(us); });
+}
+function momItems(id) {
+  if (jDraft?.id === id) return [['palette', 'Culoare', () => MCOL.map(([k, n, c]) => ['sticky-note', n, () => { jDraft.color = k; jFocus(`[data-fid="m-${id}"]`); }, c, { on: jDraft.color === k }]), null, { sub: 1 }], null, ['trash-2', 'Renunță la sticker', () => { jDrop0(); render(); }, null, { dng: 1 }]];
+  const o = get('journal', jDay()), m = o?.moments.find(x => x.id === id); if (!m) return []; const gs = o.groups.filter(g => g.id !== m.groupId), us = jUnits(o.moments), u = us.find(x => x.ms.includes(m)), l = u.g ? u.ms : us, i = u.g ? l.indexOf(m) : l.indexOf(u);
+  return [['palette', 'Culoare', () => MCOL.map(([k, n, c]) => ['sticky-note', n, () => jEdit('culoare sticker', j => { const q = j.moments.find(x => x.id === id); q.color = k; q.u = Date.now(); }), c, { on: m.color === k }]), null, { sub: 1 }], null,
+    ...(o.moments.length > 1 ? [['group', 'Grupează cu altele…', () => ACT.jSelOn(id)]] : []), ...(gs.length ? [['folder-input', m.groupId ? 'Mută în altă grupă' : 'Adaugă într-o grupă', () => gs.map(g => ['group', gName(o, g), () => jMoveTo(id, g.id)]), null, { sub: 1 }]] : []), ...(m.groupId ? [['log-out', 'Scoate din grupă', () => { const k = us[us.indexOf(u) + 1]; jMoveTo(id, null, k && (k.g ? { g: k.g } : { m: k.ms[0].id })); }]] : []), null,
+    ['chevron-left', 'Mută înainte', () => jStep1(id, -1), null, { off: i < 1 }], ['chevron-right', 'Mută după următorul', () => jStep1(id, 1), null, { off: i >= l.length - 1 }], null, ['trash-2', 'Șterge', () => jDel1(id), null, { dng: 1 }]];
+}
+const gName = (o, g) => g.label || o.moments.filter(m => m.groupId === g.id).map(m => m.text.trim().split('\n')[0]).join(', ').slice(0, 32) || 'Grupă';
+const grpItems = id => [['sticky-note', 'Adaugă un sticker aici', () => ACT.jAdd(id)], ['pencil', 'Scrie titlul', () => $(`[data-fid="g-${id}"]`)?.focus()], null, ['ungroup', 'Degrupează', () => jUngroup(id)]];
+
+/* ---------- foaia ---------- */
+const jVal = (d, k, v) => jPend?.d === d && jPend[k] !== undefined ? jPend[k] : v;
+const jTilt = id => { let h = 0; for (const c of id) h = (h * 31 + c.charCodeAt(0)) | 0; return ((Math.abs(h) % 25) / 10 - 1.2).toFixed(1); };
+const stick = (d, m) => `<div class="mst c-${m.color}" data-m="${esc(m.id)}" data-fk="ms-${esc(m.id)}" style="--rt:${jTilt(m.id)}deg"><div class="mgr" ${ui.jSel ? '' : 'data-mgrip'} title="Trage ca să muți"><i></i></div><textarea data-j="m:${esc(m.id)}" data-d="${d}" data-fid="m-${esc(m.id)}" data-grow="50" rows="2" placeholder="Un moment din zi…" aria-label="Sticker Momento">${esc(jVal(d, 'm:' + m.id, m.text || ''))}</textarea>${ui.jSel ? `<button class="msel ${ui.jSel.includes(m.id) ? 'on' : ''}" data-act="jPick" data-id="${esc(m.id)}" aria-pressed="${ui.jSel.includes(m.id)}" aria-label="Alege: ${esc((m.text || '').slice(0, 40))}">${ic('check', 's')}</button>` : `<button class="mmo" data-act="jMenu" data-id="${esc(m.id)}" title="Culoare, grupă, ștergere" aria-label="Opțiuni sticker" aria-haspopup="menu">${ic('ellipsis-vertical', 's')}</button>`}</div>`;
+function sheetHtml(d, t0) {
+  const j = get('journal', d) || JNEW(d), dr = jDraft?.d === d ? jDraft : null, ms = dr ? jPlace(j.moments, dr) : j.moments, us = jUnits(ms), det = jVal(d, 'details', j.details), open = !!ui.jDet, sel = ui.jSel, first = det.trim().split('\n')[0];
+  const mood = `<div class="jmd" role="group" aria-label="Dispoziție"><span>Dispoziție</span><div>${MOOD.map((n, i) => `<button class="${j.mood === i + 1 ? 'on' : ''}" data-act="jScale" data-id="mood|${i + 1}" data-d="${d}" aria-pressed="${j.mood === i + 1}" title="${n}" aria-label="${n}">${ic(FACE[i])}</button>`).join('')}</div><b>${j.mood ? MOOD[j.mood - 1] : ''}</b></div>`;
+  const board = us.map(u => { if (!u.g) return stick(d, u.ms[0]); const g = j.groups.find(x => x.id === u.g) || { id: u.g, label: '' }; return `<section class="jgf" data-g="${esc(g.id)}" data-fk="jg-${esc(g.id)}" aria-label="${esc(g.label || 'Grupă fără titlu')}"><div class="jgt"><input class="jgl" data-j="g:${esc(g.id)}" data-d="${d}" data-fid="g-${esc(g.id)}" maxlength="60" size="${Math.max(9, jVal(d, 'g:' + g.id, g.label).length + 1)}" value="${esc(jVal(d, 'g:' + g.id, g.label))}" placeholder="Titlul grupei" aria-label="Titlul grupei">${sel ? '' : `<button data-act="jGMenu" data-id="${esc(g.id)}" title="Opțiuni grupă" aria-label="Opțiuni grupă" aria-haspopup="menu">${ic('ellipsis-vertical', 's')}</button>`}</div>${u.ms.map(m => stick(d, m)).join('')}</section>`; }).join('');
+  const foot = sel ? `<div class="jadd on"><span>${sel.length < 2 ? 'Atinge stickerele care țin împreună' : pl(sel.length, 'sticker ales', 'stickere alese')}</span><button class="jb" data-act="jSelOff">Renunță</button><button class="jb pri" data-act="jSelOk" ${sel.length < 2 ? 'disabled' : ''}>${ic('group', 's')}Grupează</button></div>` : `<div class="jadd"><button class="jb mom" data-act="jAdd">${ic('plus', 's')}Momento</button>${j.moments.length > 1 ? `<button class="jb" data-act="jSelOn">${ic('group', 's')}Grupează</button>` : ''}</div>`;
+  return `<article class="sheet ${us.length ? '' : 'mt'}">${mood}<div class="jbd ${sel ? 'sel' : ''}">${board}</div>${foot}
+    <section class="jdet ${open ? 'open' : ''}"><button class="jdh" data-act="jDet" aria-expanded="${open}"><i></i><span><b>Detalii</b><em>${open ? '' : esc(first)}</em></span>${ic('chevron-up')}</button><div class="jdb" ${open ? '' : 'inert'}><div><textarea class="jt ${ui.jLines ? 'lined' : ''}" data-j="details" data-d="${d}" data-fid="jt-${d}" data-grow="224" placeholder="Povești și notițe mai lungi, care nu încap pe un sticker" aria-label="Detalii">${esc(det)}</textarea><footer><span class="jst" aria-live="off">${jStat()}</span>${btn('jLines', 'align-justify', 'Linii pe foaie', `aria-pressed="${ui.jLines}"`, 'sm ' + (ui.jLines ? 'on' : ''))}</footer></div></div></section></article>`;
+}
+/* ---------- modul Text ---------- */
+const dHead = d => `${DL[dow(d)]}, ${+d.slice(8)} ${ML[+d.slice(5, 7) - 1].toLowerCase()} ${d.slice(0, 4)}`;
+function jRange(d) {
+  const r = ui.jr || 'd', t0 = today(); let a = d, b = d; if (r === 'w') { a = monday(d); b = addDays(a, 6); } else if (r === 'm') { a = d.slice(0, 8) + '01'; b = addDays(a, lastDom(a) - 1); } else if (r === 'i') { a = ui.jf || addDays(d, -29); b = ui.jto || d; if (a > b) [a, b] = [b, a]; }
+  return [a, b > t0 && r !== 'i' ? t0 : b];
+}
+const jDays = d => { const [a, b] = jRange(d); return all('journal').filter(x => x.date >= a && x.date <= b && !jEmpty(x)).sort((x, y) => x.date.localeCompare(y.date)); };
+/* aceleași blocuri pentru ecran și pentru copiere: [fel, text] */
+function jBlocks(j) {
+  const l = [['h', dHead(j.date)]]; if (j.mood) l.push(['i', 'Dispoziție: ' + MOOD[j.mood - 1]]); if (j.energy) l.push(['i', 'Energie: ' + ENRG[j.energy - 1]]); if (j.tags.length) l.push(['i', 'Etichete: ' + j.tags.join(', ')]);
+  let loose = false; for (const u of jUnits(j.moments)) { if (u.g) { l.push(['g', j.groups.find(g => g.id === u.g)?.label || '']); u.ms.forEach(m => l.push(['m', m.text.trim(), m.color, 1])); loose = false; } else { if (!loose) l.push(['g', '']); loose = true; l.push(['m', u.ms[0].text.trim(), u.ms[0].color]); } }
+  if (j.details.trim()) l.push(['g', 'Detalii'], ['p', j.details.trim()]); return l;
+}
+const jPlain = js => js.map(j => jBlocks(j).map(([k, t]) => k === 'h' ? t : k === 'g' ? '\n' + (t || '') : k === 'm' ? '• ' + t.replace(/\n/g, '\n  ') : t).join('\n').replace(/\n\n+(?=•)/g, '\n\n').replace(/\n{3,}/g, '\n\n')).join('\n\n———\n\n');
+function textHtml(d) {
+  const js = jDays(d), r = ui.jr || 'd', [a, b] = jRange(d);
+  return `<div class="jrg"><div class="seg" role="group" aria-label="Interval">${[['d', 'Zi'], ['w', 'Săptămână'], ['m', 'Lună'], ['i', 'Interval']].map(([k, n]) => `<button class="${r === k ? 'on' : ''}" data-act="jR" data-id="${k}" aria-pressed="${r === k}">${n}</button>`).join('')}</div>${r === 'i' ? `${dateFld('data-jr="from"', a, 'De la', 'max req')}${dateFld('data-jr="to"', b, 'Până la', 'max req')}` : ''}<button class="btn" data-act="jCopy" ${js.length ? '' : 'disabled'}>${ic('copy', 's')}Copiază textul</button></div>
+  <article class="sheet jtx">${js.map(j => `<section>${jBlocks(j).map(([k, t, c, g]) => k === 'h' ? `<h3>${esc(t)}</h3>` : k === 'i' ? `<p class="ji">${esc(t)}</p>` : k === 'g' ? (t ? `<h4>${esc(t)}</h4>` : '<div class="jgap"></div>') : k === 'm' ? `<p class="jmo c-${c} ${g ? 'in' : ''}">${esc(t)}</p>` : `<p class="jp">${esc(t)}</p>`).join('')}</section>`).join('') || `<p class="ji">Nimic scris ${r === 'd' ? 'în această zi' : 'în acest interval'}.</p>`}</article>`;
+}
+function journalHtml() {
+  if (entering === true) { ui.jDet = false; ui.jSel = null; }
+  const t0 = today(), d = jDay(), q = norm(ui.jq), w = monday(d), txt = ui.jMode === 'text';
+  const line = x => (x.moments.length ? [...x.moments].sort((a, b) => a.order - b.order)[0].text : x.details).trim().split('\n')[0].slice(0, 80) || x.tags.join(', ') || 'fără text', face = x => x?.mood ? `<span class="jf" title="${MOOD[x.mood - 1]}">${ic(FACE[x.mood - 1], 's')}</span>` : '';
+  const found = q ? all('journal').filter(x => !jEmpty(x) && norm([...x.moments.map(m => m.text), ...x.groups.map(g => g.label), x.details, ...x.tags].join(' ')).includes(q)).sort((a, b) => b.date.localeCompare(a.date)) : [];
+  const week = Array.from({ length: 7 }, (_, i) => addDays(w, i)).map(x => { const e = jHas(x), v = eventsOn(x); return `<button class="${x === d ? 'on' : ''} ${x === t0 ? 'now' : ''} ${e ? '' : 'no'}" data-act="jDay" data-d="${x}" ${x > t0 ? 'disabled' : ''} ${x === d ? 'aria-current="date"' : ''}><span class="jd"><b>${+x.slice(8)}</b>${D3[dow(x)]}</span><span class="jx">${e ? esc(line(e)) : x > t0 ? '' : 'nescris'}</span>${v.length ? `<i class="dot" style="--c:${evCol(v[0])}" title="${esc(v.map(z => z.title).join(', '))}"></i>` : ''}${face(e)}</button>`; }).join('');
+  return `<div class="wrap wide jr"><aside class="js">${miniCal(ui.jm || d, d, 'jDay', 'jMonth', x => { const e = jHas(x); return { off: x > t0, c: e ? 'dt' : '', t: e ? 'are intrare' : '' }; }, w)}
+    <div class="wkh">${btn('jStep', 'chevron-left', 'Săptămâna anterioară', 'data-d="-7"', 'sm')}<span><b>Săptămâna ${weekNo(d)}</b>${ddmm(w)} – ${ddmm(addDays(w, 6))}</span>${btn('jStep', 'chevron-right', 'Săptămâna următoare', `data-d="7" ${w >= monday(t0) ? 'disabled' : ''}`, 'sm')}</div><div class="jw">${week}</div>
+    <input class="fld" style="width:100%;margin:14px 0 6px" data-jq="1" data-fid="jq" value="${esc(ui.jq)}" placeholder="Caută în jurnal" aria-label="Caută în jurnal"><div class="jl">${found.slice(0, 60).map(x => `<button class="${x.date === d ? 'on' : ''}" data-act="jDay" data-d="${x.date}"><b>${nice(x.date)}</b>${face(x)}<span>${esc(line(x))}</span></button>`).join('') || (q ? '<p class="hint" style="padding:8px 4px">Nimic găsit.</p>' : '')}</div></aside>
+  <section class="je" data-part><div class="jbar">${btn('jStep', 'chevron-left', 'Ziua anterioară (←)', 'data-d="-1"')}<h2>${DL[dow(d)]}, ${+d.slice(8)} ${ML[+d.slice(5, 7) - 1].toLowerCase()}${d.slice(0, 4) !== t0.slice(0, 4) ? ' ' + d.slice(0, 4) : ''}</h2>${btn('jStep', 'chevron-right', 'Ziua următoare (→)', `data-d="1" ${d >= t0 ? 'disabled' : ''}`)}<button class="chip" data-act="jDay" data-d="${t0}" ${d === t0 ? 'disabled' : ''}>Azi</button>${dateFld('data-jdate="1"', d, 'Alege data', 'max req')}</div>
+    <div class="jtl"><div class="seg" role="group" aria-label="Vizualizare">${[['sheet', 'sticky-note', 'Foaie'], ['text', 'align-left', 'Text']].map(([k, i, n]) => `<button class="${(txt ? 'text' : 'sheet') === k ? 'on' : ''}" data-act="jMode" data-id="${k}" aria-pressed="${(txt ? 'text' : 'sheet') === k}">${ic(i, 's')}${n}</button>`).join('')}</div><span></span>${jHas(d) && !txt ? btn('jDel', 'trash-2', 'Șterge ziua din jurnal', `data-d="${d}"`, 'sm') : ''}</div>
+    ${txt ? textHtml(d) : sheetHtml(d, t0)}</section></div>`;
+}
+const jDrop0 = () => { if (!jDraft) return; if (jPend) { delete jPend['m:' + jDraft.id]; if (Object.keys(jPend).length < 2) jPend = null; } jDraft = null; };
+Object.assign(ACT, {
+  jAdd: id => { flushJ(); jDrop0(); if (typing()) document.activeElement.blur(); ui.jSel = null; jDraft = { d: jDay(), id: uid(), text: '', color: 'yellow', groupId: id || null, order: 1e9 }; jFocus(`[data-fid="m-${jDraft.id}"]`); },
+  jMenu: (id, d, el) => { flushJ(); openMenu(el, momItems(id)); }, jGMenu: (id, d, el) => openMenu(el, grpItems(id)),
+  jSelOn: id => { flushJ(); jDrop0(); if (typing()) document.activeElement.blur(); ui.jSel = id ? [id] : []; render(); }, jSelOff: () => { ui.jSel = null; render(); },
+  jPick: id => { ui.jSel = ui.jSel.includes(id) ? ui.jSel.filter(x => x !== id) : [...ui.jSel, id]; render(); }, jSelOk: () => { if (ui.jSel?.length > 1) { const g = jGroup(ui.jSel); jFocus(`[data-fid="g-${g}"]`); } },
+  /* deschiderea e doar o clasă, fără redesenare: tranziția rămâne curată și pe telefon */
+  jDet: (id, d, el) => { const s = el.closest('.jdet'), t = $('.jt', s); ui.jDet = !ui.jDet; s.classList.toggle('open', ui.jDet); el.setAttribute('aria-expanded', ui.jDet); $('.jdb', s).inert = !ui.jDet; $('em', el).textContent = ui.jDet ? '' : t.value.trim().split('\n')[0]; if (ui.jDet) { grow(t); if (!t.value) t.focus({ preventScroll: true }); setTimeout(() => { if (ui.jDet && s.isConnected) s.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); }, 200); } else flushJ(); },
+  jMode: id => { flushJ(); jDrop0(); ui.jMode = id; ui.jSel = null; entering = 'part'; saveUi(); render(); }, jR: id => { ui.jr = id; if (id === 'i') { ui.jf ||= addDays(jDay(), -29); ui.jto ||= jDay(); } render(); },
+  jCopy: async () => { const s = jPlain(jDays(jDay())); try { await navigator.clipboard.writeText(s); toast('Text copiat.'); } catch { dialog({ title: 'Copiază manual', body: `<textarea class="fld" name="x" readonly rows="9" style="width:100%">${esc(s)}</textarea>`, init: f => f.x.select(), buttons: [['Închide', '', () => {}]] }); } }
+});
+document.addEventListener('change', e => { const k = e.target.dataset?.jr; if (k && isDate(e.target.value)) { ui[k === 'from' ? 'jf' : 'jto'] = e.target.value; render(); } });
+document.addEventListener('input', e => { const t = e.target; if (t.classList?.contains('jgl')) t.size = Math.max(9, t.value.length + 1); });
+document.addEventListener('keydown', e => { const t = e.target; if (t.classList?.contains('jgl') && e.key === 'Enter') { e.preventDefault(); t.blur(); } else if (e.key === 'Escape' && !menuOpen()) { if (md) { e.stopPropagation(); mdEnd(false); } else if (t.closest?.('.je') && t.dataset.j) { e.stopPropagation(); t.blur(); } else if (ui.jSel) { e.stopPropagation(); ACT.jSelOff(); } } }, true);
+/* sticker golit: la ieșire din câmp dispare; cel care avea text se poate aduce înapoi */
+let jOrig = null;
+document.addEventListener('focusin', e => { const t = e.target; if (t.dataset?.j?.startsWith('m:') && jOrig?.id !== t.dataset.j.slice(2)) jOrig = { id: t.dataset.j.slice(2), text: t.value }; });
+document.addEventListener('focusout', e => {
+  const t = e.target; if (painting || !t.dataset?.j?.startsWith('m:') || t.value.trim()) return; const id = t.dataset.j.slice(2), d = t.dataset.d, was = jOrig?.id === id ? jOrig.text : '';
+  setTimeout(() => {
+    const cur = $(`[data-fid="m-${CSS.escape(id)}"]`); if (cur && (cur.value.trim() || document.activeElement === cur || cur.closest('.mst').contains(document.activeElement)) || (menuOpen() && jDraft?.id === id)) return;
+    if (jDraft?.id === id) { jDrop0(); return render(); }
+    if (jPend) { delete jPend['m:' + id]; if (Object.keys(jPend).length < 2) jPend = null; } const j = get('journal', d), m = j?.moments.find(x => x.id === id); if (!m) return; if (was.trim()) m.text = was;
+    if (d === jDay()) jDel1(id);
+  }, 120);
+});
+
+/* ---------- mutarea stickerelor ---------- de banda de sus, cu mouse-ul sau cu degetul. În timpul tragerii pagina nu se schimbă:
+   stickerul urmează cursorul prin transform, o linie arată unde ajunge, iar cadrul peste care treci se aprinde. Restul foii derulează normal. */
+let md = null;
+function mdHit(x, y) {
+  const n = md.n, bd = md.bd, inR = (r, p = 0) => x >= r.left - p && x <= r.right + p && y >= r.top - p && y <= r.bottom + p, g = $$('.jgf', bd).find(e => inR(e.getBoundingClientRect(), 4)) || null;
+  const l = (g ? $$('.mst', g) : $$(':scope>.mst,:scope>.jgf', bd)).filter(e => e !== n && !(e.classList.contains('jgf') && e.contains(n) && $$('.mst', e).length < 2)), rs = l.map(e => e.getBoundingClientRect()); let k = rs.findIndex(r => y < r.top || (y <= r.bottom && x < r.left + r.width / 2)); if (k < 0) k = l.length;
+  const nx = l[k], a = rs[k], z = rs[k - 1], R = (g || bd).getBoundingClientRect(), beside = z && (!a || a.top > z.bottom - 4) ? { x: z.right + 5, y: z.top, h: z.height } : a ? { x: a.left - 7, y: a.top, h: a.height } : { x: R.left + 10, y: R.top + 14, h: Math.max(40, R.height - 28) };
+  return { g: g?.dataset.g || null, ge: g, before: nx ? (nx.dataset.g ? { g: nx.dataset.g } : { m: nx.dataset.m }) : null, mk: beside };
+}
+function mdMove(e) {
+  md.e = e; const S = $('#scroll');
+  if (!md.on) { if (Math.hypot(e.clientX - md.X, e.clientY - md.Y) < 5) return; md.on = true; md.s = S.scrollTop; md.n.classList.add('up'); document.body.classList.add('k-move'); md.mk = Object.assign(document.createElement('i'), { className: 'jmk' }); document.body.append(md.mk); closeMenu(false); requestAnimationFrame(mdScroll); }
+  md.n.style.transform = `translate(${e.clientX - md.X}px,${e.clientY - md.Y + S.scrollTop - md.s}px)`; const h = md.to = mdHit(e.clientX, e.clientY); $$('.jgf.over').forEach(x => x !== h.ge && x.classList.remove('over')); h.ge?.classList.add('over');
+  Object.assign(md.mk.style, { left: h.mk.x + 'px', top: h.mk.y + 'px', height: h.mk.h + 'px' });
+}
+function mdScroll() { if (!md?.on) return; const S = $('#scroll'), r = S.getBoundingClientRect(), y = md.e.clientY, b = Math.min(r.bottom, innerHeight) - 90, v = y < r.top + 50 ? -Math.min(12, (r.top + 50 - y) / 4) : y > b ? Math.min(12, (y - b) / 6) : 0; if (v) { const o = S.scrollTop; S.scrollTop += v; if (S.scrollTop !== o) mdMove(md.e); } requestAnimationFrame(mdScroll); }
+function mdEnd(ok) {
+  const m = md; if (!m) return; md = null; if (!m.on) return; m.mk.remove(); $$('.jgf.over').forEach(x => x.classList.remove('over')); document.body.classList.remove('k-move'); pdown = false;
+  if (ok && m.to) jMoveTo(m.n.dataset.m, m.to.g, m.to.before); else render(); paint(); if (m.n.isConnected) { m.n.classList.remove('up'); m.n.style.transform = ''; }
+}
+document.addEventListener('pointerdown', e => { if (md) return mdEnd(false); const g = e.target.closest?.('[data-mgrip]'); if (!g || e.button || !e.isPrimary) return; const n = g.closest('.mst'); if (jDraft?.id === n.dataset.m) return; if (e.pointerType === 'mouse') e.preventDefault(); md = { n, bd: n.closest('.jbd'), X: e.clientX, Y: e.clientY, pid: e.pointerId, on: false }; });
+document.addEventListener('pointermove', e => { if (md && e.pointerId === md.pid) mdMove(e); });
+document.addEventListener('pointerup', e => { if (md && e.pointerId === md.pid) mdEnd(true); }); document.addEventListener('pointercancel', e => { if (md && e.pointerId === md.pid) mdEnd(false); }); addEventListener('blur', e => { if (e.target === window) mdEnd(false); });
+document.addEventListener('touchmove', e => { if (md?.on && e.cancelable) e.preventDefault(); }, { passive: false });
+document.addEventListener('selectstart', e => { if (md) e.preventDefault(); });
 
 /* =====================================================================
    7. PORNIRE
