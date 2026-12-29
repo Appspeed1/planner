@@ -1138,14 +1138,14 @@ html,body{overflow:hidden;overscroll-behavior:none}#app,#app.has-detail,#app.rai
 /* ===== 2.0.4 ===== */
 /* Intrări: --inbox e culoarea cerută; pe tema deschisă textul și iconița folosesc aceeași nuanță, mai închisă */
 :root{--inbox:#90BBA5}:root[data-theme=light]{--inbox:#4a7a62}
-.nav[data-inbox]>span:first-child{color:var(--inbox)!important}.nav[data-inbox].act{background:color-mix(in srgb,#90BBA5 20%,transparent)}.nav[data-inbox].act .n,.nav[data-inbox] .c{color:var(--inbox)}.nav[data-inbox]:hover:not(.act){background:color-mix(in srgb,#90BBA5 10%,transparent)}
+.nav[data-inbox]>span:first-child{color:var(--inbox)!important}.nav[data-inbox].act{background:color-mix(in srgb,#90BBA5 20%,transparent)}.nav[data-inbox] :is(.n,.c){color:var(--inbox)}.nav[data-inbox]:hover:not(.act){background:color-mix(in srgb,#90BBA5 10%,transparent)}
 .qn{display:block;width:100%;flex:1;min-height:60px;height:100%;resize:none;border:0;outline:0;background:none;color:var(--text);font-size:14.5px;line-height:1.5;padding:0}.qn::placeholder{color:var(--faint)}#dc-nota:focus-within{border-color:var(--line2)}#dc-nota .cb{display:flex}@media (max-width:820px){.qn{font-size:16px}}
 /* ---- Jurnal: antet ---- */
 .jr{grid-template-columns:250px minmax(0,1fr);gap:26px}.je{max-width:none}
 .jhd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-bottom:14px;min-height:42px}.jhd>.seg{justify-self:end}.jhd .seg button{display:inline-flex;align-items:center;gap:6px;min-height:30px}.jdt{display:flex;align-items:center;gap:4px}.jdb1{font:500 25px/1.2 Fraunces,Georgia,serif;letter-spacing:-.01em;color:var(--text);padding:4px 12px;border-radius:9px;min-width:270px;text-align:center;transition:background-color .15s}.jdb1:hover,.jdb1[aria-expanded=true]{background:var(--hover)}.jdb1 .sd{display:none}
 /* ---- Tabla ---- mereu închisă la culoare, ca să se vadă creta */
 .tabla{--text:#eceaf0;--muted:#a5a7b4;--faint:#868998;--line:#ffffff14;--line2:#ffffff26;--hover:#ffffff12;color-scheme:dark;color:var(--text);background:#1a1c25;border:1px solid #2c2f3c;border-radius:16px;box-shadow:inset 0 1px 0 #ffffff0d,inset 0 0 60px #0006,0 14px 36px -14px #0009;position:relative}
-.jtop{display:grid;grid-template-columns:minmax(0,1fr) 52px}.jwr{position:relative;overflow:hidden;border-radius:16px 0 0 0;background:radial-gradient(120% 90% at 30% 10%,#ffffff09,transparent 60%)}.tabla.mv .jwr{overflow:visible;z-index:5}.jstage{position:absolute;left:0;top:0;transform-origin:0 0}.jck{position:absolute;left:0;top:0;width:100%;pointer-events:none}
+.jtop{display:grid;grid-template-columns:minmax(0,1fr) 52px}.jwr{position:relative;overflow:hidden;border-radius:16px 0 0 0;background:radial-gradient(120% 90% at 30% 10%,#ffffff09,transparent 60%)}.tabla.mv .jwr{overflow:visible;z-index:5}.jstage{position:absolute;left:0;top:0;transform-origin:0 0}.jcks{position:absolute;left:0;top:0;pointer-events:none}.jck{position:absolute;left:0;top:0}.jlt{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none}.jlt path{fill:#ffffff08;stroke-width:3;stroke-linejoin:round;stroke-dasharray:9 5;opacity:.85}.mv .jgn,.jit.up{will-change:transform}
 .jtools{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0;border-left:1px solid var(--line)}.jtb{position:relative;width:40px;height:40px;display:grid;place-items:center;border-radius:11px;color:var(--muted);transition:background-color .15s,color .15s,transform .15s}.jtb:hover,.jtb.on{background:var(--hover);color:var(--text)}.jtb.mom{color:#ffe27a}.jbin{margin-top:auto}.jbin.has{color:var(--text)}.jbin em{position:absolute;right:1px;top:1px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#3a3e4e;font:600 10px/16px inherit;font-style:normal;font-size:10px;line-height:16px;text-align:center}.mv .jbin{background:var(--hover);color:var(--text)}.jbin.over{transform:scale(1.22);background:#7d2a2a;color:#fff}
 .jnone{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.jnb{pointer-events:auto;display:flex;align-items:center;gap:7px;width:142px;height:142px;justify-content:center;border:1.5px dashed #ffffff3d;border-radius:4px;color:var(--muted);rotate:-2deg;font-size:14px;font-weight:600;transition:color .15s,border-color .15s,rotate .2s}.jnb:hover{color:#ffe27a;border-color:#ffe27a99;rotate:0deg}
 .jselb{position:sticky;bottom:12px;z-index:9;margin:0 12px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:9px 10px 9px 14px;border-radius:12px;background:#2a2d3a;box-shadow:0 8px 24px #0008}.jselb span{flex:1 1 120px;font-size:13px}
@@ -1172,13 +1172,45 @@ html,body{overflow:hidden;overscroll-behavior:none}#app,#app.has-detail,#app.rai
 .jmath{position:relative;border-radius:3px 3px 12px 3px;overflow:hidden;background:#f3f1e7;box-shadow:0 1px 1px #0005,0 8px 18px -6px #0009}.jmt{display:block;width:100%;height:168px;resize:none;border:0;outline:0;color:#26303f;caret-color:#26303f;font-size:15.5px;line-height:24px;padding:12px 46px 12px 60px;background:linear-gradient(90deg,transparent 47px,#d9675f80 47px 48.5px,transparent 48.5px),linear-gradient(#5b86b83d 1px,transparent 1px) 0 11px/100% 12px,linear-gradient(90deg,#5b86b83d 1px,transparent 1px) 0 0/12px 100%;background-attachment:local;overflow-y:auto;scrollbar-color:#b9b5a5 transparent}.jmt::placeholder{color:#6b7280}.open .jmt{height:312px;overflow:hidden}.jmath:focus-within{box-shadow:0 0 0 2px #ffffff40,0 8px 18px -6px #0009}.jex{position:absolute;right:8px;top:8px;width:32px;height:32px;display:grid;place-items:center;border-radius:8px;color:#5a6270;background:#f3f1e7d9}.jex:hover{color:#26303f;background:#e6e3d5}
 /* ---- mod Text ---- */
 .jrg{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}.jrg .dpf{width:142px}.jrg>.btn{margin-left:auto;min-height:34px;padding:5px 12px}.jrg .seg button{min-height:30px}
-.jtx{padding:26px 30px 30px;min-height:260px;user-select:text;-webkit-user-select:text;font-size:15.5px;line-height:1.6}.jtx section+section{border-top:1px solid var(--line2);margin-top:26px;padding-top:22px}.jtx h3{font:500 23px/1.25 Fraunces,Georgia,serif;margin-bottom:6px}.jtx h4{margin:18px 0 6px;font-size:15px}.jtx p{white-space:pre-wrap;overflow-wrap:anywhere;max-width:74ch}.ji{color:var(--muted);font-size:14px}.jgap{height:14px}.jmi1{position:relative;padding-left:20px;margin:5px 0}.jmi1::before{content:'';position:absolute;left:2px;top:.5em;width:10px;height:10px;border-radius:2px;background:var(--mc)}
+.jtx{padding:0;overflow:hidden}.jtx>.ji{padding:26px}.tsec{padding:20px 24px 24px}.tsec+.tsec{border-top:1px solid var(--line2)}.tsec>header{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin-bottom:16px}.tsec h3{font:500 23px/1.25 Fraunces,Georgia,serif;margin-right:auto}.tsec>header .btn{min-height:32px;padding:4px 12px;font-size:13px}
+.tmd{display:flex;gap:2px}.tmd button{width:32px;height:32px;display:grid;place-items:center;border-radius:9px;color:var(--faint);transition:color .15s,background-color .15s}.tmd button:hover:not(:disabled){color:var(--mc)}.tmd .on{color:var(--mc);background:color-mix(in srgb,var(--mc) 18%,transparent)}.ji{color:var(--muted);font-size:14px;margin-bottom:12px}
+.tg{position:relative;margin-bottom:18px;padding-left:16px}.tg:not(.fr)::before{content:'';position:absolute;left:2px;top:8px;bottom:4px;width:3px;border-radius:2px;background:var(--c);opacity:.75}.tg.fr{padding-left:16px}.tgh{display:flex;align-items:center;gap:8px;min-height:34px}.tgh b{font-size:13px;font-weight:600;color:var(--muted)}.tgc{width:26px;height:26px;margin-left:-8px;display:grid;place-items:center;border-radius:8px}.tgc::before{content:'';width:12px;height:12px;border-radius:50%;background:var(--c)}.tgc:hover{background:var(--hover)}.tgi{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--c);font:700 25px/1.2 Caveat,'Segoe Print',cursive;padding:2px 0}.tgi::placeholder{color:var(--faint)}
+.tr{display:grid;grid-template-columns:22px minmax(0,1fr) 148px;gap:0 8px;align-items:start;border-radius:9px;padding:3px 4px 3px 0}.tr:focus-within{background:#ffffff0a}.tc{width:22px;height:30px;display:grid;place-items:center;border-radius:6px}.tc::before{content:'';width:11px;height:11px;border-radius:2px;background:var(--mc)}.tc:hover::before{outline:2px solid #ffffff59;outline-offset:2px}.jtt,.jtd{display:block;width:100%;resize:none;border:0;outline:0;background:none;color:var(--text);font-size:15.5px;line-height:1.5;padding:3px 0;field-sizing:content;overflow:hidden}.jtt::placeholder,.jtd::placeholder{color:var(--faint)}.jtd{min-height:96px}.lk .jtd{min-height:0}.tp{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;align-self:center}.ts{width:44px;height:44px;border-radius:9px;display:grid;place-items:center;transition:background-color .15s}.ts.ph{width:104px;height:auto;min-height:44px}.ts img{max-width:100%;max-height:104px;object-fit:contain;filter:drop-shadow(0 2px 3px #0007)}.ts:hover{background:var(--hover)}
+.tad{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px 16px}.tad .chip{display:inline-flex;align-items:center;gap:6px}.tdt{padding:12px 0 0 16px;border-top:1px dashed var(--line2)}
+/* ---- zi blocată ---- */
+.jlk{display:flex;align-items:center;gap:9px;padding:7px 8px 7px 16px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--muted)}.jlk span{flex:1}.jlk .btn{min-height:32px;padding:4px 14px;font-size:13px;color:var(--text)}.lock :is(.jit,.jgn){cursor:default;touch-action:auto}.lock .jdial{pointer-events:none}.jtb:disabled{opacity:.3;pointer-events:none}.jnone p{color:var(--faint)}.jbd{padding-top:14px!important}.jbd b{font-size:13px;color:var(--muted)}
 /* ---- dialoguri ---- */
 .egr{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:4px;margin-bottom:14px}.egr button:not(.egx){width:100%;height:46px;font-size:25px;line-height:1;display:grid;place-items:center;border-radius:10px;color:var(--text)}.egr button:not(.egx):hover{background:var(--hover)}.ego{position:relative}.ego img{width:40px;height:40px;object-fit:contain}.egx{position:absolute;right:-3px;top:-3px;width:20px;height:20px;display:grid;place-items:center;border-radius:50%;background:var(--card2,#333);color:var(--muted)}.egx .ic{width:12px;height:12px}.egu{border:1.5px dashed var(--line2)!important;color:var(--muted)!important}dialog.emo{width:min(520px,calc(calc(100vw / var(--z,1)) - 24px))}
 .jbl{list-style:none;max-height:calc(46vh / var(--z,1));overflow:auto;margin:0 0 6px;padding:0}.jbl li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.jbl li:first-child{border:0}.jbl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.jbl img{width:30px;height:30px;object-fit:contain}.jmi{width:26px;height:26px;border-radius:3px;background:var(--mc);flex:none}.jbl .btn{min-height:34px;padding:4px 10px;font-size:13px}
 @container v (max-width:900px){.jr{grid-template-columns:220px minmax(0,1fr);gap:18px}.jdb1{font-size:21px;min-width:0}.jhd .seg span{display:none}.jlow{grid-template-columns:180px minmax(0,1fr)}}
 @container v (max-width:760px){.jr{grid-template-columns:minmax(0,1fr)}.je{order:-1}.jhd{gap:4px;margin-bottom:10px}.jdt{gap:0}.jdb1{padding:4px 8px}.jlow{grid-template-columns:200px minmax(0,1fr)}}
-@container v (max-width:520px){.jdb1 .ld{display:none}.jdb1 .sd{display:inline-block}.jdb1 .sd::first-letter{text-transform:uppercase}.jtop{grid-template-columns:minmax(0,1fr) 44px}.jlow{grid-template-columns:118px minmax(0,1fr);gap:10px;padding:10px}.jlow.open{grid-template-columns:minmax(0,1fr)}.jlow.open .jdial{width:190px;justify-self:center;order:2}.jdial{padding:4px 0 6px}.jml{flex-direction:column;gap:2px;font-size:13px}.jmt{font-size:16px;padding-left:36px;padding-right:12px;height:156px;background:linear-gradient(90deg,transparent 27px,#d9675f80 27px 28.5px,transparent 28.5px),linear-gradient(#5b86b83d 1px,transparent 1px) 0 11px/100% 12px,linear-gradient(90deg,#5b86b83d 1px,transparent 1px) 0 0/12px 100%;background-attachment:local}.jmath .jex{top:auto;bottom:6px;right:6px;width:36px;height:36px}.jmt{padding-bottom:36px}.jgn{font-size:26px}.jtx{padding:18px 16px 22px}.jrg .seg{flex:1 1 100%;display:flex}.jrg .seg button{flex:1;justify-content:center;padding:4px 6px}.jrg>.btn{margin-left:0}.jrg .dpf{flex:1}.jhd .seg button{min-height:36px;min-width:38px;justify-content:center;padding:4px 8px}}
+@container v (max-width:520px){.jdb1 .ld{display:none}.jdb1 .sd{display:inline-block}.jdb1 .sd::first-letter{text-transform:uppercase}.jtop{grid-template-columns:minmax(0,1fr) 44px}.jlow{grid-template-columns:118px minmax(0,1fr);gap:10px;padding:10px}.jlow.open{grid-template-columns:minmax(0,1fr)}.jlow.open .jdial{width:190px;justify-self:center;order:2}.jdial{padding:4px 0 6px}.jml{flex-direction:column;gap:2px;font-size:13px}.jmt{font-size:16px;padding-left:36px;padding-right:12px;height:156px;background:linear-gradient(90deg,transparent 27px,#d9675f80 27px 28.5px,transparent 28.5px),linear-gradient(#5b86b83d 1px,transparent 1px) 0 11px/100% 12px,linear-gradient(90deg,#5b86b83d 1px,transparent 1px) 0 0/12px 100%;background-attachment:local}.jmath .jex{top:auto;bottom:6px;right:6px;width:36px;height:36px}.jmt{padding-bottom:36px}.jgn{font-size:26px}.jrg .seg{flex:1 1 100%;display:flex}.jrg .seg button{flex:1;justify-content:center;padding:4px 6px}.jrg>.btn{margin-left:0}.jrg .dpf{flex:1}.jhd .seg button{min-height:36px;min-width:38px;justify-content:center;padding:4px 8px}}
+
+/* ===== 2.0.5 ===== */
+@container v (max-width:520px){.tsec{padding:16px 12px 18px}.tr{grid-template-columns:26px minmax(0,1fr) auto;gap:0 6px}.tc{width:26px;height:34px}.tp{max-width:84px}.ts.ph{width:76px}.jtt,.jtd{font-size:16px}.tg,.tg.fr{padding-left:10px}.tad,.tdt{margin-left:0;padding-left:10px}.tad{padding-left:0}.tsec h3{font-size:20px;flex:1 1 100%}.tmd{margin-right:auto}}
+/* nota galbenă de pe Azi: fără chenar de widget */
+.dc.bare:not(.ced){background:none;border-color:transparent;box-shadow:none}.dc.bare{padding:4px;container:qj / size;overflow:visible}.dc.bare .cb{display:grid;place-items:center;height:100%;overflow:visible;padding:0;margin:0}.qjw{display:grid;place-items:center;width:100%;height:100%}.qjn{position:relative;width:min(94cqh,94cqw,220px);height:min(94cqh,94cqw,220px);rotate:0deg;transform:rotate(-1.5deg);filter:drop-shadow(0 1px 1px #0005) drop-shadow(0 6px 8px #0006);color:#2b2a26;transition:transform .2s}.qjn:focus-within{transform:rotate(0)}@media (hover:hover){.qjn:hover .jbg{--cc:17px}}.qjn textarea{position:absolute;inset:14px 13px 15px 15px;width:calc(100% - 28px);height:calc(100% - 29px);background:none;border:0;outline:0;resize:none;padding:0;color:inherit;caret-color:#2b2a26;font-size:20px;line-height:1.28;font-weight:500;color-scheme:light}.qjn textarea::placeholder{color:#2b2a268c;font-size:15px}.qjn.fly{position:fixed;z-index:300;pointer-events:none;will-change:transform;margin:0;filter:drop-shadow(0 2px 2px #0004) drop-shadow(0 18px 16px #0007)}
+/* Lecțiile de mâine: doar text */
+.olst{list-style:none;margin:0;padding:0}.olst li{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:8px;align-items:baseline;padding:3px 2px;font-size:13.5px;line-height:1.35}.olst li+li{border-top:1px solid var(--line)}.olst b{color:var(--faint);font-weight:600;font-variant-numeric:tabular-nums}.olst span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.olst small{color:var(--muted)}.olst time i{font-style:normal}#dc-orar .cb{container:ol / inline-size}@container ol (max-width:240px){.olst time i{display:none}.olst li{gap:6px;grid-template-columns:14px minmax(0,1fr) auto}}.olst time{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+/* Setări: versiunea, simplu, jos */
+.setv>.sver{text-align:center;color:var(--faint);font-size:13px;margin:22px 0 10px}.setv>.sver b{color:var(--muted);font-weight:600}.dend .tm{width:92px;text-align:center}#dend-e:empty{display:none}
+/* ---- Plan: săptămâna ---- */
+.pn{font-style:normal}.pwk{max-width:none}.pwk .plan-x{overflow:hidden}.pwk .plan.week{display:grid;grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));grid-auto-columns:auto;gap:0;height:100%;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--card) 60%,var(--bg))}
+.pwk .plan .col{border:0;border-radius:0;padding:0 6px 8px;background:none}.pwk .plan .col+.col{border-left:1px solid var(--line2)}.pwk .plan .col.today{background:none;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 85%,transparent)}.pwk .plan .col.drop{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.pwk .plan .col>header{display:grid;grid-template-columns:1fr;gap:0;text-align:left;padding:10px 6px 8px;margin:0 -6px 7px;border-bottom:1px solid var(--line2);min-height:85px;align-content:start}.pwk .col>header b{font-size:12.5px;font-weight:600;color:var(--muted)}.pwk .dn{font:500 29px/1.12 Fraunces,Georgia,serif;letter-spacing:-.02em}.pwk .col>header small{margin:1px 0 0;font-size:11.5px;min-height:15px;color:var(--faint)}.pwk .col>header small.full{color:var(--red)}
+.pwk .plan .col.today>header{border-bottom-color:var(--line2)}.pwk .col.today .dn{color:var(--accent)}.pwk .col.past:not(.drop){background:color-mix(in srgb,var(--text) 2.5%,transparent)}.pwk .col.past .dn{color:var(--muted)}
+.pwk .plan .pts{flex:0 1 auto;margin:0 -2px;padding:0 2px}.pwk .plan .task{border:0;border-radius:7px;margin:0 0 4px;background:color-mix(in srgb,var(--pc) 17%,var(--card))}.pwk .plan .task.done{background:color-mix(in srgb,var(--pc) 7%,transparent)}.pwk .plan .row{padding:6px 6px 6px 7px;gap:7px}.pwk .plan .tt{font-size:12.5px;line-height:1.32;font-weight:500;overflow-wrap:anywhere}.pwk .plan .ck{width:15px;height:15px;border-radius:4.5px;margin-top:1px}.pwk .plan .meta{font-size:11px;gap:0 7px}.pwk .plan .pn{display:none}.pwk .plan .row>span[class^=p] .ic{width:14px;height:14px}
+.pwk .plan .band{padding:0 0 4px;margin:0;border:0;display:grid;gap:3px}.pwk .plan .evp{font-size:12px;padding:4px 6px}.pwk .plan .ghost{font-size:12px;padding:5px 7px}
+.pwk .addr{margin:0;gap:0}.pwk .addr .addc{justify-content:flex-start;width:auto;flex:1;padding:6px 7px;font-size:12.5px;font-weight:500;color:var(--faint);gap:5px}.pwk .addr .addc .ic{width:14px;height:14px}.pwk .addr .addc:hover{color:var(--text)}.pwk .addr .ib{width:28px;height:28px;color:var(--faint)}.pwk .addr .ib .ic{width:15px;height:15px}
+.wkp{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;white-space:nowrap}.wkp i{width:64px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) calc(var(--p)*100%),var(--line2) 0)}
+.pbot{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:12px}.pbot>.pcol{border-style:solid;border-color:var(--line2);border-radius:14px;padding:0 12px;min-height:0}.pbot>.pcol>header{align-items:center;border:0;margin:0;padding:0;min-height:38px;justify-content:flex-start;gap:8px}.pbot>.pcol>header b{font-size:13px;font-weight:600;color:var(--muted)}.pbot>.pcol>header .lnk{margin-left:auto}.pbot>.pcol .pts{flex:none;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;max-height:112px;overflow:auto;padding:0 0 10px;margin:0}.pbot>.pcol .task{flex:1 1 180px;margin:0}.pwk .un2 .task .tt,.pbot .tt{font-size:13px}
+/* tabletă: 4 + 3 zile */
+@container v (max-width:940px){.pwk .plan.week{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}.pwk .plan .col:nth-child(5){border-left:0}.pwk .plan .col:nth-child(n+5){border-top:1px solid var(--line2)}.pwk .plan .col:nth-child(7){border-right:1px solid var(--line2)}.pwk .wkp{display:none}.pwk .pbot .tt,.pwk>.un2 .tt{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:145px}.pwk :is(.pbot,.un2) .meta{flex-wrap:nowrap;overflow:hidden}.pwk :is(.pbot,.un2) .pn{display:none}}
+/* telefon: listă pe zile, cu derulare verticală */
+@container v (max-width:640px){.pwk .plan-x{overflow:hidden auto;overscroll-behavior:contain;scroll-snap-type:none;border-radius:14px}.pwk .plan.week{display:block;height:auto;min-height:0;overflow:visible}.pwk .plan .col{position:relative;overflow:visible;padding:0 10px 8px;min-height:50px}.pwk .plan .col+.col{border-left:0;border-right:0;border-top:1px solid var(--line2)}.pwk .plan .col>header{display:flex;align-items:baseline;gap:9px;min-height:50px;padding:9px 92px 7px 10px;margin:0 -10px;border:0}.pwk .dn{order:-1;font-size:25px;min-width:32px}.pwk .col>header b{font-size:15px;color:var(--text)}.pwk .col>header small{margin:0;font-size:12.5px}.pwk .plan .pts{overflow:visible}.pwk .addr{position:absolute;right:6px;top:3px}.pwk .addr .addc{flex:none;width:44px;height:44px;padding:0;justify-content:center}.pwk .addr .addc span{display:none}.pwk .addr .addc .ic,.pwk .addr .ib .ic{width:18px;height:18px}.pwk .addr .ib{width:40px;height:44px}.pwk .plan .tt{font-size:14.5px}.pwk .plan .row{padding:9px 10px;gap:10px}.pwk .plan .ck{width:19px;height:19px}.pwk .plan .meta{font-size:12px}.pwk .plan .pn{display:inline}.pwk .plan .evp{font-size:13px;padding:6px 9px}
+.pbot{grid-template-columns:minmax(0,1fr);gap:8px}.pbot>.pcol .pts{flex-wrap:nowrap;overflow-x:auto;max-height:64px}.pbot>.pcol .task{flex:0 0 200px}}
+@media (max-height:560px){.pwk .pgrid{height:420px}}
+.dc>.cb{overflow-x:hidden}#dc-cal .ues{scrollbar-width:none}
 .hide{display:none}
 </style>
 </head>
@@ -1217,6 +1249,9 @@ const ICONS = {
   "archive-restore": "<path d=\"M12 13v8\"/> <path d=\"M20 8v11a2 2 0 0 1-2 2h-2\"/> <path d=\"M4 8v11a2 2 0 0 0 2 2h2\"/> <path d=\"m9 16 3-3 3 3\"/> <rect x=\"2\" y=\"3\" width=\"20\" height=\"5\" rx=\"1\"/>",
   "armchair": "<path d=\"M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3\"/> <path d=\"M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z\"/> <path d=\"M5 18v2\"/> <path d=\"M19 18v2\"/>",
   "arrow-down": "<path d=\"M12 5v14\"/> <path d=\"m19 12-7 7-7-7\"/>",
+  "arrow-down-to-line": "<path d=\"M12 17V3\"/> <path d=\"m6 11 6 6 6-6\"/> <path d=\"M19 21H5\"/>",
+  "arrow-up": "<path d=\"m5 12 7-7 7 7\"/> <path d=\"M12 19V5\"/>",
+  "arrow-up-to-line": "<path d=\"M5 3h14\"/> <path d=\"m18 13-6-6-6 6\"/> <path d=\"M12 7v14\"/>",
   "asterisk": "<path d=\"M12 5v14\"/> <path d=\"m18.065 8.496-12.125 7\"/> <path d=\"m5.94 8.504 12.125 7\"/>",
   "astroid": "<path d=\"M12.983 21.186a1 1 0 0 1-1.966 0 10 10 0 0 0-8.203-8.203 1 1 0 0 1 0-1.966 10 10 0 0 0 8.203-8.203 1 1 0 0 1 1.966 0 10 10 0 0 0 8.203 8.203 1 1 0 0 1 0 1.966 10 10 0 0 0-8.203 8.203\"/>",
   "at-sign": "<circle cx=\"12\" cy=\"12\" r=\"4\"/> <path d=\"M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8\"/>",
@@ -3063,7 +3098,7 @@ const isHex = c => /^#[0-9a-f]{6}$/i.test(c || '');
 const p2 = n => String(n).padStart(2, '0');
 const ymd = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
 const toDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); };
-/* Sfârșitul zilei (Setări, settings.dayEnd, în minute după miezul nopții). Până la ora aceea, „azi” e încă ziua de ieri: task-uri, restanțe,
+/* Sfârșitul zilei (Setări, settings.dayEnd, în minute după miezul nopții; negativ = seara, înainte de miezul nopții). Până la ora aceea, „azi” e încă ziua de ieri: task-uri, restanțe,
    obiceiuri, jurnal, notificări. Orice „ce zi e” trece prin dayOf() / today(), iar orice comparație de ore cu ziua curentă prin dayHM(). */
 const dayEnd = () => db?.settings?.get('main')?.dayEnd || 0;
 const dayOf = ms => ymd(new Date(ms - dayEnd() * 6e4));
@@ -3083,7 +3118,9 @@ const toMin = t => +t.slice(0, 2) * 60 + +t.slice(3);
 const toHM = m => { m = ((Math.round(m) % 1440) + 1440) % 1440; return p2(Math.floor(m / 60)) + ':' + p2(m % 60); };
 const nowHM = () => { const d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
 /* 00:30 dintr-o zi care se termină la 01:00 = 24:30, deci după toate orele acelei zile */
-const dayHM = () => { const n = nowHM(); return toMin(n) < dayEnd() ? p2(+n.slice(0, 2) + 24) + n.slice(2) : n; };
+const dayHM = () => { const n = nowHM(), e = dayEnd(); return toMin(n) < e ? p2(+n.slice(0, 2) + 24) + n.slice(2) : e < 0 && toMin(n) >= 1440 + e ? '00:00' : n; };
+/* minutul unei ore în ziua ei: 00:30 cu sfârșit la 01:00 = 1470; 23:00 cu sfârșit la 22:30 = −60 (ține deja de ziua următoare) */
+const inDay = m => { const e = dayEnd(); return m < e ? m + 1440 : e < 0 && m >= 1440 + e ? m - 1440 : m; };
 const fmtMin = m => { m = Math.round(m); const h = Math.floor(m / 60), r = m % 60; return h ? `${h}h${r ? ' ' + r + 'm' : ''}` : `${r}m`; };
 const fmtClock = s => { s = Math.floor(s); const h = Math.floor(s / 3600); return (h ? h + ':' + p2(Math.floor(s / 60) % 60) : p2(Math.floor(s / 60))) + ':' + p2(s % 60); };
 /* ore în format de 24h, scrise liber: „7”, „730”, „7:30”, „23.15” → „HH:MM”; altfel null */
@@ -3112,7 +3149,7 @@ function parseDur(t) {
    BUILD = data creării versiunii, afișată în Setări și schimbată la fiecare livrare.
    `python3 build.py next` le schimbă pe amândouă singur și pune aceeași versiune în numele cache-ului din sw.js.
    SCHEMA e separată: crește numai când se schimbă formatul datelor, împreună cu un pas în upgrade(). */
-const KEY = 'planner.v1', UIKEY = 'planner.ui', TIMERKEY = 'planner.timer', SCHEMA = 7, APP = '2.0.4', BUILD = '28.12.2026';
+const KEY = 'planner.v1', UIKEY = 'planner.ui', TIMERKEY = 'planner.timer', SCHEMA = 7, APP = '2.0.5', BUILD = '29.12.2026';
 const PALETTE = ['#ef5350', '#ff7043', '#ef8e19', '#e6c229', '#9ccc65', '#22c55e', '#26a69a', '#22b8cf', '#42a5f5', '#6f86f0', '#a78bfa', '#ec6ead', '#a1887f', '#90a4ae'];
 
 const S = (v, d = '') => typeof v === 'string' ? v : d;
@@ -3174,11 +3211,13 @@ const CLEAN = {
     const pos = m => { const o = {}; for (const k of ['x', 'y', 'mx', 'my', 'r']) o[k] = Number.isFinite(m[k]) ? k === 'r' ? Math.min(45, Math.max(-45, m[k])) : Math.min(k.endsWith('x') ? 900 : 20000, Math.max(-60, Math.round(m[k]))) : undefined; return { ...o, z: Math.round(N(m.z, 0)), groupId: gi.has(m.groupId) ? m.groupId : null }; };
     const okM = m => m && typeof m === 'object' && S(m.text).trim(), okA = m => m && typeof m === 'object' && (S(m.emoji).trim() || S(m.pic)), mom = m => ({ color: MCOLS.includes(m.color) ? m.color : 'yellow', shape: ['square', 'cut', 'tab'].includes(m.shape) ? m.shape : 'square' }), art = m => ({ emoji: S(m.emoji).trim().slice(0, 24) || undefined, pic: S(m.emoji).trim() ? undefined : S(m.pic), s: Math.min(2.5, Math.max(.4, N(m.s, 1))) });
     const row = (l, ok, p, f) => A(l).filter(ok).map((m, i) => ({ ...m, ...f(m), ...pos(m), id: uq(m.id, `${p}${i + 1}-${r.date}`), order: N(m.order, i) })).sort((a, b) => a.order - b.order), moments = row(r.moments, okM, 'm', mom), stickers = row(r.stickers, okA, 's', art), used = new Set([...moments, ...stickers].map(m => m.groupId)), te = N(r.te, 0);
-    const trash = A(r.trash).filter(t => t && typeof t === 'object' && S(t.id) && !seen.has(t.id) && N(t.del, 0) > te && (t.k === 'a' ? okA(t) : okM(t))).filter((t, i, l) => l.findIndex(x => x.id === t.id) === i).map(t => ({ ...t, ...(t.k === 'a' ? art(t) : { k: 'm', ...mom(t) }) })).sort((a, b) => b.del - a.del).slice(0, 60);
-    const mood = typeof r.mood === 'string' ? MOODS[norm(r.mood)] || null : r.mood, gone = Object.fromEntries(Object.entries(r.gone && typeof r.gone === 'object' ? r.gone : {}).filter(([, t]) => typeof t === 'number').sort((a, b) => b[1] - a[1]).slice(0, 150));
-    return { date: r.date, mood: [1, 2, 3, 4, 5].includes(mood) ? mood : null, moments, stickers, groups: groups.filter(g => used.has(g.id)), trash, te: te || undefined, details, gone: Object.keys(gone).length ? gone : undefined, title: undefined, text: undefined, energy: [1, 2, 3, 4, 5].includes(r.energy) ? r.energy : null, tags: [...new Set(A(r.tags).filter(x => typeof x === 'string' && x))] };
+    /* coșul nu se golește singur: un element iese doar restaurat, șters definitiv (purge) sau la golire (te) */
+    const stamps = (o, n) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, t]) => typeof t === 'number').sort((a, b) => b[1] - a[1]).slice(0, n)), purge = stamps(r.purge, 3000);
+    const trash = A(r.trash).filter(t => t && typeof t === 'object' && S(t.id) && !seen.has(t.id) && N(t.del, 0) > te && !(purge[t.id] >= t.del) && (t.k === 'a' ? okA(t) : okM(t))).filter((t, i, l) => l.findIndex(x => x.id === t.id) === i).map(t => ({ ...t, ...(t.k === 'a' ? art(t) : { k: 'm', ...mom(t) }) })).sort((a, b) => b.del - a.del);
+    const mood = typeof r.mood === 'string' ? MOODS[norm(r.mood)] || null : r.mood, gone = stamps(r.gone, 3000);
+    return { date: r.date, mood: [1, 2, 3, 4, 5].includes(mood) ? mood : null, moments, stickers, groups: groups.filter(g => used.has(g.id)), trash, te: te || undefined, purge: Object.keys(purge).length ? purge : undefined, details, gone: Object.keys(gone).length ? gone : undefined, title: undefined, text: undefined, energy: [1, 2, 3, 4, 5].includes(r.energy) ? r.energy : null, tags: [...new Set(A(r.tags).filter(x => typeof x === 'string' && x))] };
   },
-  settings: r => ({ periods: A(r.periods).slice(0, 12).filter(p => p && isTime(p.s) && isTime(p.e) && p.s < p.e).map(p => ({ s: p.s, e: p.e })), breaks: A(r.breaks).filter(b => b && isDate(b.from) && isDate(b.to) && b.from <= b.to).map(b => ({ from: b.from, to: b.to })), theme: r.theme === 'light' ? 'light' : 'dark', sleepGoal: Math.min(900, Math.max(60, N(r.sleepGoal, 450))), capacity: Math.min(1440, Math.max(0, N(r.capacity, 180))), lessonMin: Math.min(240, Math.max(10, N(r.lessonMin, 45))), breakMin: Math.min(120, Math.max(0, N(r.breakMin, 10))), snap: [5, 10, 15, 30].includes(r.snap) ? r.snap : 15, sleepStart: N(r.sleepStart, 0) || null, dayEnd: Math.min(360, Math.max(0, Math.round(N(r.dayEnd, 0)))) })
+  settings: r => ({ periods: A(r.periods).slice(0, 12).filter(p => p && isTime(p.s) && isTime(p.e) && p.s < p.e).map(p => ({ s: p.s, e: p.e })), breaks: A(r.breaks).filter(b => b && isDate(b.from) && isDate(b.to) && b.from <= b.to).map(b => ({ from: b.from, to: b.to })), theme: r.theme === 'light' ? 'light' : 'dark', sleepGoal: Math.min(900, Math.max(60, N(r.sleepGoal, 450))), capacity: Math.min(1440, Math.max(0, N(r.capacity, 180))), lessonMin: Math.min(240, Math.max(10, N(r.lessonMin, 45))), breakMin: Math.min(120, Math.max(0, N(r.breakMin, 10))), snap: [5, 10, 15, 30].includes(r.snap) ? r.snap : 15, sleepStart: N(r.sleepStart, 0) || null, dayEnd: Math.min(720, Math.max(-719, Math.round(N(r.dayEnd, 0)))) })
 };
 const COLLS = Object.keys(CLEAN);
 
@@ -3328,9 +3367,10 @@ function replaceWith(next) {
 /* Aceeași zi de jurnal scrisă pe două dispozitive: rândul mai nou e baza, dar stickerele care lipsesc din el și nu au fost șterse se păstrează, iar la fiecare sticker și la detalii câștigă textul mai nou. */
 function mergeJ(a, b) {
   const [n, o] = a.updatedAt > b.updatedAt ? [a, b] : [b, a], gone = { ...o.gone }, te = Math.max(n.te || 0, o.te || 0) || undefined; for (const k in n.gone || {}) gone[k] = Math.max(gone[k] || 0, n.gone[k]);
+  const purge = { ...o.purge }; for (const k in n.purge || {}) purge[k] = Math.max(purge[k] || 0, n.purge[k]);
   const dead = m => gone[m.id] && gone[m.id] >= (m.u || 0), mix = (x, y) => { const om = new Map(y.map(m => [m.id, m])), l = x.map(m => { const q = om.get(m.id); return q && (q.u || 0) > (m.u || 0) ? { ...q, order: m.order } : m; }), ids = new Set(l.map(m => m.id)); for (const m of y) if (!ids.has(m.id)) l.push({ ...m, order: l.length + 1e3 }); return l.filter(m => !dead(m)); };
   const gs = [...n.groups, ...o.groups.filter(g => !n.groups.some(x => x.id === g.id))], det = (o.du || 0) > (n.du || 0) ? { details: o.details, du: o.du } : {};
-  const c = CLEAN.journal({ ...n, ...det, moments: mix(n.moments, o.moments), stickers: mix(n.stickers, o.stickers), groups: gs, trash: [...n.trash, ...o.trash], te, gone }), same = x => JSON.stringify([x.moments, x.stickers, x.groups, x.trash, x.te, x.details, Object.keys(x.gone || {}).sort()]);
+  const c = CLEAN.journal({ ...n, ...det, moments: mix(n.moments, o.moments), stickers: mix(n.stickers, o.stickers), groups: gs, trash: [...n.trash, ...o.trash].sort((x, y) => y.del - x.del), te, purge, gone }), same = x => JSON.stringify([x.moments, x.stickers, x.groups, x.trash, x.te, x.purge, x.details, Object.keys(x.gone || {}).sort()]);
   return same(c) === same(CLEAN.journal(n)) ? n : { ...n, ...det, ...c, id: n.id, updatedAt: n.updatedAt + 1 };
 }
 /* Îmbinare „ultima modificare câștigă” – folosită de import și de cloud. Întoarce numărul de rânduri preluate. */
@@ -3571,7 +3611,7 @@ const LANGS = {
       'Săptămână': 'Week', 'Lună': 'Month', 'An': 'Year', 'Înapoi': 'Back', 'Înainte': 'Forward', 'Renunță': 'Cancel', 'Închide': 'Close', 'Adaugă un obicei nou': 'Add a new habit',
       'Aspect': 'Appearance', 'Limbă': 'Language', 'Limba aplicației': 'App language', 'Traducere parțială: meniul, Setările și notificările. Restul rămâne în română.': 'Partial translation: menu, Settings and notifications. The rest stays in Romanian.', 'Temă': 'Theme', 'Întunecată': 'Dark', 'Luminoasă': 'Light', 'Mărimea paginii': 'Page size', 'Doar pe acest dispozitiv': 'Only on this device', 'Mai mică': 'Smaller', 'Mai mare': 'Larger',
       'Obiective': 'Goals', 'Țintă de somn': 'Sleep goal', 'Timp disponibil pe zi': 'Time available per day', 'Modificările se aplică și se salvează imediat.': 'Changes apply and save immediately.', 'Ținta de somn: între 1h și 15h, de exemplu 7h 30m.': 'Sleep goal: between 1h and 15h, for example 7h 30m.', 'Timp disponibil: de exemplu 3h.': 'Time available: for example 3h.',
-      'Ziua se termină la': 'The day ends at', 'Până la ora aleasă, planner-ul rămâne pe ziua de ieri: Azi, restanțe, obiceiuri, jurnal.': 'Until then, the planner stays on the previous day: Today, overdue, habits, journal.',
+      'Ziua se termină la': 'The day ends at', 'Orice oră, ca HH:MM. 01:30 e după miezul nopții, 22:30 e în seara zilei.': 'Any time, as HH:MM. 01:30 is past midnight, 22:30 is that evening.', 'Scrie ora ca HH:MM, între 00:00 și 23:59.': 'Write the time as HH:MM, between 00:00 and 23:59.',
       'Date și sincronizare': 'Data and sync', 'Datele se salvează aici și, criptat, în Dropbox.': 'Your data is saved here and, encrypted, in Dropbox.', 'Totul e salvat doar în acest browser.': 'Everything is saved only in this browser.', 'Ultimul backup:': 'Last backup:', 'Nu ai făcut încă niciun backup.': 'You have not made a backup yet.', 'Sincronizare': 'Sync', 'Exportă JSON': 'Export JSON', 'Copiază': 'Copy', 'Importă': 'Import',
       'Aplicație': 'App', 'Se deschide separat de browser, cu aceleași date': 'Opens separately from the browser, with the same data', 'Instalează': 'Install', 'Versiunea': 'Version', 'creată la': 'created on',
       'Zonă periculoasă': 'Danger zone', 'Șterge tot': 'Delete everything', 'Task-urile, obiceiurile, somnul, jurnalul și orarul revin la starea inițială.': 'Tasks, habits, sleep, journal and timetable return to the initial state.', 'Ștergi toate datele?': 'Delete all data?', 'Sincronizarea e activă, deci se șterg și de pe celelalte dispozitive.': 'Sync is on, so they are also deleted from your other devices.', 'Continuă': 'Continue', 'Vrei întâi un backup?': 'Do you want a backup first?', 'După ștergere, doar un backup JSON mai poate aduce datele înapoi.': 'After deletion, only a JSON backup can bring the data back.', 'Descarcă backup JSON': 'Download JSON backup', 'Backup descărcat. Acum poți șterge.': 'Backup downloaded. You can delete now.', 'Șterge definitiv': 'Delete permanently', 'Datele au fost șterse.': 'The data was deleted.', 'Anulează': 'Undo',
@@ -3716,7 +3756,7 @@ const ui = Object.assign({ lang: 'ro', railX: false, hub: 'lucru', hubHide: fals
   view: 'azi', id: null, sel: null, detail: null, edit: null, addSub: null, showF: false, f: NOF(), planFrom: null, pop: null, habSel: null, habRef: null, ttRef: null, ttDay: null, ttEdit: false, hw: null, cd: null, cm: null, jd: null, jm: null, jq: '', hubOpen: false, cust: false, evOld: false, arcN: 150, nf: null, focus: null, sf: null
 });
 if (ui.hub === 'toate') ui.hub = 'lucru'; if (ui.planMode === 'fit') ui.planMode = 'week'; /* preferințe din versiunile vechi */
-const saveUi = () => { const { lang, scale, jLines, jMode, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport } = ui; lsSet(UIKEY, { lang, scale, jLines, jMode, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport }); };
+const saveUi = () => { const { lang, scale, jLines, jMode, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport, jn } = ui; lsSet(UIKEY, { jn, lang, scale, jLines, jMode, planMode, fold, railX, hub, foldP, foldT, foldU, foldL, hubHide, doneOpen, repOpen, habMode, chartN, collapsed, lastExport }); };
 
 function go(view, id = null) { const h = '#/' + view + (id ? '/' + encodeURIComponent(id) : ''); if (location.hash === h) route(); else location.hash = h; }
 function route() {
@@ -3733,7 +3773,7 @@ function route() {
 let pdown = false, queued = false, painting = false;
 /* Cât scrii în Orar (Editează) sau în Setări, pagina nu se redesenează: înlocuirea câmpului închidea și redeschidea tastatura pe telefon.
    Redesenarea așteaptă până ieși din câmpuri. */
-const typing = () => { const a = document.activeElement; return !!a?.matches?.('input,select,textarea') && !!a.closest('.sch.edit,.setv,.g3,.je,.qn.dt'); };
+const typing = () => { const a = document.activeElement; return !!a?.matches?.('input,select,textarea') && !!a.closest('.sch.edit,.setv,.g3,.je,.qn.dt,.qj.dt'); };
 let idle = false, skipFlip = false;
 document.addEventListener('focusout', () => setTimeout(() => { if (idle && !typing()) { idle = false; render(); } }, 60));
 function render() { if (typing()) { idle = true; return; } if (queued) return; queued = true; if (!pdown && !hold) requestAnimationFrame(paint); }
@@ -3768,7 +3808,7 @@ function draw() {
   else if (ui.addSub && $('.addsub[data-sub]')) $('.addsub[data-sub]').focus();
   else if (ui.hw && $('[data-hw]')) $('[data-hw]').focus();
   if (fid) { const e = $(`[data-fid="${CSS.escape(fid)}"]`); if (e && document.activeElement !== e) { e.focus({ preventScroll: true }); if (keep && ('value' in e) && e.tagName !== 'SELECT' && !['date', 'time', 'color'].includes(e.type)) { if (a.dataset.dirty) { e.value = keep.v; e.dataset.dirty = 1; } try { e.setSelectionRange(keep.s, keep.e); } catch {} } } }
-  $$('[data-grow]').forEach(grow); jAfter(); pgState(); paintRing(); paintMoon();
+  $$('[data-grow]').forEach(grow); jAfter(); $$('.qj').forEach(qjFit); pgState(); paintRing(); paintMoon();
   if (!fid && act && document.activeElement === document.body) $$(`[data-act="${act[0]}"]`).find(e => e.dataset.id === act[1] && e.dataset.d === act[2])?.focus({ preventScroll: true });
 }
 
@@ -3935,8 +3975,8 @@ function taskHtml(t, o = {}) {
   const p = get('projects', t.projectId), d = today(), run = timer?.id === t.id, nd = t.subs.filter(s => s.done).length, open = !ui.collapsed[t.id];
   const tags = t.tagIds.map(i => get('tags', i)).filter(Boolean), id = esc(t.id);
   const m = [];
-  if (p && !(ui.view === 'proiect')) m.push(`<span><span style="color:${p.color}">${ic(p.icon, 's')}</span>${esc(p.name)}</span>`);
-  tags.forEach(g => m.push(`<span>${tagMark(g)}${esc(g.name)}</span>`));
+  if (p && !(ui.view === 'proiect')) m.push(`<span title="${esc(p.name)}"><span style="color:${p.color}">${ic(p.icon, 's')}</span><em class="pn">${esc(p.name)}</em></span>`);
+  tags.forEach(g => m.push(`<span title="${esc(g.name)}">${tagMark(g)}<em class="pn">${esc(g.name)}</em></span>`));
   if (t.planned && !o.col && !((ui.view === 'azi' || ui.view === 'lucru') && t.planned === d)) m.push(`<span class="${!t.done && t.planned < d ? 'late' : ''}">${ic('calendar-days', 's')}${nice(t.planned)}${t.time ? ' ' + t.time : ''}</span>`);
   else if (t.time && !t.done) m.push(`<span title="Ora planificată">${ic('clock', 's')}${t.time}</span>`);
   if (o.col && !t.done && t.planned && t.planned < d) m.push(`<span class="late">${ic('calendar-days', 's')}${nice(t.planned)}</span>`);
@@ -3945,7 +3985,7 @@ function taskHtml(t, o = {}) {
   if (t.notes) m.push(`<span title="Are note">${ic('message-square', 's')}</span>`);
   if (t.subs.length) m.push(`<span>${nd}/${t.subs.length} pași</span>`);
   const time = t.spent >= 30 || t.est || run ? `<span class="time" data-live="${id}">${timeTxt(t)}</span>` : '';
-  return `<div class="task ${t.done ? 'done' : ''} ${ui.sel === t.id ? 'sel' : ''} ${run ? 'run' : ''}" data-id="${id}">
+  return `<div class="task ${t.done ? 'done' : ''} ${ui.sel === t.id ? 'sel' : ''} ${run ? 'run' : ''}" data-id="${id}" ${o.col ? `style="--pc:${p?.color || tags[0]?.color || '#8d91a3'}"` : ''}>
    <div class="row"><button class="ck ${t.done ? 'on' : ''}" data-act="done" data-id="${id}" role="checkbox" aria-checked="${t.done}" aria-label="Finalizat: ${esc(t.title)}">${ic('check')}</button>
     <div class="tb">${ui.edit === t.id ? `<input class="ed" data-ed="${id}" data-fid="ed" value="${esc(t.title)}" aria-label="Titlu">` : `<span class="tt" data-act="edit" data-id="${id}">${esc(t.title)}</span>`}<div class="meta">${m.join('')}${o.col ? time : ''}</div></div>
     ${t.priority ? `<span class="p${t.priority}" title="Prioritate ${PR[t.priority][1].toLowerCase()}">${ic(['', 'chevrons-up', 'equal', 'chevrons-down'][t.priority])}<span class="sr">Prioritate ${PR[t.priority][1]}</span></span>` : ''}
@@ -3995,7 +4035,8 @@ const goArchive = f => { if (ui.view === 'arhiva') { ui.f = { ...NOF(), ...f }; 
 const PM = [['day', 'Azi'], ['focus', '3 zile'], ['week', 'Săptămână'], ['month', 'Lună']];
 const planTasks = (d, l) => l.filter(t => (t.planned || t.due) === d).sort((a, b) => a.done - b.done || byOrder(a, b));
 const pastTasks = () => { const d = today(); return all('tasks').filter(t => !t.done && !projHidden(t) && (t.planned || t.due) && (t.planned || t.due) < d).sort((a, b) => (a.planned || a.due).localeCompare(b.planned || b.due) || byOrder(a, b)); };
-function pgState() { const x = $('.plan-x'), a = $('.pgl'), b = $('.pgr'); if (a) { a.disabled = x.scrollLeft < 4; b.disabled = x.scrollLeft + x.clientWidth > x.scrollWidth - 4; } }
+/* pe telefon, săptămâna e o listă: la deschidere pornește de la ziua curentă */
+let pgK = ''; function pgState() { const x = $('.plan-x'), k = x ? ui.planMode + (ui.planFrom || '') : ''; if (k === pgK) return; pgK = k; const t = x && $('.plan.week>.today', x); if (t && x.scrollHeight > x.clientHeight + 4) x.scrollTop = t.offsetTop - x.firstElementChild.offsetTop - 4; }
 function monthHtml(ref, l) {
   const f = ref.slice(0, 8) + '01', last = addDays(f, lastDom(f) - 1), t0 = today(); let h = '';
   for (let d = monday(f); d <= last || dow(d); d = addDays(d, 1)) {
@@ -4004,20 +4045,25 @@ function monthHtml(ref, l) {
   }
   return `<div class="mon"><div class="mow">${D3.map(x => `<span>${x}</span>`).join('')}</div><div class="mog">${h}</div></div>`;
 }
+/* Săptămâna: luni – duminică, 7 coloane egale fără derulare pe orizontală; pe tabletă 4 + 3, pe telefon o listă pe zile. Restanțele de dinaintea săptămânii și cele fără dată stau jos. */
 function planHtml() {
-  const t0 = today(), m = ui.planMode, mo = m === 'month', N = m === 'day' ? 1 : m === 'focus' ? 3 : 7, from = ui.planFrom || t0, cap = cfg().capacity, l = all('tasks').filter(t => !projHidden(t)).sort(byOrder), reps = all('repeats'), un = l.filter(t => !t.done && !t.planned && !t.due), ds = Array.from({ length: N }, (_, i) => addDays(from, i));
+  const t0 = today(), m = ui.planMode, mo = m === 'month', wk = m === 'week', N = m === 'day' ? 1 : m === 'focus' ? 3 : 7, from = wk ? monday(ui.planFrom || t0) : ui.planFrom || t0, cap = cfg().capacity, l = all('tasks').filter(t => !projHidden(t)).sort(byOrder), reps = all('repeats'), un = l.filter(t => !t.done && !t.planned && !t.due), ds = Array.from({ length: N }, (_, i) => addDays(from, i));
+  let wn = 0, wd = 0;
   const col = d => {
-    const x = planTasks(d, l), g = d > t0 ? reps.filter(r => occurs(r, d) && !l.some(t => t.repeatId === r.id && t.planned === d)) : [], ev = eventsOn(d);
+    const x = planTasks(d, l), g = d > t0 ? reps.filter(r => occurs(r, d) && !l.some(t => t.repeatId === r.id && t.planned === d)) : [], ev = eventsOn(d), dn = x.filter(t => t.done).length; wn += x.length; wd += dn;
     const est = x.filter(t => !t.done).reduce((s, t) => s + Math.max(0, t.est - t.spent / 60), 0) + g.reduce((s, r) => s + r.est, 0);
-    return `<section class="col ${d === t0 ? 'today' : ''}" data-day="${d}"><header><b>${d === t0 ? 'Azi' : m === 'focus' ? DL[dow(d)] : D3[dow(d)]}</b> <span class="d">${d === t0 ? (m === 'week' ? D3[dow(d)] : DL[dow(d)].toLowerCase() + ',') + ' ' : ''}${ddmm(d)}</span><small class="${est > cap ? 'full' : ''}" title="Timp estimat / disponibil">${fmtMin(est)} / ${fmtMin(cap)}</small></header>${ev.length ? `<div class="band">${ev.map(e => evPill(e, d)).join('')}</div>` : ''}
-     <div class="pts">${x.map(t => taskHtml(t, { col: 1 })).join('')}${g.map(r => `<button class="ghost" data-act="repeat" data-id="${esc(r.id)}">${ic('repeat', 's')}${esc(r.title)}</button>`).join('')}</div><div class="addr"><button class="addc" data-act="add" data-d="${d}">${ic('plus')}Task</button>${btn('evNew', 'calendar-plus', 'Eveniment nou în ' + nice(d), `data-d="${d}"`)}</div></section>`;
+    const hd = wk ? `<header><b>${DL[dow(d)]}</b><span class="dn">${+d.slice(8)}</span><small class="${est > cap ? 'full' : ''}" title="${est ? 'Timp estimat / disponibil: ' + fmtMin(est) + ' / ' + fmtMin(cap) : ''}">${x.length ? `${dn} din ${x.length}` : ''}${est >= 1 ? `${x.length ? ' · ' : ''}${fmtMin(est)}` : ''}</small></header>` : `<header><b>${d === t0 ? 'Azi' : m === 'focus' ? DL[dow(d)] : D3[dow(d)]}</b> <span class="d">${d === t0 ? DL[dow(d)].toLowerCase() + ', ' : ''}${ddmm(d)}</span><small class="${est > cap ? 'full' : ''}" title="Timp estimat / disponibil">${fmtMin(est)} / ${fmtMin(cap)}</small></header>`;
+    return `<section class="col ${d === t0 ? 'today' : ''} ${wk && d < t0 ? 'past' : ''} ${x.length + g.length + ev.length ? '' : 'nil'}" data-day="${d}">${hd}${ev.length ? `<div class="band">${ev.map(e => evPill(e, d)).join('')}</div>` : ''}
+     <div class="pts">${x.map(t => taskHtml(t, { col: 1 })).join('')}${g.map(r => `<button class="ghost" data-act="repeat" data-id="${esc(r.id)}">${ic('repeat', 's')}${esc(r.title)}</button>`).join('')}</div><div class="addr"><button class="addc" data-act="add" data-d="${d}" aria-label="Task nou, ${nice(d)}">${ic('plus')}<span>${wk ? 'Adaugă' : 'Task'}</span></button>${btn('evNew', 'calendar-plus', 'Eveniment nou în ' + nice(d), `data-d="${d}"`)}</div></section>`;
   };
-  const lbl = mo ? ML[+from.slice(5, 7) - 1] + ' ' + from.slice(0, 4) : m === 'day' ? `${DL[dow(t0)]}, ${+t0.slice(8)} ${ML[+t0.slice(5, 7) - 1].toLowerCase()}` : `${ddmm(from)} – ${ddmm(ds[N - 1])}`, here = mo ? from.slice(0, 7) === t0.slice(0, 7) : from === t0;
-  const late = ds.includes(t0) && (m === 'focus' || m === 'week') ? pastTasks() : [];
-  const pcol = late.length ? `<section class="pcol" data-fk="pcol" aria-label="Din zilele anterioare"><header><b>Din zilele anterioare</b><span>${late.length}</span></header><div class="pts" data-sy="pcol">${late.map(t => taskHtml(t, { col: 1 })).join('')}</div><button class="addc" data-act="lateToday">${ic('calendar-check')}Mută pe azi</button></section>` : '';
-  return `<div class="pw"><div class="bar"><div class="seg">${PM.map(x => `<button class="${m === x[0] ? 'on' : ''}" data-act="planMode" data-id="${x[0]}" aria-pressed="${m === x[0]}">${x[1]}</button>`).join('')}</div>${m === 'day' ? '' : btn('planNav', 'chevron-left', mo ? 'Luna anterioară' : 'Zilele anterioare', `data-d="${mo ? -1 : -N}"`)}<span class="lbl">${lbl}</span>${m === 'day' ? '' : btn('planNav', 'chevron-right', mo ? 'Luna următoare' : 'Zilele următoare', `data-d="${mo ? 1 : N}"`)}${here ? '' : btn('planBack', 'rotate-ccw', 'Înapoi la azi')}<span class="pnew"><button class="btn" data-act="add" data-d="${t0}">${ic('plus', 's')}Task</button><button class="btn pri" data-act="evNew">${ic('calendar-plus', 's')}Eveniment</button></span></div>
-  <div class="pgrid" data-part>${mo ? monthHtml(from, l) : `<div class="plan-w">${m === 'week' ? btn('planPg', 'chevron-left', 'Derulează la stânga', 'data-d="-1"', 'pgl') : ''}<div class="plan-x" data-sx="plan-${m}"><div class="plan ${m} ${pcol ? 'hasp' : ''}">${pcol}${ds.map(col).join('')}</div></div>${m === 'week' ? btn('planPg', 'chevron-right', 'Derulează la dreapta', 'data-d="1"', 'pgr') : ''}</div>`}</div>
-  <section class="col un2" data-day=""><header><button class="fold" data-act="foldU" aria-expanded="${!ui.foldU}">${ic(ui.foldU ? 'chevron-up' : 'chevron-down', 's')}Neplanificate (${un.length})</button><button class="lnk" data-act="add" data-d="none">${ic('plus', 's')}Adaugă</button></header>${fold('un', !ui.foldU, () => `<div class="in" data-sy="un">${un.map(t => taskHtml(t, { col: 1 })).join('') || '<p class="hint">Trage aici un task ca să îi scoți ziua.</p>'}</div>`)}</section></div>`;
+  const cols = mo ? '' : ds.map(col).join('');
+  const lbl = mo ? ML[+from.slice(5, 7) - 1] + ' ' + from.slice(0, 4) : m === 'day' ? `${DL[dow(t0)]}, ${+t0.slice(8)} ${ML[+t0.slice(5, 7) - 1].toLowerCase()}` : `${ddmm(from)} – ${ddmm(ds[N - 1])}`, here = mo ? from.slice(0, 7) === t0.slice(0, 7) : wk ? ds.includes(t0) : from === t0;
+  const late = ds.includes(t0) && (m === 'focus' || wk) ? pastTasks().filter(t => !wk || (t.planned || t.due) < from) : [];
+  const pcol = late.length ? `<section class="pcol" data-fk="pcol" aria-label="Din zilele anterioare"><header><b>Din zilele anterioare</b><span>${late.length}</span>${wk ? `<button class="lnk" data-act="lateToday">Mută pe azi</button>` : ''}</header><div class="pts" data-sy="pcol">${late.map(t => taskHtml(t, { col: 1 })).join('')}</div>${wk ? '' : `<button class="addc" data-act="lateToday">${ic('calendar-check')}Mută pe azi</button>`}</section>` : '';
+  const unp = `<section class="col un2" data-day=""><header><button class="fold" data-act="foldU" aria-expanded="${!ui.foldU}">${ic(ui.foldU ? 'chevron-up' : 'chevron-down', 's')}Neplanificate (${un.length})</button><button class="lnk" data-act="add" data-d="none">${ic('plus', 's')}Adaugă</button></header>${fold('un', !ui.foldU, () => `<div class="in" data-sy="un">${un.map(t => taskHtml(t, { col: 1 })).join('') || '<p class="hint">Trage aici un task ca să îi scoți ziua.</p>'}</div>`)}</section>`;
+  return `<div class="pw ${wk ? 'pwk' : ''}"><div class="bar"><div class="seg">${PM.map(x => `<button class="${m === x[0] ? 'on' : ''}" data-act="planMode" data-id="${x[0]}" aria-pressed="${m === x[0]}">${x[1]}</button>`).join('')}</div>${m === 'day' ? '' : btn('planNav', 'chevron-left', mo ? 'Luna anterioară' : wk ? 'Săptămâna anterioară' : 'Zilele anterioare', `data-d="${mo ? -1 : -N}"`)}<span class="lbl">${lbl}</span>${m === 'day' ? '' : btn('planNav', 'chevron-right', mo ? 'Luna următoare' : wk ? 'Săptămâna următoare' : 'Zilele următoare', `data-d="${mo ? 1 : N}"`)}${here ? '' : btn('planBack', 'rotate-ccw', 'Înapoi la azi')}${wk && wn ? `<span class="wkp" title="Task-uri finalizate în săptămâna afișată"><i style="--p:${wd / wn}"></i>${wd} din ${wn} gata</span>` : ''}<span class="pnew"><button class="btn" data-act="add" data-d="${t0}">${ic('plus', 's')}Task</button><button class="btn pri" data-act="evNew">${ic('calendar-plus', 's')}Eveniment</button></span></div>
+  <div class="pgrid" data-part>${mo ? monthHtml(from, l) : `<div class="plan-w"><div class="plan-x" data-sx="plan-${m}" data-sy="plan-${from}"><div class="plan ${m} ${pcol && !wk ? 'hasp' : ''}">${wk ? '' : pcol}${cols}</div></div></div>`}</div>
+  ${wk && pcol ? `<div class="pbot">${pcol}${unp}</div>` : unp}</div>`;
 }
 
 /* ---------- evenimente ---------- au o dată, nu o oră, și nu se bifează; `kind` = 'liber' înseamnă zi fără lecții */
@@ -4297,17 +4343,9 @@ const classOver = (c, d) => d < today() || (d === today() && dayHM() >= period(c
 /* prima zi, de la `from`, în care materia apare în orar (sare peste zilele libere) */
 const subjDate = (c, from, strict) => once(`s${c.tagId || norm(c.subject)}|${from}|${!!strict}`, () => { for (let i = strict ? 1 : 0; i < 150; i++) { const d = addDays(from, i); if (classesOn(d).some(x => sameSubj(x, c))) return d; } return null; });
 const subjOverToday = c => { const l = classesOn(today()).filter(x => sameSubj(x, c)); return l.length > 0 && l.every(x => classOver(x, today())); };
-/* ziua din orar în care se arată un task: termen → prima lecție de la termen; doar planificat → prima lecție de după; fără dată → următoarea lecție */
-function hwDate(t, c) {
-  const T = today();
-  if (t.done) return t.due ? subjDate(c, t.due) : t.planned ? subjDate(c, t.planned, true) : subjDate(c, dayOf(t.doneAt));
-  if (t.due && t.due >= T) return subjDate(c, t.due);
-  if (!t.due && t.planned && t.planned >= T) return subjDate(c, t.planned, true);
-  return subjDate(c, T, subjOverToday(c));
-}
-/* un task finalizat poate apărea doar aproape de data lui; restul arhivei se sare, ca orarul să rămână rapid */
-const farFrom = (t, d) => { const b = t.due || t.planned || dayOf(t.doneAt); return b > d || b < addDays(d, -45); };
-const classHw = (c, d) => classesOn(d).find(x => sameSubj(x, c))?.id !== c.id ? [] : all('tasks').filter(t => hitsClass(c, t) && !(t.done && farFrom(t, d)) && !projHidden(t) && hwDate(t, c) === d).sort((a, b) => a.done - b.done || byOrder(a, b));
+/* un task apare în orar doar cu dată: în ziua termenului sau, fără termen, în ziua planificată, și doar la materia lui */
+const hwDate = t => t.due || t.planned || null;
+const classHw = (c, d) => classesOn(d).find(x => sameSubj(x, c))?.id !== c.id ? [] : all('tasks').filter(t => hwDate(t) === d && hitsClass(c, t) && !projHidden(t)).sort((a, b) => a.done - b.done || byOrder(a, b));
 /* tema scrisă la o lecție care n-a început e pentru acea lecție; altfel, pentru următoarea lecție la aceeași materie */
 const hwDue = (c, d) => d > today() || (d === today() && dayHM() < period(c.n).s) ? d : subjDate(c, d < today() ? today() : d, d === today() || subjOverToday(c));
 function ensureSubjTag(c) {
@@ -4345,7 +4383,7 @@ function orarHtml() {
   <p class="hint" style="margin:12px 0">Scrie materia într-o celulă; o celulă goală înseamnă că nu ai lecție. Se salvează imediat. Trage de mâner ca să schimbi două lecții între ele.</p>
   <div class="g3"><section class="panel"><h2>Orele lecțiilor</h2><p class="hint" style="margin-bottom:10px">Se calculează pentru toate lecțiile. Apoi poți corecta fiecare oră în tabel, de exemplu la pauza mare.</p><div class="two" style="grid-template-columns:repeat(3,1fr)"><label class="lab">Prima lecție<input class="fld tm" id="pg0" data-fid="pg0" value="${period(1).s}" maxlength="5"></label><label class="lab">Lecția (min)<input class="fld" id="pg1" data-fid="pg1" inputmode="numeric" value="${cfg().lessonMin}"></label><label class="lab">Pauza (min)<input class="fld" id="pg2" data-fid="pg2" inputmode="numeric" value="${cfg().breakMin}"></label></div><button class="btn" data-act="perGen">Aplică la toate</button></section>
   <section class="panel"><h2>Zile libere și vacanțe</h2><p class="hint" style="margin-bottom:10px">În aceste zile nu apar lecții, iar temele trec la prima lecție de după.</p>${cfg().breaks.map((b, i) => `<div class="brk"><span>${nice(b.from)}${b.to !== b.from ? ' – ' + nice(b.to) : ''}</span>${btn('brkDel', 'x', 'Șterge', `data-id="${i}"`, 'sm')}</div>`).join('')}${all('events').filter(e => e.kind === 'liber' && evEnd(e) >= today()).sort(evSort).map(e => `<div class="brk"><span>${esc(e.title)}: ${evWhen(e)}</span>${btn('evDel', 'x', 'Șterge', `data-id="${esc(e.id)}"`, 'sm')}</div>`).join('')}<div class="two"><label class="lab">De la${dateFld('id="bk0" data-keep="bk0"', ui.bk0, 'De la')}</label><label class="lab">Până la${dateFld('id="bk1" data-keep="bk1" data-minof="#bk0"', ui.bk1, 'Până la')}</label></div><button class="btn" data-act="brkAdd">Adaugă</button></section></div>`
-    : '<p class="hint" style="margin-top:12px">Apasă + lângă o materie ca să scrii tema. Orice task cu eticheta materiei apare la următoarea lecție.</p>'}</div>`;
+    : '<p class="hint" style="margin-top:12px">Apasă + lângă o materie ca să scrii tema. Aici apar doar task-urile cu dată, în ziua lor, la materia lor.</p>'}</div>`;
 }
 const CID = (d, n) => `c-${d}-${n}`;
 function setClass(day, n, subject) {
@@ -4361,7 +4399,7 @@ function swapClass(a, b) {
 function classDlg(id) {
   const c = get('classes', id);
   dialog({ title: `${c.subject} · ${DL[c.day].toLowerCase()}, lecția ${c.n}`, body: `<label class="lab">Materie<input class="fld" name="n" maxlength="50" value="${esc(c.subject)}"></label><div class="two"><label class="lab">Ziua<select class="fld" name="d">${DL.map((x, i) => opt(i, x, c.day)).join('')}</select></label><label class="lab">Lecția<select class="fld" name="k">${Array.from({ length: 12 }, (_, i) => opt(i + 1, `${i + 1} (${period(i + 1).s})`, c.n)).join('')}</select></label></div><label class="lab">Sală<input class="fld" name="r" maxlength="20" value="${esc(c.room)}"></label>
-    <div class="two"><label class="lab">Etichetă legată<select class="fld" name="t">${tagOpts(c.tagId, 'Fără etichetă')}</select></label><label class="lab">Proiect legat<select class="fld" name="p">${projOpts(c.projectId, 'Fără proiect')}</select></label></div><p class="hint">Task-urile cu această etichetă sau din acest proiect apar la lecție. Legătura e aceeași pentru toate lecțiile la ${esc(c.subject)}.</p>`,
+    <div class="two"><label class="lab">Etichetă legată<select class="fld" name="t">${tagOpts(c.tagId, 'Fără etichetă')}</select></label><label class="lab">Proiect legat<select class="fld" name="p">${projOpts(c.projectId, 'Fără proiect')}</select></label></div><p class="hint">Task-urile cu această etichetă sau din acest proiect apar la lecție, în ziua pe care o au ca dată. Legătura e aceeași pentru toate lecțiile la ${esc(c.subject)}.</p>`,
     buttons: [['Șterge lecția', 'dng l', () => { commit('ștergere lecție', () => del('classes', id)); toast('Lecție ștearsă.', { label: 'Anulează', fn: undo }); }], ['Salvează', 'pri', (f, d) => {
       const subject = f.n.value.trim(), day = +f.d.value, n = +f.k.value; if (!subject) return d.err('Scrie materia.');
       commit('editare lecție', () => { const old = c.subject; all('classes').filter(x => norm(x.subject) === norm(old) && x.id !== id && norm(subject) === norm(old)).forEach(x => upd('classes', x.id, { tagId: f.t.value || null, projectId: f.p.value || null })); const nx = { ...c, subject, room: f.r.value.trim(), tagId: f.t.value || null, projectId: f.p.value || null }, nid = CID(day, n), y = nid !== id && get('classes', nid); put('classes', { ...nx, id: nid, day, n }); if (y) put('classes', { ...y, id, day: c.day, n: c.n }); else if (nid !== id) del('classes', id); });
@@ -4381,14 +4419,14 @@ const shiftMonth = (ref, n) => { const d = toDate(ref.slice(0, 8) + '01'); d.set
 const FACE = ['angry', 'frown', 'meh', 'smile', 'laugh'];
 /* săptămâna ISO: numărul ei e al anului în care cade joia */
 const weekNo = d => { const th = addDays(monday(d), 3); return Math.floor((toDate(th) - toDate(th.slice(0, 4) + '-01-01')) / 6048e5 + 1e-6) + 1; };
-function jGo(d) { flushJ(); if (!isDate(d)) return; if (typing()) document.activeElement.blur(); jDrop0(); ui.jDet = false; ui.jSel = null; if (d > today()) d = today(); if (d !== (ui.jd || today())) entering = 'part'; ui.jd = d === today() ? null : d; ui.jm = null; render(); }
+function jGo(d) { flushJ(); if (!isDate(d)) return; if (typing()) document.activeElement.blur(); jDrop0(); ui.jDet = false; ui.jSel = null; if (d > today()) d = today(); if (d !== (ui.jd || today())) { entering = 'part'; ui.jUn = null; } ui.jd = d === today() ? null : d; ui.jm = null; render(); }
 
 /* ---------- Azi ---------- chenare pe coloane, care împart exact înălțimea ecranului; doar conținutul unui chenar prea plin derulează */
 const DKEY = 'planner.azi';
-const CARDS = { intro: 'Introducere', task: 'Task-uri', ob: 'Obiceiuri', orar: 'Lecțiile de mâine', cal: 'Calendar', somn: 'Somn', jur: 'Jurnal rapid', nota: 'Notă rapidă' };
+const CARDS = { intro: 'Introducere', task: 'Task-uri', ob: 'Obiceiuri', orar: 'Lecțiile de mâine', cal: 'Calendar', somn: 'Somn', jur: 'Notă în Jurnal', nota: 'Notă rapidă' };
 /* Layout: grilă de 12 coloane × 24 de rânduri cât ecranul. g = poziții, ord = ordinea pe ecrane înguste, off = ascunse. */
 const GC = 12, GR = 24, GMIN = { intro: [4, 5], task: [3, 7], ob: [3, 5], orar: [3, 5], cal: [3, 13], somn: [3, 4], jur: [3, 4], nota: [2, 4] }, GMAX = { intro: 12, somn: 10 };
-const DDEF = () => ({ v: 2, g: [['intro', 0, 0, 4, 7], ['task', 0, 7, 4, 10], ['nota', 0, 17, 4, 7], ['ob', 4, 0, 4, 11], ['orar', 4, 11, 4, 13], ['cal', 8, 0, 4, 17], ['somn', 8, 17, 4, 7]].map(([id, x, y, w, h]) => ({ id, x, y, w, h })), ord: ['intro', 'task', 'ob', 'orar', 'cal', 'somn', 'nota'], off: ['jur'], m: {} });
+const DDEF = () => ({ v: 2, jn: 1, g: [['intro', 0, 0, 4, 7], ['task', 0, 7, 4, 10], ['nota', 0, 17, 4, 7], ['ob', 4, 0, 4, 8], ['orar', 4, 8, 4, 9], ['jur', 4, 17, 4, 7], ['cal', 8, 0, 4, 17], ['somn', 8, 17, 4, 7]].map(([id, x, y, w, h]) => ({ id, x, y, w, h })), ord: ['intro', 'task', 'ob', 'orar', 'cal', 'somn', 'nota', 'jur'], off: [], m: {} });
 const clampN = (v, a, b) => Math.max(a, Math.min(b, v)), xhit = (a, b) => a.x < b.x + b.w && b.x < a.x + a.w, yhit = (a, b) => a.y < b.y + b.h && b.y < a.y + a.h, byPos = (a, b) => a.y - b.y || a.x - b.x;
 /* fiecare chenar urcă până dă de altul, ca iconițele pe telefon */
 const settle = l => { const o = []; for (const a of l) o.push({ ...a, y: Math.max(0, ...o.filter(b => xhit(a, b)).map(b => b.y + b.h)) }); return o; };
@@ -4413,18 +4451,20 @@ function cleanDash(o) {
   if (!o || typeof o !== 'object') return DDEF(); if (!Array.isArray(o.g)) { if (!Array.isArray(o.cols)) return DDEF(); o = oldDash(o); }
   const seen = new Set(), n = (v, d) => Number.isFinite(v) ? Math.round(v) : d;
   let g = o.g.filter(a => a && CARDS[a.id] && !seen.has(a.id) && seen.add(a.id)).map(a => { const w = clampN(n(a.w, 4), GMIN[a.id][0], GC); return { id: a.id, w, x: clampN(n(a.x, 0), 0, GC - w), y: clampN(n(a.y, 0), 0, 99), h: clampN(n(a.h, 6), GMIN[a.id][1], GMAX[a.id] || GR) }; }).sort(byPos);
-  /* chenar apărut în 2.0.4: o aranjare salvată înainte nu îl cunoaște, deci intră singur, unde mișcă cel mai puțin restul; scos de tine, rămâne scos */
-  if (!seen.has('nota') && !A(o.off).includes('nota') && g.length) { let b = null; for (const h of [6, 4]) for (const w of [4, 3]) for (let x = 0; x <= GC - w; x++) { const r = fitGrid([...g, { id: 'nota', x, y: 99, w, h }]); if (!r) continue; const c = r.reduce((s, a) => s + Math.abs(a.h - (g.find(q => q.id === a.id)?.h ?? h)), 0) + (6 - h) + (4 - w) * 2 + (x % 4 ? .5 : 0); if (!b || c < b.c) b = { c, r }; } if (b) { g = b.r.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })); seen.add('nota'); } }
-  if (!fitGrid(g)) { const D = DDEF(); g = D.g.filter(a => seen.has(a.id)); if (seen.has('jur')) seen.delete('jur'); }
+  /* chenare apărute mai târziu: o aranjare salvată înainte nu le cunoaște, deci intră singure, unde mișcă cel mai puțin restul (Lecțiile și Obiceiurile
+     au de obicei loc liber); scoase de tine, rămân scoase. jn = nota de Jurnal din 2.0.5 a fost deja așezată */
+  const SLK = { orar: .3, ob: .5 }, add = id => { let b = null; for (const h of [7, 6, 5, 4]) for (const w of [4, 3]) for (let x = 0; x <= GC - w; x++) { const r = fitGrid([...g, { id, x, y: 99, w, h }]); if (!r) continue; const c = r.reduce((s, a) => s + Math.abs(a.h - (g.find(q => q.id === a.id)?.h ?? h)) * (SLK[a.id] || 1), 0) + (7 - h) + (4 - w) * 2 + (x % 4 ? .5 : 0); if (!b || c < b.c) b = { c, r }; } if (b) { g = b.r.map(({ id, x, y, w, h }) => ({ id, x, y, w, h })); seen.add(id); } };
+  if (g.length) { if (!seen.has('nota') && !A(o.off).includes('nota')) add('nota'); if (!seen.has('jur') && !o.jn) add('jur'); }
+  if (!fitGrid(g)) { const D = DDEF(); g = D.g.filter(a => seen.has(a.id)); }
   const ord = [...new Set(A(o.ord).filter(x => seen.has(x)))]; g.forEach(a => { if (!ord.includes(a.id)) ord.push(a.id); });
-  return { v: 2, g, ord, off: Object.keys(CARDS).filter(x => !seen.has(x)), m: cleanM(o.m) };
+  return { v: 2, jn: 1, g, ord, off: Object.keys(CARDS).filter(x => !seen.has(x)), m: cleanM(o.m) };
 }
 /* ---------- telefon și tabletă ---------- grilă de 2 coloane; m = lățimea (1 = jumătate, 2 = tot rândul) și înălțimea (rânduri de MU px) alese aici, ord = ordinea.
    Pozițiile se calculează: fiecare chenar urcă în prima coloană liberă, deci două înguste stau alături. Layout-ul de laptop (g) nu e atins. */
-const MU = 20, MDEF = { intro: [2, 9], task: [2, 13], ob: [1, 13], orar: [1, 13], cal: [2, 17], somn: [1, 9], jur: [1, 9], nota: [1, 9] }, MMIN = { intro: [1, 6], task: [1, 7], ob: [1, 6], orar: [1, 6], cal: [1, 11], somn: [1, 6], jur: [1, 6], nota: [1, 6] }, MMAX = 40;
+const MU = 20, MDEF = { intro: [2, 9], task: [2, 13], ob: [1, 13], orar: [1, 13], cal: [2, 17], somn: [1, 9], jur: [2, 10], nota: [1, 9] }, MMIN = { intro: [1, 6], task: [1, 7], ob: [1, 6], orar: [1, 6], cal: [1, 11], somn: [1, 6], jur: [1, 6], nota: [1, 6] }, MMAX = 40;
 const cleanM = m => { const o = {}; if (m && typeof m === 'object') for (const id of Object.keys(CARDS)) if (Array.isArray(m[id])) o[id] = [m[id][0] === 2 ? 2 : 1, clampN(Math.round(m[id][1]) || MDEF[id][1], MMIN[id][1], MMAX)]; return o; };
 /* pe tabletă încap toate fără derulare, câte unul pe jumătate de rând */
-const MTAB = { intro: [1, 9], task: [1, 16], ob: [1, 12], orar: [1, 12], cal: [1, 21], somn: [1, 7], jur: [1, 9], nota: [1, 7] };
+const MTAB = { intro: [1, 9], task: [1, 15], ob: [1, 10], orar: [1, 12], cal: [1, 17], somn: [1, 7], nota: [1, 8], jur: [1, 6] };
 /* calendarul pe jumătate de rând nu se întinde peste cât îi trebuie lunii */
 const mOf = (id, m = dash.m) => { const v = m?.[id] || (dashW() >= 540 ? MTAB : MDEF)[id]; return id === 'cal' && v[0] === 1 && dashW() < 540 ? [1, Math.min(v[1], 13)] : v; };
 function mPack(ord, m = dash.m) { const c = [0, 0]; return ord.map(id => { const [w, h] = mOf(id, m); let x = 0, y; if (w === 2) { y = Math.max(...c); c[0] = c[1] = y + h; } else { x = c[1] < c[0] ? 1 : 0; y = c[x]; c[x] = y + h; } return { id, x, y, w, h }; }).map((a, i, l) => i === l.length - 1 && i && a.w === 1 && !m?.[a.id] && !l.some(o => o !== a && o.y + o.h > a.y) ? { ...a, x: 0, w: 2 } : a); }
@@ -4511,7 +4551,7 @@ const CARD = {
     const d = today(), hs = all('habits').filter(h => !h.archived && habOn(h, d)).sort(byOrder), free = all('habits').filter(h => !h.archived && !habOn(h, d)).sort(byOrder);
     return card('ob', 'heart', `Obiceiuri${hs.length ? ` · ${hs.filter(h => logged(h.id, d)).length}/${hs.length}` : ''}`, lnk('obiceiuri', 'Toate'), (hs.map(h => { const on = logged(h.id, d); return `<div class="hrow ${on ? 'on' : ''}" style="${hCol(h)}" data-hid="${esc(h.id)}"><button class="hc ${on ? 'on' : ''}" data-act="habit" data-id="${esc(h.id)}" data-d="${d}" aria-pressed="${on}" aria-label="${esc(h.name)}, azi">${ic('check')}</button><button class="hn1" data-act="habit" data-id="${esc(h.id)}" data-d="${d}" tabindex="-1">${ic(h.icon)}<span>${esc(h.name)}</span>${!on && habState(h, d) === 'c' ? '<em class="rst">restant</em>' : ''}</button>${flameHtml(h)}</div>`; }).join('') || '<p class="hint">Niciun obicei programat azi.</p>') + (free.length ? `<p class="hfree"><b>Nu e nevoie azi</b>${free.map(h => { const n = habNext(h); return `<span title="${n ? 'Următoarea dată: ' + nice(n) : ''}">${ic(h.icon, 's')}${esc(h.name)}</span>`; }).join('')}</p>` : ''));
   },
-  orar() { const d = addDays(today(), 1), l = classesOn(d); return card('orar', 'calendar-clock', 'Lecțiile de mâine', lnk('orar', 'Orar'), l.length ? l.map(c => classCell(c, d, 'z')).join('') : `<div class="lip"><b>Lipsă</b><span>${DL[dow(d)]}, ${+d.slice(8)} ${ML[+d.slice(5, 7) - 1].toLowerCase()}: nu ai lecții.</span></div>`); },
+  orar() { const d = addDays(today(), 1), l = classesOn(d); return card('orar', 'calendar-clock', 'Lecțiile de mâine', lnk('orar', 'Orar'), l.length ? `<ol class="olst">${l.map(c => { const p = period(c.n); return `<li><b>${c.n}</b><span>${esc(c.subject)}${c.room ? ` <small>${esc(c.room)}</small>` : ''}</span><time>${p.s}<i>–${p.e}</i></time></li>`; }).join('')}</ol>` : `<div class="lip"><b>Lipsă</b><span>${DL[dow(d)]}, ${+d.slice(8)} ${ML[+d.slice(5, 7) - 1].toLowerCase()}: nu ai lecții.</span></div>`); },
   cal() {
     const t0 = today(), cd = ui.cd && ui.cd !== t0 ? ui.cd : null;
     const mk = d => { const v = eventsOn(d); if (v.length) return { c: 'dt ev', s: evCol(v[0]), t: v.map(e => esc(e.title)).join(', ') }; const l = dayTasks(d), o = l.filter(t => !t.done); return { c: o.length ? (o.some(t => t.due === d) ? 'dt due' : 'dt') : l.length ? 'dt ok' : '', t: o.length ? pl(o.length, 'task', 'task-uri') : '' }; };
@@ -4524,7 +4564,8 @@ const CARD = {
     return card('somn', 'moon', 'Somn', lnk('somn', 'Detalii'), `<label class="slw"><span>Cât ai dormit?</span>${seInp(d, 'dur', 'z')}</label>${lunaHtml(d)}`);
   },
   nota() { return card('nota', 'sticky-note', 'Notă rapidă', '', `<textarea class="qn" data-qn data-fid="qn" placeholder="Scrie ceva de ținut minte…" aria-label="Notă rapidă">${esc(get('notes', 'quick')?.text || '')}</textarea>`); },
-  jur() { const d = today(), x = jVal(d, 'details', get('journal', d)?.details || ''); return card('jur', 'notebook-pen', 'Jurnal', lnk('jurnal', 'Deschide'), `<textarea class="fld jq" data-j="details" data-d="${d}" data-fid="jt-${d}" data-grow="70" placeholder="Un gând despre azi…" aria-label="Jurnal rapid">${esc(x)}</textarea>`); }
+  /* nota galbenă: fără chenar; ce scrii aici e o ciornă (ui.jn) până la Enter, când pleacă în Jurnal */
+  jur() { return card('jur', '', '', '', `<div class="qjw"><div class="qjn c-yellow"><i class="jbg"></i><textarea class="qj" data-qj data-fid="qj" enterkeyhint="send" placeholder="Un moment din azi… Enter îl trimite în Jurnal" aria-label="Notă nouă pentru Jurnal">${esc(ui.jn || '')}</textarea></div></div>`, 'bare'); }
 };
 /* grilă cât ecranul pe laptop, grilă de 2 coloane, cu derulare, pe telefon și tabletă */
 const dashW = () => innerWidth <= 820 ? innerWidth - 24 : innerWidth - (ui.railX ? 204 : 78) - 48 - (ui.detail && innerWidth > 1180 ? 340 : 0);
@@ -4940,7 +4981,7 @@ const ACT = {
   tReset: id => { const t = get('tasks', id); confirmDlg('Resetezi timpul?', `„${t.title}” are ${fmtClock(liveSpent(t))} înregistrat. Contorul revine la zero.`, 'Resetează', () => { if (timer?.id === id) { flushTimer(); timer.last = Date.now(); } commit('resetare timp', () => upd('tasks', id, { spent: 0 })); toast('Timp resetat.', { label: 'Anulează', fn: undo }); }); },
   evNew: (id, d) => eventDlg(null, isDate(d) ? { date: d } : {}), evEdit: id => eventDlg(id), evDel: id => { commit('ștergere eveniment', () => del('events', id)); toast('Eveniment șters.', { label: 'Anulează', fn: undo }); }, evOld: () => { ui.evOld = !ui.evOld; render(); },
   newFolder: id => folderDlg(id), foldF: id => { ui.fold[id] ? delete ui.fold[id] : ui.fold[id] = 1; saveUi(); render(); },
-  planMode: id => { ui.planMode = id; if (id === 'day') ui.planFrom = null; entering = 'part'; saveUi(); render(); }, planPg: (id, d) => { const x = $('.plan-x'); x.scrollBy({ left: d * x.clientWidth * .8, behavior: calm() ? 'auto' : 'smooth' }); }, planDay: (id, d) => { ui.planFrom = d === today() ? null : d; go('planificator'); },
+  planMode: id => { ui.planMode = id; if (id === 'day') ui.planFrom = null; entering = 'part'; saveUi(); render(); }, planDay: (id, d) => { ui.planFrom = d === today() ? null : d; go('planificator'); },
   restore: id => { commit('readucere din arhivă', () => upd('tasks', id, { archived: false, done: false, doneAt: null })); toast('Task readus în listă ca activ.', { label: 'Anulează', fn: undo }); }, delTask: removeTask,
   dTag: id => { const t = get('tasks', ui.detail); commit('etichete', () => upd('tasks', t.id, { tagIds: t.tagIds.includes(id) ? t.tagIds.filter(x => x !== id) : [...t.tagIds, id] })); },
   planQ: (id, d) => commit('planificare', () => upd('tasks', ui.detail, { planned: d || null })), repeat: id => repeatDlg(id), mkRepeat: id => repeatDlg(null, id),
@@ -5180,6 +5221,7 @@ function menuFor(t, at) {
   if (near('.sc[data-cell]')) { const [a, b] = n.dataset.cell.split('|').map(Number); x = all('classes').find(c => c.day === a && c.n === b); if (x) return { items: lessonItems(x), title: x.subject, src: n }; }
   if (near('.md[data-d],.mc[data-day],.col[data-day]') && (x = n.dataset.d || n.dataset.day)) return { items: dayMenu(x), title: `${DL[dow(x)]}, ${ddmm(x)}`, src: n };
   if (near('#detail') && ui.detail) return { items: taskItems(ui.detail, at).slice(1), title: get('tasks', ui.detail).title };
+  if (near('.tsec [data-it]')) { jHere(n); const id = n.dataset.it; return { items: itItems(id), title: 'Element din jurnal', src: n }; }
   if (near('.jit[data-it]') && !ui.jSel) return { items: itItems(n.dataset.it), title: jL.it.get(n.dataset.it)?.k === 'm' ? 'Momento' : 'Sticker', src: n };
   if (near('.jgn[data-g]') && !ui.jSel) return { items: grpItems(n.dataset.g), title: 'Grupă', src: n };
   if (near('.jtop') && !ui.jSel) return { items: tabItems(), title: 'Tabla zilei' };
@@ -5196,19 +5238,21 @@ document.addEventListener('contextmenu', e => {
   if (lp && (lp.open || lp.skip)) return e.preventDefault(); if (hd?.on || sd?.on || kd) return e.preventDefault();
   if ((e.shiftKey && mouse) || nativeAt(t)) { closeMenu(false); return; }
   if (!mouse && e.pointerType !== 'touch' && !lp) { const r = (t === document.body ? $('#scroll') : t).getBoundingClientRect(), at = { x: r.left + Math.min(24, r.width / 2), y: Math.min(r.bottom, innerHeight - 60) }, m = menuFor(t === document.body ? $('#scroll') : t, at); if (m) { e.preventDefault(); openMenu(at, m.items, { title: m.title, src: m.src, from: document.activeElement, kb: 1 }); } return; }
+  /* pe tabla din Jurnal, ținutul scurt ridică bilețelul; meniul vine abia la LPJ, din cronometrul de mai jos */
+  if (lp && t.closest?.('.jit,.jgn')) return e.preventDefault();
   if (openAt(t, e.clientX, e.clientY, !!lp || e.pointerType === 'touch')) { e.preventDefault(); if (lp) { clearTimeout(lp.t); lp.open = true; } }
 });
 function openAt(t, x, y, touch) { const at = { x, y }, m = menuFor(t, at); if (!m) return false; hd = sd = null; openMenu(at, m.items, { title: m.title, src: m.src, touch, from: document.activeElement === document.body ? null : document.activeElement }); return true; }
 
-/* ---------- apăsare lungă ---------- 480 ms cu degetul nemișcat. Se anulează la peste 10 px, la derulare, la al doilea deget
+/* ---------- apăsare lungă ---------- 480 ms cu degetul nemișcat (950 ms pe bilețelele din Jurnal, care la 230 ms se ridică pentru mutare). Se anulează la peste 10 px, la derulare, la al doilea deget
    și pe mânerele de tragere. Dacă, ținând apăsat, începi să tragi elementul, meniul se închide și tragerea merge mai departe. */
-let lp = null; const LPMS = 480, LPPX = 10;
+let lp = null; const LPMS = 480, LPJ = 950, LPPX = 10;
 const lpEnd = () => { if (lp) { clearTimeout(lp.t); lp = null; } };
 const lpFar = e => { if (!lp || Math.hypot(e.clientX - lp.x, e.clientY - lp.y) <= LPPX) return; const o = lp.open; clearTimeout(lp.t); lp.skip = true; if (o && !lp.go) { lp.go = true; sdTouch(lp.el, lp.x, lp.y, e); } };
 document.addEventListener('pointerdown', e => {
   if (e.pointerType === 'mouse') return lpEnd(); if (lp && !e.isPrimary) { clearTimeout(lp.t); lp.skip = true; return; } lpEnd(); const t = e.target; if (eat || !t.closest || nativeAt(t) || !t.closest('#app') || t.closest('.ctxm')) return;
   lp = { el: t, x: e.clientX, y: e.clientY, id: e.pointerId, open: false, skip: ui.cust || !!t.closest('[data-hgrip],[data-grip],[data-mgrip],.grip,[data-rz]') };
-  if (!lp.skip) lp.t = setTimeout(() => { if (!lp || lp.skip || lp.open || hd?.on || sd?.on || kd) return; if (openAt(t, lp.x, lp.y, true)) { lp.open = true; getSelection()?.removeAllRanges(); try { navigator.vibrate?.(12); } catch {} } }, LPMS);
+  if (!lp.skip) lp.t = setTimeout(() => { if (!lp || lp.skip || lp.open || hd?.on || sd?.on || kd) return; if (openAt(t, lp.x, lp.y, true)) { lp.open = true; getSelection()?.removeAllRanges(); try { navigator.vibrate?.(12); } catch {} } }, t.closest('.jit,.jgn') ? LPJ : LPMS);
 }, true);
 document.addEventListener('pointermove', e => { if (lp && e.pointerId === lp.id) lpFar(e); }, true);
 document.addEventListener('pointerup', () => { if (lp?.open) { eat = 2; setTimeout(() => { if (eat === 2) eat = 0; }, 350); } lpEnd(); }, true);
@@ -5373,7 +5417,7 @@ const NMAKE = {
   bag: (d = today()) => { const l = classesOn(addDays(d, 1)); return l.length ? { t: T('Pregătește ghiozdanul'), b: `${T('Mâine:')} ${[...new Set(l.map(c => c.subject))].join(', ')}`, h: 'orar' } : null; }
 };
 /* o oră de după miezul nopții, înainte de sfârșitul zilei, e la capătul zilei, nu la început */
-const nMin = a => toMin(a) + (toMin(a) < dayEnd() ? 1440 : 0);
+const nMin = a => inDay(toMin(a)), nNow = () => inDay(toMin(nowHM()));
 const Notif = {
   c: cleanNotif(lsGet(NKEY, null)), bg: false,
   save() { lsSet(NKEY, this.c); this.publish(); },
@@ -5389,7 +5433,7 @@ const Notif = {
   },
   check() {
     this.c.last = { ...this.c.last, ...lsGet(NKEY, {})?.last }; /* altă filă poate să fi anunțat deja */
-    if (!this.c.on) return; const d = today(), m = toMin(dayHM());
+    if (!this.c.on) return; const d = today(), m = nNow();
     for (const id of NTIME) { const r = this.c[id]; if (!r.on || this.c.last[id] === d) continue; const a = this.at(id, d); if (!a) continue; const late = m - nMin(a); if (late < 0 || late > (id === 'cls' ? r.min : NWIN[id])) continue; const x = NMAKE[id](); this.c.last[id] = d; lsSet(NKEY, this.c); if (x) this.show(id, x); }
   },
   /* eroare de sincronizare care ține: nu la prima cădere a rețelei și cel mult o dată la 6 ore */
@@ -5400,7 +5444,7 @@ const Notif = {
   async publish() {
     if (!('caches' in window) || !/^https?:$/.test(location.protocol)) return;
     try {
-      const l = [], now = Date.now(); if (this.c.on && this.perm() === 'granted') for (let i = 0; i < 2; i++) { const d = addDays(today(), i); for (const id of NTIME) { if (!this.c[id].on || (!i && this.c.last[id] === d)) continue; const a = this.at(id, d); if (!a) continue; const at = +new Date(`${toMin(a) < dayEnd() ? addDays(d, 1) : d}T${a}:00`); if (!i && now - at > NWIN[id] * 6e4) continue;
+      const l = [], now = Date.now(); if (this.c.on && this.perm() === 'granted') for (let i = 0; i < 2; i++) { const d = addDays(today(), i); for (const id of NTIME) { if (!this.c[id].on || (!i && this.c.last[id] === d)) continue; const a = this.at(id, d); if (!a) continue; const at = +new Date(`${addDays(d, nMin(a) >= 1440 ? 1 : nMin(a) < 0 ? -1 : 0)}T${a}:00`); if (!i && now - at > NWIN[id] * 6e4) continue;
         const x = !i || id === 'cls' || id === 'bag' ? NMAKE[id](d) : { bed: NMAKE.bed(), sleep: { t: T('Cât ai dormit?'), b: T('Trece somnul de azi-noapte, durează 5 secunde.'), h: 'somn' }, hab: { t: T('Obiceiuri'), b: T('Deschide planner-ul ca să bifezi ce a mai rămas.'), h: 'obiceiuri' }, task: { t: T('Task-uri'), b: T('Deschide planner-ul ca să vezi ce ai de făcut.'), h: 'lucru' } }[id];
         if (x) l.push({ id, d, at, till: at + Math.max(20, NWIN[id]) * 6e4, ...x }); } }
       const c = await caches.open('notif-planner'); await c.put('./__notif', new Response(JSON.stringify(l), { headers: { 'Content-Type': 'application/json' } }));
@@ -5435,11 +5479,12 @@ function setariHtml() {
     <div class="srow"><span>${T('Limbă')}${LANGS[lang].part ? `<small>${T('Traducere parțială: meniul, Setările și notificările. Restul rămâne în română.')}</small>` : ''}</span><select class="fld" data-lang data-fid="lang" aria-label="${T('Limba aplicației')}">${Object.entries(LANGS).map(([k, l]) => `<option value="${k}" ${k === lang ? 'selected' : ''}>${l.name}</option>`).join('')}</select></div>
     <div class="srow"><span>${T('Temă')}</span>${seg('stTh', [['dark', T('Întunecată')], ['light', T('Luminoasă')]], c.theme, T('Temă'))}</div>
     <div class="srow"><span>${T('Mărimea paginii')}<small>${T('Doar pe acest dispozitiv')}</small></span><div class="sczr">${seg('stZ', SCALES.map(x => [x, x + '%']), ui.scale, T('Mărimea paginii'))}<div class="scz"><button class="ib sm" data-act="stZs" data-id="-5" data-zs="-5" ${ui.scale <= SMIN ? 'disabled' : ''} title="${T('Mai mică')}" aria-label="${T('Mai mică')}">${ic('minus', 's')}</button><output aria-live="polite">${ui.scale}%</output><button class="ib sm" data-act="stZs" data-id="5" data-zs="5" ${ui.scale >= SMAX ? 'disabled' : ''} title="${T('Mai mare')}" aria-label="${T('Mai mare')}">${ic('plus', 's')}</button></div></div></div></section>
-   <section class="panel"><h2>${ic('target')}${T('Obiective')}</h2><div class="two"><label class="lab">${T('Țintă de somn')}<input class="fld" name="sg" data-cfg="sg" data-fid="cfg-sg" value="${fmtMin(c.sleepGoal)}" autocomplete="off"></label><label class="lab">${T('Timp disponibil pe zi')}<input class="fld" name="cap" data-cfg="cap" data-fid="cfg-cap" value="${fmtMin(c.capacity)}" autocomplete="off"></label></div><div class="err" role="alert"></div><div class="srow dend"><span>${T('Ziua se termină la')}<small>${T('Până la ora aleasă, planner-ul rămâne pe ziua de ieri: Azi, restanțe, obiceiuri, jurnal.')}</small></span><select class="fld" data-dayend data-fid="dayend" aria-label="${T('Ziua se termină la')}">${[...new Set([...Array.from({ length: 13 }, (_, i) => i * 30), c.dayEnd])].sort((a, b) => a - b).map(m => `<option value="${m}" ${m === c.dayEnd ? 'selected' : ''}>${toHM(m)}</option>`).join('')}</select></div><p class="hint sauto">${ic('check', 's')}${T('Modificările se aplică și se salvează imediat.')}</p></section>
+   <section class="panel"><h2>${ic('target')}${T('Obiective')}</h2><div class="two"><label class="lab">${T('Țintă de somn')}<input class="fld" name="sg" data-cfg="sg" data-fid="cfg-sg" value="${fmtMin(c.sleepGoal)}" autocomplete="off"></label><label class="lab">${T('Timp disponibil pe zi')}<input class="fld" name="cap" data-cfg="cap" data-fid="cfg-cap" value="${fmtMin(c.capacity)}" autocomplete="off"></label></div><div class="err" role="alert"></div><div class="srow dend"><span>${T('Ziua se termină la')}<small>${T('Orice oră, ca HH:MM. 01:30 e după miezul nopții, 22:30 e în seara zilei.')}</small></span><input class="fld tm" data-dayend data-fid="dayend" value="${toHM(c.dayEnd)}" inputmode="numeric" maxlength="5" placeholder="HH:MM" autocomplete="off" aria-describedby="dend-e" aria-label="${T('Ziua se termină la')}"></div><div class="err" id="dend-e" role="alert"></div><p class="hint sauto">${ic('check', 's')}${T('Modificările se aplică și se salvează imediat.')}</p></section>
    ${notifHtml()}
    <section class="panel"><h2>${ic('database')}${T('Date și sincronizare')}</h2><p class="hint" style="margin-bottom:12px">${T(Sync.on() ? 'Datele se salvează aici și, criptat, în Dropbox.' : 'Totul e salvat doar în acest browser.')} ${ui.lastExport ? `${T('Ultimul backup:')} ${nice(ui.lastExport)}.` : T('Nu ai făcut încă niciun backup.')}</p><div class="btns">${[['sync', 'refresh-cw', 'Sincronizare'], ['exp', 'download', 'Exportă JSON'], ['copy', 'copy', 'Copiază'], ['imp', 'upload', 'Importă']].map(([k, i, n]) => `<button class="btn" data-act="stDo" data-id="${k}" data-k="${k}">${ic(i)}${T(n)}</button>`).join('')}</div></section>
-   <section class="panel"><h2>${ic('smartphone')}${T('Aplicație')}</h2>${inst ? `<div class="srow"><span>${T('Instalează')}<small>${T('Se deschide separat de browser, cu aceleași date')}</small></span><button class="btn" data-act="stDo" data-id="inst" data-k="inst">${ic('download')}${T('Instalează')}</button></div>` : ''}<p class="sver">Planner · ${T('Versiunea')} <b>${APP}</b> · ${T('creată la')} <b>${BUILD}</b></p></section>
-   <section class="panel dz"><h2>${ic('triangle-alert')}${T('Zonă periculoasă')}</h2><div class="srow"><span>${T('Șterge tot')}<small>${T('Task-urile, obiceiurile, somnul, jurnalul și orarul revin la starea inițială.')}</small></span><button class="btn dng" data-act="stDo" data-id="reset" data-k="reset">${ic('trash-2')}${T('Șterge tot')}</button></div></section></div>`;
+   ${inst ? `<section class="panel"><h2>${ic('smartphone')}${T('Aplicație')}</h2><div class="srow"><span>${T('Instalează')}<small>${T('Se deschide separat de browser, cu aceleași date')}</small></span><button class="btn" data-act="stDo" data-id="inst" data-k="inst">${ic('download')}${T('Instalează')}</button></div></section>` : ''}
+   <section class="panel dz"><h2>${ic('triangle-alert')}${T('Zonă periculoasă')}</h2><div class="srow"><span>${T('Șterge tot')}<small>${T('Task-urile, obiceiurile, somnul, jurnalul și orarul revin la starea inițială.')}</small></span><button class="btn dng" data-act="stDo" data-id="reset" data-k="reset">${ic('trash-2')}${T('Șterge tot')}</button></div></section>
+   <p class="sver">Planner · ${T('Versiunea')} <b>${APP}</b> · ${T('creată la')} <b>${BUILD}</b></p></div>`;
 }
 const settingsDlg = () => go('setari');
 /* Șterge tot, în doi pași: confirmare, apoi întrebarea despre backup; abia butonul final șterge */
@@ -5454,13 +5499,15 @@ document.addEventListener('input', e => { const t = e.target; if (!t.dataset?.cf
 document.addEventListener('change', e => {
   const t = e.target, D = t.dataset || {}, c = Notif.c;
   if (D.cfg) { clearTimeout(cfgT); if (saveCfg(t)) t.value = fmtMin(cfg()[CFGF[D.cfg][0]]); }
-  if (D.dayend !== undefined) { flushJ(); const v = +t.value; t.blur(); commit('sfârșitul zilei', () => upd('settings', 'main', { dayEnd: v })); ui.jd = ui.sf = null; tick(); Notif.publish(); }
+  if (D.dayend !== undefined) {
+    const h = readTime(t.value.trim() === '24:00' ? '00:00' : t.value), er = $('#dend-e'); if (!h) { er.textContent = T('Scrie ora ca HH:MM, între 00:00 și 23:59.'); t.setAttribute('aria-invalid', 'true'); return; }
+    er.textContent = ''; t.removeAttribute('aria-invalid'); t.value = h; const m = toMin(h), v = m > 720 ? m - 1440 : m; if (v === cfg().dayEnd) return; flushJ(); commit('sfârșitul zilei', () => upd('settings', 'main', { dayEnd: v })); ui.jd = ui.sf = null; tick(); Notif.publish(); }
   if (D.lang !== undefined) { ui.lang = t.value; setLang(ui.lang); saveUi(); Notif.publish(); t.blur(); render(); }
   if (D.nt) { if (D.nt === 'cls') c.cls.min = t.value = Math.min(120, Math.max(1, Math.round(+t.value) || 15)); else { t.value = readTime(t.value) || ''; if (!isHM(t.value)) { t.value = c[D.nt].time; return toast(T('Scrie ora ca 21:30.')); } c[D.nt].time = t.value; } delete c.last[D.nt]; skipNow(D.nt); Notif.save(); }
   if (D.ntr) { c[D.ntr].rule = t.value; Notif.save(); }
 });
 /* o oră mutată în trecut nu sună pe loc, ci de mâine */
-function skipNow(id) { const a = Notif.at(id, today()); if (a && nMin(a) < toMin(dayHM())) Notif.c.last[id] = today(); }
+function skipNow(id) { const a = Notif.at(id, today()); if (a && nMin(a) < nNow()) Notif.c.last[id] = today(); }
 Object.assign(ACT, {
   stTh: id => { if (id !== cfg().theme) commit('temă', () => upd('settings', 'main', { theme: id })); }, stZ: id => setScale(id), stZs: id => setScale(ui.scale + +id),
   stDo: id => ({ sync: syncDlg, exp: () => { exportJson(); render(); }, copy: copyJson, imp: importDlg, reset: wipeDlg, inst: () => { if (inst) { inst.prompt(); inst = null; render(); } } })[id]?.(),
@@ -5506,19 +5553,24 @@ function flushJ() {
   for (const [k, v] of Object.entries(x)) {
     const id = k.slice(2);
     if (k === 'details') { if (n.details !== v) { n.details = v; n.du = now; ch = true; } }
-    else if (k[0] === 'g') { const g = n.groups.find(q => q.id === id); if (g && g.label !== v.trim()) { g.label = v.trim(); ch = true; } }
+    else if (k[0] === 'g') { const g = n.groups.find(q => q.id === id); if (g && g.label !== v.trim()) { g.label = v.trim(); ch = true; } else if (!g && jDraft?.grp?.id === id) jDraft.grp.label = v; }
     else if (!v.trim()) hold[k] = v; /* golit: se hotărăște la ieșirea din câmp */
-    else { const m = n.moments.find(q => q.id === id); if (m) { if (m.text !== v) { m.text = v; m.u = now; ch = true; } } else if (jDraft?.id === id && jDraft.d === d) { const { d: _, k: __, ...q } = jDraft; n.moments.push({ ...q, text: v, order: jNext(n), at: now, u: now }); jDraft = null; jFreeze(n); ch = true; } }
+    else { const m = n.moments.find(q => q.id === id); if (m) { if (m.text !== v) { m.text = v; m.u = now; ch = true; } } else if (jDraft?.id === id && jDraft.d === d) { const { d: _, k: __, after, grp, ...q } = jDraft; if (grp && !n.groups.some(g => g.id === grp.id)) n.groups.push({ ...grp, label: grp.label.trim() || 'Grupă nouă' }); n.moments.push({ ...q, text: v, z: jTop(n), order: jAfterOrd(n, after, q.groupId), at: now, u: now }); jDraft = null; jFreeze(n); ch = true; } }
   }
   if (Object.keys(hold).length) jPend = { d, ...hold }; if (ch) saveJ(d, n, true);
   $$('[data-j]').forEach(e => { if (e.dataset.d === d && e.value === x[e.dataset.j]) delete e.dataset.dirty; });
 }
+/* locul unei note noi din modul Text: imediat sub cea din care ai apăsat Enter */
+const jAfterOrd = (n, after, g) => { const l = n.moments.filter(m => (m.groupId || null) === (g || null)).sort((a, b) => a.order - b.order), i = l.findIndex(m => m.id === after); return i < 0 ? jNext(n) : l[i + 1] ? (l[i].order + l[i + 1].order) / 2 : l[i].order + .5; };
 const jNext = n => Math.max(-1, ...jAll(n).map(m => m.order || 0)) + 1, jTop = n => Math.max(0, ...jAll(n).map(m => m.z || 0)) + 1;
 const jDay = () => ui.jd || today(), jVal = (d, k, v) => jPend?.d === d && jPend[k] !== undefined ? jPend[k] : v;
+/* altă zi decât cea curentă (după ora de sfârșit a zilei) e doar de citit până apeși Modifică; ui.jUn = ziua deblocată, uitată la schimbarea zilei */
+const jLocked = (d = jDay()) => d !== today() && ui.jUn !== d;
 const jDrop0 = () => { if (!jDraft) return; if (jPend) { delete jPend['m:' + jDraft.id]; if (Object.keys(jPend).length < 2) jPend = null; } jDraft = null; };
 /* o grupă are rost cu 2 elemente; cu unul singur rămâne doar dacă are titlu */
 const jTidy = n => { n.groups = n.groups.filter(g => { const l = jAll(n).filter(m => m.groupId === g.id); if (l.length > 1 || (l.length && g.label)) return true; l.forEach(m => { jIt(n, m.id).groupId = null; }); return false; }); const fy = jB().k[1]; for (const g of n.groups) { const l = jAll(n).filter(m => m.groupId === g.id && Number.isFinite(m[fy])).map(m => jIt(n, m.id)), low = JTOP - Math.min(...l.map(m => m[fy])); if (l.length && low > 0) { const now = Date.now(); l.forEach(m => { m[fy] += low; m.u = now; }); } } return n; };
-function jEdit(label, fn, d = jDay()) {
+function jEdit(label, fn, d = jDay(), force) {
+  if (!force && jLocked(d)) { toast('Ziua e doar de citit. Apasă „Modifică” ca să o schimbi.', { label: 'Modifică', fn: () => ACT.jUn(null, d) }); return false; }
   if (typing()) document.activeElement.blur(); flushJ(); const o = get('journal', d) || JNEW(d);
   commit(label, () => { const n = jCopyRow(o); jFreeze(n); fn(n); jPut(jTidy(n)); }, d);
 }
@@ -5543,7 +5595,7 @@ function jLay(items, L = jB()) {
 function jFreeze(n) { const L = jB(), [fx, fy] = L.k; for (const m of jLay(jAll(n), L)) { const q = jIt(n, m.id); q[fx] = Math.round(m.X); q[fy] = Math.round(m.Y); if (!Number.isFinite(q.r)) q.r = m.R; } return n; }
 
 /* ---------- cretă ---------- conturul = învelitoarea convexă a elementelor, reeșantionată, tremurată puțin și netezită; apoi „desenată” din granule.
-   Aceeași sămânță pentru aceeași grupă, deci creta nu pâlpâie cât muți ceva. */
+   Aceeași sămânță pentru aceeași grupă, deci creta arată la fel după fiecare desenare. */
 let jL = { it: new Map(), gs: [] };
 function jHull(g) {
   const ms = g.ids.map(id => jL.it.get(id)).filter(Boolean); if (!ms.length) return null; const top = Math.min(...ms.map(m => m.Y)), P = [];
@@ -5555,17 +5607,29 @@ function jHull(g) {
   const xs = L.map(p => p[0]), ys = L.map(p => p[1]); return { L, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys), top };
 }
 const jIn = (h, x, y) => { let c = false; for (let i = 0, j = h.L.length - 1; i < h.L.length; j = i++) { const [a, b] = h.L[i], [p, q] = h.L[j]; if (b > y !== q > y && x < (p - a) * (y - b) / (q - b) + a) c = !c; } return c; };
-function jChalk() {
-  const cv = $('.jck'); if (!cv) return; const L = jB(), H = jH(), k = Math.min(3, (jBW / L.W || 1) * (devicePixelRatio || 1)), w = Math.round(L.W * k), h = Math.round(H * k); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; cv.style.height = H + 'px'; }
-  const c = cv.getContext('2d'); c.setTransform(k, 0, 0, k, 0, 0); c.clearRect(0, 0, L.W, H);
-  for (const g of jL.gs) {
-    const u = g.h = jHull(g); if (!u) continue; const rnd = jRnd('c' + g.id), P = u.L, hot = md?.over === g.id; c.fillStyle = chk(g.color); c.save(); c.beginPath(); P.forEach((p, i) => i % 6 ? 0 : c.lineTo(p[0], p[1])); c.closePath(); c.clip();
-    for (let o = u.x0 - (u.y1 - u.y0); o < u.x1; o += 15) { const s = rnd() * 6; let on = .6 + rnd() * .4; for (let y = u.y0; y < u.y1; y += 1.9) { if (rnd() < .02) on = .35 + rnd() * .65; const x = o + (u.y1 - y) + s; if (x < u.x0 || x > u.x1) { rnd(); continue; } c.globalAlpha = (hot ? .34 : .17) * on * (.4 + rnd()); c.fillRect(x + (rnd() - .5) * 2.4, y, 1.5, 1.5); } } c.restore();
-    /* linia: două treceri, cu apăsare inegală și goluri mici, ca pe o tablă adevărată */
-    for (const [wd, al, sh] of [[4.6, .8, 0], [2.4, .5, 3.4]]) { let pr = .8; for (let i = 0; i < P.length; i++) { const [x, y] = P[i], q = P[(i + 1) % P.length], n = Math.hypot(q[0] - x, q[1] - y) || 1, nx = -(q[1] - y) / n, ny = (q[0] - x) / n; pr = clampN(pr + (rnd() - .5) * .16, .45, 1); for (let t = 0; t < 4; t++) { const o = (rnd() + rnd() - 1) * wd * pr + sh, a = rnd(); if (a < .16) continue; c.globalAlpha = al * pr * (.45 + a * .55); const z = .8 + rnd() * 1.1; c.fillRect(x + nx * o, y + ny * o, z, z); } } } c.globalAlpha = 1;
-    const e = $(`.jgn[data-g="${CSS.escape(g.id)}"]`); if (e) { const mx = Math.min(...g.ids.map(id => jL.it.get(id)?.X ?? 1e9)); e.style.setProperty('--x', clampN(mx + 14, 8, L.W - 90)); e.style.setProperty('--y', u.top - 45); e.style.maxWidth = Math.max(110, Math.min(L.W - mx - 18, u.x1 - mx - 20)) + 'px'; }
-  }
+/* Fiecare grupă are propriul canvas, păstrat între redesenări. Granulele se scriu direct în pixeli, o singură dată; mutarea grupei întregi doar
+   translatează canvas-ul, iar când se mută un singur element, conturul lui e o linie SVG ușoară (jLite) până la eliberare. */
+const jGc = new Map();
+function jDraw(g, u, k, ox, oy) {
+  const W = Math.ceil((u.x1 - ox + 6) * k), H = Math.ceil((u.y1 - oy + 6) * k), cv = document.createElement('canvas'); cv.width = W; cv.height = H; cv.className = 'jck'; cv.style.width = W / k + 'px'; cv.style.height = H / k + 'px';
+  const P = u.L, rnd = jRnd('c' + g.id), A = new Float32Array(W * H), dot = (x, y, z, a) => { const x0 = Math.max(0, Math.round((x - ox) * k)), y0 = Math.max(0, Math.round((y - oy) * k)), n = Math.max(1, Math.round(z * k)), x1 = Math.min(W, x0 + n), y1 = Math.min(H, y0 + n); for (let j = y0; j < y1; j++) for (let i = x0, q = j * W + x0; i < x1; i++, q++) A[q] += (1 - A[q]) * a; };
+  /* hașura: linii oblice, tăiate la marginile conturului (aproape convex, deci ajung capetele fiecărui rând) */
+  const y0 = Math.floor(u.y0), R = Array.from({ length: Math.ceil(u.y1) - y0 + 2 }, () => [1e9, -1e9]); for (let i = 0; i < P.length; i++) { const [x, y] = P[i], r = R[Math.floor(y) - y0]; if (r) { r[0] = Math.min(r[0], x); r[1] = Math.max(r[1], x); } }
+  for (let o = u.x0 - (u.y1 - u.y0); o < u.x1; o += 15) { const s = rnd() * 6; let on = .6 + rnd() * .4; for (let y = u.y0; y < u.y1; y += 1.9) { if (rnd() < .02) on = .35 + rnd() * .65; const x = o + (u.y1 - y) + s, r = R[Math.floor(y) - y0]; if (!r || x < r[0] + 2 || x > r[1] - 2) continue; dot(x + (rnd() - .5) * 2.4, y, 1.5, .17 * on * (.4 + rnd())); } }
+  /* linia: două treceri, cu apăsare inegală și goluri mici, ca pe o tablă adevărată */
+  for (const [wd, al, sh] of [[4.6, .8, 0], [2.4, .5, 3.4]]) { let pr = .8; for (let i = 0; i < P.length; i++) { const [x, y] = P[i], q = P[(i + 1) % P.length], n = Math.hypot(q[0] - x, q[1] - y) || 1, nx = -(q[1] - y) / n, ny = (q[0] - x) / n; pr = clampN(pr + (rnd() - .5) * .16, .45, 1); for (let t = 0; t < 4; t++) { const o = (rnd() + rnd() - 1) * wd * pr + sh, a = rnd(); if (a < .16) continue; dot(x + nx * o, y + ny * o, .8 + rnd() * 1.1, al * pr * (.45 + a * .55)); } } }
+  const c = cv.getContext('2d'), im = c.createImageData(W, H), D = im.data, h = chk(g.color), [r, v, b] = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)); for (let i = 0, q = 0; i < A.length; i++, q += 4) if (A[i]) { D[q] = r; D[q + 1] = v; D[q + 2] = b; D[q + 3] = A[i] * 255; } c.putImageData(im, 0, 0); return cv;
 }
+function jTitleAt(g) { const u = g.h, e = $(`.jgn[data-g="${CSS.escape(g.id)}"]`); if (!e || !u) return; const L = jB(), mx = Math.min(...g.ids.map(id => jL.it.get(id)?.X ?? 1e9)); e.style.setProperty('--x', clampN(mx + 14, 8, L.W - 90)); e.style.setProperty('--y', u.top - 45); e.style.maxWidth = Math.max(110, Math.min(L.W - mx - 18, u.x1 - mx - 20)) + 'px'; }
+function jChalk() {
+  const box = $('.jcks'); if (!box) return; const k = Math.round(Math.min(2.5, (jBW / jB().W || 1) * (devicePixelRatio || 1)) * 100) / 100, live = new Set();
+  for (const g of jL.gs) {
+    const u = g.h = jHull(g); if (!u) continue; live.add(g.id); const ms = g.ids.map(id => jL.it.get(id)).filter(Boolean), mx = Math.min(...ms.map(m => m.X)), my = Math.min(...ms.map(m => m.Y)), ox = Math.floor(u.x0 - 6), oy = Math.floor(u.y0 - 6), key = [g.color, k, ...ms.map(m => [m.X - mx, m.Y - my, m.S].map(Math.round))].join();
+    let c = jGc.get(g.id); if (c?.key !== key) { c?.cv.remove(); jGc.set(g.id, c = { key, cv: jDraw(g, u, k, ox, oy) }); } c.x = ox; c.y = oy; c.cv.hidden = false; c.cv.style.transform = `translate(${ox}px,${oy}px)`; if (c.cv.parentNode !== box) box.append(c.cv); jTitleAt(g);
+  }
+  for (const [id, c] of jGc) if (!live.has(id)) { c.cv.remove(); jGc.delete(id); }
+}
+const jLite = (u, c) => { const p = $('.jlt path'); if (!p) return; let d = ''; if (u) for (let i = 0; i < u.L.length; i += 6) d += `${i ? 'L' : 'M'}${u.L[i][0].toFixed(1)} ${u.L[i][1].toFixed(1)}`; p.setAttribute('d', d && d + 'Z'); if (c) p.style.stroke = c; };
 const jH = () => Math.max(jB().H, ...[...jL.it.values()].map(m => m.Y + m.S + 44));
 /* fontul coboară până încape tot textul; sub limita lizibilă, restul se estompează și se citește la editare */
 const jFz = new Map();
@@ -5576,7 +5640,7 @@ function jFit() {
   const H = jH(); s.style.width = jB().W + 'px'; s.style.height = H + 'px'; s.style.transform = `scale(${w / jB().W})`; s.parentElement.style.height = H * w / jB().W + 'px'; jFonts(); jChalk();
 }
 const jRO = 'ResizeObserver' in window ? new ResizeObserver(() => { const p = $('.jstage')?.parentElement; if (p && Math.abs(p.clientWidth - jBW) > .5) jFit(); }) : null;
-function jAfter() { jRO?.disconnect(); const s = $('.jstage'); if (!s) return; jFit(); jRO?.observe(s.parentElement); }
+function jAfter() { if (ui.view !== 'jurnal') return jRO?.disconnect(); jRO?.disconnect(); const s = $('.jstage'); if (!s) return; jFit(); jRO?.observe(s.parentElement); }
 document.fonts?.ready.then(() => { jFz.clear(); jFonts(); });
 
 /* ---------- desene cu contur alb (die-cut) ---------- */
@@ -5601,7 +5665,7 @@ async function addPic(file) {
   } catch (e) { throw e.message?.startsWith('Spațiul') ? e : Error('Imaginea nu a putut fi citită.'); } finally { URL.revokeObjectURL(url); }
 }
 function pickFile(cb) { const i = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/png,image/webp,image/svg+xml,image/jpeg' }); i.hidden = true; document.body.append(i); i.onchange = async () => { const f = i.files[0]; i.remove(); if (f) try { cb(await addPic(f)); } catch (e) { toast(e.message); } }; i.oncancel = () => i.remove(); i.click(); }
-function addArt(a) { const id = uid(); jEdit('sticker nou', n => { const now = Date.now(); n.stickers.push({ id, ...a, s: 1, groupId: null, order: jNext(n), z: jTop(n), r: jNewR(), at: now, u: now }); jFreeze(n); }); jShow(id); }
+function addArt(a) { const id = uid(); jEdit('sticker nou', n => { const now = Date.now(); n.stickers.push({ id, s: 1, groupId: null, ...a, order: jNext(n), z: jTop(n), r: jNewR(), at: now, u: now }); jFreeze(n); }); jShow(id); }
 function jShow(id) { paint(); const e = $(`.jit[data-it="${CSS.escape(id)}"]`); if (!e) return; e.scrollIntoView({ block: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); if (!calm()) $('.jp', e).animate([{ transform: 'translateY(-16px) scale(1.14)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 200, easing: 'cubic-bezier(.2,.8,.3,1)' }); }
 function emoDlg() {
   const own = () => all('pics').filter(p => !p.hidden).map(p => `<span class="ego"><button type="button" data-p="${esc(p.id)}" title="${esc(p.name)}" aria-label="${esc(p.name)}"><img src="${p.src}" alt=""></button><button type="button" class="egx" data-px="${esc(p.id)}" aria-label="Scoate ${esc(p.name)} din listă">${ic('x', 's')}</button></span>`).join('');
@@ -5611,27 +5675,29 @@ function emoDlg() {
 }
 
 /* ---------- tabla ---------- */
-function itHtml(m, sel) {
+function itHtml(m, sel, lk) {
   const nm = m.k === 'm' ? 'Momento: ' + (m.text || 'gol').slice(0, 60) : 'Sticker: ' + picName(m), on = sel?.includes(m.id);
-  return `<div class="jit ${m.k === 'm' ? `jmom sh-${m.shape || 'square'} c-${m.color}` : 'jart'} ${on ? 'on' : ''}" data-it="${esc(m.id)}" tabindex="0" role="${sel ? 'checkbox' : 'group'}" ${sel ? `aria-checked="${!!on}"` : ''} aria-label="${esc(nm)}" style="--x:${m.X};--y:${m.Y};--s:${m.S};--r:${m.R};z-index:${m.z || 0}"><div class="jp">${m.k === 'm' ? `<i class="jbg"></i><div class="jtx0">${esc(m.text || '')}</div>` : `<img src="${picSrc(m)}" alt="" draggable="false">`}</div>${sel ? `<i class="jck1">${ic('check', 's')}</i>` : `<button class="jmo3" data-act="jMenu" data-id="${esc(m.id)}" tabindex="-1" aria-label="Opțiuni" aria-haspopup="menu">${ic('ellipsis-vertical', 's')}</button>`}</div>`;
+  return `<div class="jit ${m.k === 'm' ? `jmom sh-${m.shape || 'square'} c-${m.color}` : 'jart'} ${on ? 'on' : ''}" data-it="${esc(m.id)}" tabindex="0" role="${sel ? 'checkbox' : 'group'}" ${sel ? `aria-checked="${!!on}"` : ''} aria-label="${esc(nm)}" style="--x:${m.X};--y:${m.Y};--s:${m.S};--r:${m.R};z-index:${m.z || 0}"><div class="jp">${m.k === 'm' ? `<i class="jbg"></i><div class="jtx0">${esc(m.text || '')}</div>` : `<img src="${picSrc(m)}" alt="" draggable="false">`}</div>${sel ? `<i class="jck1">${ic('check', 's')}</i>` : lk ? '' : `<button class="jmo3" data-act="jMenu" data-id="${esc(m.id)}" tabindex="-1" aria-label="Opțiuni" aria-haspopup="menu">${ic('ellipsis-vertical', 's')}</button>`}</div>`;
 }
-function dialHtml(d, v) {
+function dialHtml(d, v, lk) {
   const arc = i => { const a = Math.PI * (1 - i / 5) - .035, b = Math.PI * (1 - (i + 1) / 5) + .035, p = t => `${(100 + 80 * Math.cos(t)).toFixed(1)} ${(100 - 80 * Math.sin(t)).toFixed(1)}`; return `<path d="M${p(a)}A80 80 0 0 1 ${p(b)}" stroke="${MOODC[i]}" class="${v === i + 1 ? 'on' : ''}"/>`; };
-  return `<div class="jdial ${v ? '' : 'nov'}" data-d="${d}" data-v="${v || ''}" role="slider" tabindex="0" aria-label="Dispoziția zilei" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${v || 3}" aria-valuetext="${v ? MOOD[v - 1] : 'nealeasă'}" style="--mc:${v ? MOODC[v - 1] : '#8a8f9c'};--a:${((v || 3) - 3) * 36}deg"><svg viewBox="0 0 200 112" aria-hidden="true">${[0, 1, 2, 3, 4].map(arc).join('')}<g class="jkn"><path d="M100 98V44"/><circle cx="100" cy="20" r="12"/></g><circle cx="100" cy="100" r="7" class="jpv"/></svg><div class="jml"><span>${ic(FACE[(v || 3) - 1])}</span><b>${v ? MOOD[v - 1] : 'Cum a fost?'}</b></div></div>`;
+  return `<div class="jdial ${v ? '' : 'nov'}" data-d="${d}" data-v="${v || ''}" role="slider" tabindex="${lk ? -1 : 0}" ${lk ? 'aria-disabled="true"' : ''} aria-label="Dispoziția zilei" aria-valuemin="1" aria-valuemax="5" aria-valuenow="${v || 3}" aria-valuetext="${v ? MOOD[v - 1] : 'nealeasă'}" style="--mc:${v ? MOODC[v - 1] : '#8a8f9c'};--a:${((v || 3) - 3) * 36}deg"><svg viewBox="0 0 200 112" aria-hidden="true">${[0, 1, 2, 3, 4].map(arc).join('')}<g class="jkn"><path d="M100 98V44"/><circle cx="100" cy="20" r="12"/></g><circle cx="100" cy="100" r="7" class="jpv"/></svg><div class="jml"><span>${ic(FACE[(v || 3) - 1])}</span><b>${v ? MOOD[v - 1] : 'Cum a fost?'}</b></div></div>`;
 }
+const lockHtml = d => d === today() ? '' : `<div class="jlk">${ic(jLocked(d) ? 'lock' : 'lock-open', 's')}<span>${jLocked(d) ? 'Zi trecută, doar de citit' : 'Modifici o zi trecută'}</span><button class="btn" data-act="jUn" data-d="${d}">${jLocked(d) ? 'Modifică' : 'Gata'}</button></div>`;
 function boardHtml(d) {
-  const j = get('journal', d) || JNEW(d), its = jAll(j); if (jDraft?.d === d) its.push(jDraft); const l = jLay(its), sel = ui.jSel, tr = j.trash.length, one = (a, i, n, x = '') => `<button class="jtb ${x}" data-act="${a}" title="${n}" aria-label="${n}">${ic(i)}</button>`;
+  const j = get('journal', d) || JNEW(d), its = jAll(j); if (jDraft?.d === d) its.push(jDraft); const l = jLay(its), sel = ui.jSel, lk = jLocked(d), tr = jTrash().length, one = (a, i, n, x = '') => `<button class="jtb ${x}" ${lk && a !== 'jTxt' ? 'disabled' : ''} data-act="${a}" title="${n}" aria-label="${n}">${ic(i)}</button>`;
   jL = { it: new Map(l.map(m => [m.id, m])), gs: j.groups.map(g => ({ ...g, ids: l.filter(m => m.groupId === g.id).map(m => m.id) })).filter(g => g.ids.length) }; const open = !!ui.jDet, det = jVal(d, 'details', j.details);
-  return `<div class="tabla"><div class="jtop"><div class="jwr ${sel ? 'sel' : ''}"><div class="jstage"><canvas class="jck" aria-hidden="true"></canvas>${jL.gs.map(g => `<div class="jgn" data-g="${esc(g.id)}" tabindex="0" role="group" aria-label="Grupa ${esc(g.label || 'fără titlu')}" style="--c:${chk(g.color)}"><span class="${g.label ? '' : 'no'}">${esc(jVal(d, 'g:' + g.id, g.label) || 'titlu')}</span></div>`).join('')}${l.map(m => itHtml(m, sel)).join('')}</div>
-   ${its.length ? '' : `<div class="jnone"><button class="jnb" data-act="jAdd">${ic('plus', 's')}Primul Momento</button></div>`}</div>
-   <div class="jtools" role="toolbar" aria-label="Unelte" aria-orientation="vertical">${one('jAdd', 'sticky-note', 'Adaugă un Momento', 'mom')}${one('jEmo', 'smile-plus', 'Adaugă un sticker')}${one('jImg', 'image-plus', 'Încarcă o imagine proprie')}${its.length > 1 ? one('jSelOn', 'group', 'Grupează cu cretă', sel ? 'on' : '') : ''}${its.length ? one('jStraight', 'ruler', 'Îndreaptă tot / înclină la loc') : ''}${one('jTxt', 'align-left', 'Mod Text')}<button class="jtb jbin ${tr ? 'has' : ''}" data-act="jBin" title="Coșul zilei" aria-label="Coșul zilei: ${pl(tr, 'element', 'elemente')}">${ic('trash-2')}${tr ? `<em>${tr}</em>` : ''}</button></div></div>
-  ${sel ? `<div class="jselb"><span>${sel.length < 2 ? 'Alege ce ține împreună' : pl(sel.length, 'element ales', 'elemente alese')}</span><button class="btn" data-act="jSelOff">Renunță</button><button class="btn pri" data-act="jSelOk" ${sel.length < 2 ? 'disabled' : ''}>Grupează</button></div>` : ''}<div class="jlow ${open ? 'open' : ''}">${dialHtml(d, j.mood)}<div class="jmath"><textarea class="jmt" data-j="details" data-d="${d}" data-fid="jt-${d}" ${open ? 'data-grow="312"' : ''} placeholder="Notițe mai lungi…" aria-label="Notițele zilei">${esc(det)}</textarea><button class="jex" data-act="jDet" aria-expanded="${open}" title="${open ? 'Micșorează foaia' : 'Extinde foaia'}" aria-label="${open ? 'Micșorează foaia' : 'Extinde foaia'}">${ic(open ? 'minimize-2' : 'maximize-2', 's')}</button></div></div></div>`;
+  return `<div class="tabla ${lk ? 'lock' : ''}">${lockHtml(d)}<div class="jtop"><div class="jwr ${sel ? 'sel' : ''}"><div class="jstage"><div class="jcks" aria-hidden="true"></div><svg class="jlt" aria-hidden="true"><path/></svg>${jL.gs.map(g => `<div class="jgn" data-g="${esc(g.id)}" tabindex="0" role="group" aria-label="Grupa ${esc(g.label || 'fără titlu')}" style="--c:${chk(g.color)}"><span class="${g.label ? '' : 'no'}">${esc(jVal(d, 'g:' + g.id, g.label) || 'titlu')}</span></div>`).join('')}${l.map(m => itHtml(m, sel, lk)).join('')}</div>
+   ${its.length ? '' : `<div class="jnone">${lk ? '<p>Nimic pe tablă în această zi.</p>' : `<button class="jnb" data-act="jAdd">${ic('plus', 's')}Primul Momento</button>`}</div>`}</div>
+   <div class="jtools" role="toolbar" aria-label="Unelte" aria-orientation="vertical">${one('jAdd', 'sticky-note', 'Adaugă un Momento', 'mom')}${one('jEmo', 'smile-plus', 'Adaugă un sticker')}${one('jImg', 'image-plus', 'Încarcă o imagine proprie')}${its.length > 1 ? one('jSelOn', 'group', 'Grupează cu cretă', sel ? 'on' : '') : ''}${its.length ? one('jStraight', 'ruler', 'Îndreaptă tot / înclină la loc') : ''}${one('jTxt', 'align-left', 'Mod Text')}<button class="jtb jbin ${tr ? 'has' : ''}" data-act="jBin" title="Coș" aria-label="Coș: ${pl(tr, 'element', 'elemente')}">${ic('trash-2')}${tr ? `<em>${tr}</em>` : ''}</button></div></div>
+  ${sel ? `<div class="jselb"><span>${sel.length < 2 ? 'Alege ce ține împreună' : pl(sel.length, 'element ales', 'elemente alese')}</span><button class="btn" data-act="jSelOff">Renunță</button><button class="btn pri" data-act="jSelOk" ${sel.length < 2 ? 'disabled' : ''}>Grupează</button></div>` : ''}<div class="jlow ${open ? 'open' : ''}">${dialHtml(d, j.mood, lk)}<div class="jmath"><textarea ${lk ? 'readonly' : ''} class="jmt" data-j="details" data-d="${d}" data-fid="jt-${d}" ${open ? 'data-grow="312"' : ''} placeholder="Notițe mai lungi…" aria-label="Notițele zilei">${esc(det)}</textarea><button class="jex" data-act="jDet" aria-expanded="${open}" title="${open ? 'Micșorează foaia' : 'Extinde foaia'}" aria-label="${open ? 'Micșorează foaia' : 'Extinde foaia'}">${ic(open ? 'minimize-2' : 'maximize-2', 's')}</button></div></div></div>`;
 }
 
 /* ---------- editare direct pe bilețel ---------- */
 function jWrite(id) {
+  if (ui.jMode === 'text') return $(`[data-j="m:${CSS.escape(id)}"]`)?.focus(); if (jLocked()) return;
   const n = $(`.jit[data-it="${CSS.escape(id)}"]`), m = jL.it.get(id); if (!n || m?.k !== 'm' || $('textarea', n)) return; const d = jDay(), t = document.createElement('textarea'), box = $('.jtx0', n), was = m.text || '';
-  Object.assign(t, { className: 'jta', value: jVal(d, 'm:' + id, was), placeholder: 'Un moment din zi…' }); Object.assign(t.dataset, { j: 'm:' + id, d, fid: 'm-' + id }); t.setAttribute('aria-label', 'Text Momento'); n.classList.add('ed'); $('.jp', n).append(t);
+  Object.assign(t, { className: 'jta', value: jVal(d, 'm:' + id, was), placeholder: 'Un moment din zi…' }); Object.assign(t.dataset, { j: 'm:' + id, d, fid: 'm-' + id }); t.setAttribute('aria-label', 'Text Momento. Enter salvează, Shift+Enter rând nou'); t.enterKeyHint = 'done'; t.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); e.stopPropagation(); t.blur(); } }; n.classList.add('ed'); $('.jp', n).append(t);
   const fit = () => { box.textContent = t.value + (t.value.endsWith('\n') ? ' ' : ''); t.style.fontSize = jFont(box, jNar() ? 17 : 20, jNar() ? 14 : 12) + 'px'; }; fit(); t.oninput = fit; t.focus({ preventScroll: true }); t.setSelectionRange(t.value.length, t.value.length); setTimeout(() => t.isConnected && n.scrollIntoView({ block: 'nearest' }), 60);
   t.onblur = () => {
     if (!t.isConnected) return; const v = t.value; flushJ(); n.classList.remove('ed'); t.remove(); const k = 'm:' + id; if (jPend) { delete jPend[k]; if (Object.keys(jPend).length < 2) jPend = null; }
@@ -5641,43 +5707,49 @@ function jWrite(id) {
   };
 }
 function jTitle(g) {
+  if (ui.jMode === 'text') return $(`[data-j="g:${CSS.escape(g)}"]`)?.focus(); if (jLocked()) return;
   const n = $(`.jgn[data-g="${CSS.escape(g)}"]`), o = jL.gs.find(x => x.id === g); if (!n || !o || $('input', n)) return; const t = document.createElement('input'), d = jDay(), s = $('span', n); Object.assign(t, { className: 'jgi', value: jVal(d, 'g:' + g, o.label), maxLength: 60, placeholder: 'titlul grupei', autocomplete: 'off' }); Object.assign(t.dataset, { j: 'g:' + g, d, fid: 'g-' + g }); t.setAttribute('aria-label', 'Titlul grupei'); s.hidden = true; n.append(t); const w = () => { t.style.width = Math.max(9, t.value.length + 2) + 'ch'; }; w(); t.oninput = w; t.focus({ preventScroll: true });
   t.onblur = () => { if (!t.isConnected) return; flushJ(); t.remove(); s.hidden = false; render(); };
 }
 document.addEventListener('keydown', e => {
   const t = e.target, x = t.closest?.('.tabla'); if (e.key === 'Escape' && !menuOpen() && !$('dialog[open]')) { if (md) { e.stopPropagation(); return mdEnd(false); } if (x && t.dataset.j) { e.stopPropagation(); return t.blur(); } if (ui.jSel) { e.stopPropagation(); return ACT.jSelOff(); } }
-  if (!x || t.matches('textarea')) return; if (t.matches('.jgi')) { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } return; }
+  if (!x || t.matches('textarea') || !t.closest('.jtop,.jlow') || jLocked()) return; if (t.matches('.jgi')) { if (e.key === 'Enter') { e.preventDefault(); t.blur(); } return; }
   if (t.matches('.jdial')) { const v = +t.dataset.v || 3, n = { ArrowLeft: v - 1, ArrowDown: v - 1, ArrowRight: v + 1, ArrowUp: v + 1, Home: 1, End: 5 }[e.key]; if (n) { e.preventDefault(); e.stopPropagation(); setMood(t, clampN(n, 1, 5)); } return; }
   const id = t.dataset.it, g = t.dataset.g, a = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }[e.key]; if (!t.matches('.jit,.jgn')) return;
   if (a) { e.preventDefault(); e.stopPropagation(); const ids = g ? jL.gs.find(o => o.id === g).ids : [id]; jMove(ids, a[0], a[1]); paint(); $(g ? `.jgn[data-g="${CSS.escape(g)}"]` : `.jit[data-it="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); }
-  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); jTap(t); } else if (e.key === 'Delete' && id) { e.stopPropagation(); jToss([id]); }
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); jTap(t); } else if (e.key === 'Delete' && id) { e.stopPropagation(); jToss([id]); } else if (id && LKEY[e.key]) { e.preventDefault(); e.stopPropagation(); jLayer(id, LKEY[e.key]); paint(); $(`.jit[data-it="${CSS.escape(id)}"]`)?.focus({ preventScroll: true }); }
 }, true);
-const jTap = n => { const id = n.dataset.it; if (n.dataset.g) return ui.jSel ? 0 : jTitle(n.dataset.g); if (ui.jSel) { ui.jSel = ui.jSel.includes(id) ? ui.jSel.filter(x => x !== id) : [...ui.jSel, id]; return render(); } jL.it.get(id)?.k === 'm' ? jWrite(id) : openMenu(n, itItems(id)); };
+const LKEY = { ']': 'up', '[': 'down', '}': 'top', '{': 'bottom' };
+const jTap = n => { if (jLocked()) return; const id = n.dataset.it; if (n.dataset.g) return ui.jSel ? 0 : jTitle(n.dataset.g); if (ui.jSel) { ui.jSel = ui.jSel.includes(id) ? ui.jSel.filter(x => x !== id) : [...ui.jSel, id]; return render(); } jL.it.get(id)?.k === 'm' ? jWrite(id) : openMenu(n, itItems(id)); };
 let mdClick = 0; document.addEventListener('click', e => { if (e.target.closest?.('[data-act]')) return; const n = e.target.closest?.('.jit,.jgn'); if (!n || e.target.matches('textarea,input') || Date.now() - mdClick < 350 || menuOpen()) return; jTap(n); });
 
-/* ---------- mutare ---------- mouse: imediat; deget: ții puțin (170 ms) sau tragi pe orizontală, iar o trecere rapidă pe verticală derulează pagina.
-   În timpul tragerii pagina nu se redesenează: se schimbă doar pozițiile (--x, --y), hârtia se înclină după viteză, creta se recalculează. */
+/* ---------- mutare ---------- mouse: imediat; deget: ții 230 ms (bilețelul se ridică, telefonul vibrează scurt) sau tragi
+   pe orizontală; o trecere rapidă pe verticală derulează pagina. Ridicat și nemișcat până la 950 ms → se deschide meniul; ridicat și lăsat → nimic. Stratul nu se schimbă la mutare.
+   În timpul tragerii pagina nu se redesenează: se schimbă doar pozițiile (--x, --y), hârtia se înclină după viteză, iar creta e înlocuită de un contur ușor. */
 let md = null;
 /* deplasarea permisă: aceeași pentru toate elementele mutate, ca o grupă să nu se strângă la margine; o grupă lasă loc sus pentru titlu */
 const JTOP = 56, jLim = (l, dx, dy, W) => [clampN(dx, Math.max(...l.map(m => Math.min(0, -8 - m.X))), Math.min(...l.map(m => Math.max(0, W - m.S + 8 - m.X)))), Math.max(dy, Math.max(...l.map(m => Math.min(0, (m.groupId ? JTOP : -4) - m.Y))))];
-function jMove(ids, dx, dy, grp) { const L = jB(), [fx, fy] = L.k; jEdit('mutare pe tablă', n => { const now = Date.now(), z = jTop(n), l = ids.map(id => jIt(n, id)).filter(Boolean).sort((a, b) => (a.z || 0) - (b.z || 0)); l.forEach((m, i) => { m[fx] = Math.round(m[fx] + dx); m[fy] = Math.round(m[fy] + dy); m.z = z + i; m.u = now; if (grp) m.groupId = grp; }); }); }
+function jMove(ids, dx, dy, grp) { const L = jB(), [fx, fy] = L.k; jEdit('mutare pe tablă', n => { const now = Date.now(); ids.map(id => jIt(n, id)).filter(Boolean).forEach(m => { m[fx] = Math.round(m[fx] + dx); m[fy] = Math.round(m[fy] + dy); m.u = now; if (grp) m.groupId = grp; }); }); }
 const inR = (r, x, y, p = 0) => x > r.left - p && x < r.right + p && y > r.top - p && y < r.bottom + p;
 function mdLift() {
-  if (!md || md.on) return; const S = $('#scroll'); md.on = true; md.s = S.scrollTop; md.k = jBW / jB().W; md.ns = md.ids.map(id => $(`.jit[data-it="${CSS.escape(id)}"]`)); md.o = md.ids.map(id => { const m = jL.it.get(id); return [m.X, m.Y]; }); const zs = Math.max(0, ...[...jL.it.values()].map(m => m.z || 0)); md.ns.forEach((n, i) => { n.classList.add('up'); n.style.zIndex = zs + 1 + i; }); document.body.classList.add('k-move'); $('.tabla').classList.add('mv'); if (md.touch) try { navigator.vibrate?.(8); } catch {} requestAnimationFrame(mdLoop);
+  if (!md || md.on) return; const S = $('#scroll'); md.on = true; md.s = S.scrollTop; md.k = jBW / jB().W; md.ns = md.ids.map(id => $(`.jit[data-it="${CSS.escape(id)}"]`)); md.o = md.ids.map(id => { const m = jL.it.get(id); return [m.X, m.Y]; }); const zs = Math.max(0, ...[...jL.it.values()].map(m => m.z || 0)); md.ns.forEach((n, i) => { n.classList.add('up'); n.style.zIndex = zs + 1 + i; }); document.body.classList.add('k-move'); $('.tabla').classList.add('mv'); if (md.touch) try { navigator.vibrate?.(8); } catch {}
+  md.bR = $('.jbin')?.getBoundingClientRect(); md.own = jL.gs.find(g => g.ids.includes(md.ids[0])); if (md.own && !md.g) { const c = jGc.get(md.own.id); if (c) c.cv.hidden = true; jLite(md.own.h, chk(md.own.color)); } requestAnimationFrame(mdLoop);
 }
 function mdMove(e) {
-  md.e = { x: e.clientX, y: e.clientY }; if (md.on) return; const dx = Math.abs(e.clientX - md.X), dy = Math.abs(e.clientY - md.Y);
-  if (!md.touch) { if (Math.hypot(dx, dy) > 4) mdLift(); } else if (dx > 9 && dx > dy) mdLift(); else if (dy > 9) mdStop();
+  md.e = { x: e.clientX, y: e.clientY }; if (md.on) { if (lp && Math.hypot(e.clientX - md.X, e.clientY - md.Y) > 5) { clearTimeout(lp.t); lp.skip = true; } return; } const dx = Math.abs(e.clientX - md.X), dy = Math.abs(e.clientY - md.Y);
+  if (!md.touch) { if (Math.hypot(dx, dy) > 4) mdLift(); } else if (dx > 12 && dx > dy * 1.3) mdLift(); else if (dy > 9) mdStop();
 }
 const mdStop = () => { clearTimeout(md?.t); md = null; };
 function mdLoop() {
   if (!md?.on) return; if (menuOpen()) return mdEnd(false); const S = $('#scroll'), r = S.getBoundingClientRect(), y = md.e.y, b = Math.min(r.bottom, innerHeight) - (innerWidth <= 820 ? 84 : 24), v = y < r.top + 46 ? -Math.min(12, (r.top + 46 - y) / 4) : y > b ? Math.min(12, (y - b) / 4) : 0; if (v) S.scrollTop += v;
   const L = jB(), dx = (md.e.x - md.X) / md.k, dy = (md.e.y - md.Y + S.scrollTop - md.s) / md.k; md.vx = (md.vx || 0) * .78 + (dx - (md.dx ?? dx)) * .22; md.vy = (md.vy || 0) * .78 + (dy - (md.dy ?? dy)) * .22; const same = md.dx === dx && md.dy === dy && Math.abs(md.vx) + Math.abs(md.vy) < .02;
   if (!same) {
-    md.dx = dx; md.dy = dy; const [ax, ay] = md.a = jLim(md.ids.map((id, i) => ({ ...jL.it.get(id), X: md.o[i][0], Y: md.o[i][1] })), dx, dy, L.W); md.ids.forEach((id, i) => { const m = jL.it.get(id); m.X = md.o[i][0] + ax; m.Y = md.o[i][1] + ay; const n = md.ns[i]; n.style.setProperty('--x', m.X); n.style.setProperty('--y', m.Y); if (!calm()) $('.jp', n).style.transform = `perspective(600px) translateY(-5px) rotateX(${clampN(-md.vy * 1.1, -14, 14)}deg) rotateY(${clampN(md.vx * 1.1, -16, 16)}deg) rotate(${clampN(md.vx * .55, -8, 8)}deg) scale(1.05)`; });
-    const bin = $('.jbin'), ob = !md.g && bin && inR(bin.getBoundingClientRect(), md.e.x, md.e.y, 10); bin?.classList.toggle('over', !!ob); md.bin = ob; const was = md.over; md.over = null; if (!md.g && !ob) { const m = jL.it.get(md.ids[0]); if (!m.groupId) md.over = jL.gs.find(g => g.h && jIn(g.h, m.X + m.S / 2, m.Y + m.S / 2))?.id || null; }
+    md.dx = dx; md.dy = dy; const [ax, ay] = md.a = jLim(md.ids.map((id, i) => ({ ...jL.it.get(id), X: md.o[i][0], Y: md.o[i][1] })), dx, dy, L.W); md.ids.forEach((id, i) => { const m = jL.it.get(id); m.X = md.o[i][0] + ax; m.Y = md.o[i][1] + ay; const n = md.ns[i]; n.style.setProperty('--x', m.X); n.style.setProperty('--y', m.Y); if (!calm() && md.ids.length < 6) $('.jp', n).style.transform = `perspective(600px) translateY(-5px) rotateX(${clampN(-md.vy * 1.1, -14, 14)}deg) rotateY(${clampN(md.vx * 1.1, -16, 16)}deg) rotate(${clampN(md.vx * .55, -8, 8)}deg) scale(1.05)`; });
+    const bin = $('.jbin'), sy = S.scrollTop - md.s, ob = !md.g && bin && inR(md.bR, md.e.x, md.e.y + sy, 10); bin?.classList.toggle('over', !!ob); md.bin = ob; const was = md.over; md.over = null; if (!md.g && !ob) { const m = jL.it.get(md.ids[0]); if (!m.groupId) md.over = jL.gs.find(g => g.h && jIn(g.h, m.X + m.S / 2, m.Y + m.S / 2))?.id || null; }
     /* tabla nu crește în timpul tragerii (ar împinge coșul și foaia de sub deget); crește la așezare */
-    if (jL.gs.length && (was !== md.over || jL.gs.some(g => g.ids.some(id => md.ids.includes(id))))) jChalk();
+    if (md.g) { const c = jGc.get(md.g), u = md.own.h, t = $(`.jgn[data-g="${CSS.escape(md.g)}"]`); if (c) c.cv.style.transform = `translate(${c.x + ax}px,${c.y + ay}px)`; if (t) { md.t0 ??= [+t.style.getPropertyValue('--x'), +t.style.getPropertyValue('--y')]; t.style.setProperty('--x', md.t0[0] + ax); t.style.setProperty('--y', md.t0[1] + ay); } }
+    else if (md.own) { md.own.h = jHull(md.own); jLite(md.own.h); jTitleAt(md.own); }
+    else if (was !== md.over) { const g = jL.gs.find(x => x.id === md.over); jLite(g?.h, g && chk(g.color)); }
   }
   requestAnimationFrame(mdLoop);
 }
@@ -5687,11 +5759,11 @@ function mdEnd(ok) {
   if (lean && !calm()) m.ids.forEach(id => $(`.jit[data-it="${CSS.escape(id)}"] .jp`)?.animate([{ transform: lean }, { transform: 'perspective(600px) scale(.985)', offset: .6 }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }));
 }
 document.addEventListener('pointerdown', e => {
-  if (md) return mdEnd(false); const n = e.target.closest?.('.jit,.jgn'); if (!n || e.button || !e.isPrimary || ui.jSel || e.target.closest('textarea,input,button')) return; if (typing() && !n.contains(document.activeElement)) document.activeElement.blur(); const g = n.dataset.g, id = n.dataset.it; if ((id && jDraft?.id === id) || (!g && !jL.it.has(id))) return; const touch = e.pointerType !== 'mouse'; if (!touch) e.preventDefault();
-  md = { ids: g ? [...jL.gs.find(x => x.id === g).ids] : [id], g, X: e.clientX, Y: e.clientY, e: { x: e.clientX, y: e.clientY }, pid: e.pointerId, touch, on: false }; if (touch) md.t = setTimeout(mdLift, 170);
+  if (md) return mdEnd(false); const n = e.target.closest?.('.jit,.jgn'); if (!n || jLocked() || e.button || !e.isPrimary || ui.jSel || e.target.closest('textarea,input,button')) return; if (typing() && !n.contains(document.activeElement)) document.activeElement.blur(); const g = n.dataset.g, id = n.dataset.it; if ((id && jDraft?.id === id) || (!g && !jL.it.has(id))) return; const touch = e.pointerType !== 'mouse'; if (!touch) e.preventDefault();
+  md = { ids: g ? [...jL.gs.find(x => x.id === g).ids] : [id], g, X: e.clientX, Y: e.clientY, e: { x: e.clientX, y: e.clientY }, pid: e.pointerId, touch, on: false }; if (touch) md.t = setTimeout(mdLift, 230);
 });
 document.addEventListener('pointermove', e => { if (md && e.pointerId === md.pid) mdMove(e); });
-document.addEventListener('pointerup', e => { if (md && e.pointerId === md.pid) { if (md.on && md.touch && md.dx === undefined) md.on = false, md.ns.forEach(n => n.classList.remove('up')), document.body.classList.remove('k-move'), $('.tabla').classList.remove('mv'); mdEnd(true); } });
+document.addEventListener('pointerup', e => { if (md && e.pointerId === md.pid) { if (md.on && md.touch && md.dx === undefined) mdEnd(false); else mdEnd(true); } });
 document.addEventListener('pointercancel', e => { if (md && e.pointerId === md.pid) mdEnd(false); }); addEventListener('blur', e => { if (e.target === window) mdEnd(false); });
 document.addEventListener('touchmove', e => { if (md?.on && e.cancelable) e.preventDefault(); }, { passive: false }); document.addEventListener('selectstart', e => { if (md) e.preventDefault(); });
 
@@ -5707,35 +5779,49 @@ function jCrumple(ids) {
   });
 }
 function jToss(ids) {
-  jCrumple(ids); jEdit('aruncare la coș', n => { const now = Date.now(); for (const id of ids) { const m = jIt(n, id); if (!m) continue; const k = n.moments.includes(m) ? 'm' : 'a'; n.moments = n.moments.filter(x => x !== m); n.stickers = n.stickers.filter(x => x !== m); n.gone[id] = now; n.trash = [{ ...m, k, del: now }, ...n.trash.filter(x => x.id !== id)]; } });
-  toast(ids.length > 1 ? 'Mutate în coșul zilei.' : 'Mutat în coșul zilei.', { label: 'Anulează', fn: undo });
+  if (jLocked()) return jEdit(''); jCrumple(ids); jEdit('aruncare la coș', n => { const now = Date.now(); for (const id of ids) { const m = jIt(n, id); if (!m) continue; const k = n.moments.includes(m) ? 'm' : 'a'; n.moments = n.moments.filter(x => x !== m); n.stickers = n.stickers.filter(x => x !== m); n.gone[id] = now; n.trash = [{ ...m, k, del: now }, ...n.trash.filter(x => x.id !== id)]; } });
+  toast(ids.length > 1 ? 'Mutate în coș.' : 'Mutat în coș.', { label: 'Anulează', fn: undo });
 }
-const jBack = ids => jEdit('restaurare din coș', n => { const now = Date.now(); for (const id of ids) { const t = n.trash.find(x => x.id === id); if (!t) continue; const { k, del: _, ...m } = t; m.u = now; m.z = jTop(n); if (!n.groups.some(g => g.id === m.groupId)) m.groupId = null; n[k === 'm' ? 'moments' : 'stickers'].push(m); delete n.gone[id]; n.trash = n.trash.filter(x => x !== t); } });
+const jTrash = () => all('journal').flatMap(j => j.trash.map(t => ({ ...t, day: j.date }))).sort((a, b) => b.day.localeCompare(a.day) || b.del - a.del);
+const jBack = (ids, d) => jEdit('restaurare din coș', n => { const now = Date.now(); for (const id of ids) { const t = n.trash.find(x => x.id === id); if (!t) continue; const { k, del: _, ...m } = t; m.u = now; m.z = jTop(n); if (!n.groups.some(g => g.id === m.groupId)) m.groupId = null; n[k === 'm' ? 'moments' : 'stickers'].push(m); delete n.gone[id]; n.trash = n.trash.filter(x => x !== t); } }, d, true);
+/* coșul e unul singur pentru tot jurnalul, grupat pe zile; nimic nu se șterge definitiv fără o apăsare confirmată */
 function binDlg() {
-  const d0 = jDay(), rows = () => (get('journal', d0)?.trash || []).map(t => `<li>${t.k === 'm' ? `<i class="jmi c-${t.color}"></i><span>${esc(t.text.slice(0, 120))}</span>` : `<img src="${picSrc(t)}" alt=""><span>${esc(picName(t))}</span>`}<button type="button" class="btn" data-r="${esc(t.id)}">${ic('undo-2', 's')}Restaurează</button></li>`).join('');
-  if (!rows()) return toast('Coșul zilei e gol.');
-  dialog({ title: 'Coșul zilei', cls: 'bin', body: `<ul class="jbl">${rows()}</ul>`, init: (f, d) => { f.onclick = e => { const b = e.target.closest('[data-r]'); if (!b) return; jBack([b.dataset.r]); $('.jbl', f).innerHTML = rows(); if (!rows()) d.close(); }; },
-    buttons: [['Golește coșul', 'dng l', (f, d) => { const b = $('.foot .dng', d); if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = 'Sigur? Golește definitiv'; return false; } jEdit('golirea coșului', n => { n.trash = []; n.te = Date.now(); }, d0); }], ['Restaurează tot', '', () => jBack(get('journal', d0).trash.map(t => t.id))], ['Închide', '', () => {}]] });
+  const rows = () => { let day = ''; return jTrash().map(t => `${t.day !== day ? `<li class="jbd"><b>${dHead(day = t.day)}</b></li>` : ''}<li data-day="${t.day}">${t.k === 'm' ? `<i class="jmi c-${t.color}"></i><span>${esc(t.text.slice(0, 120))}</span>` : `<img src="${picSrc(t)}" alt=""><span>${esc(picName(t))}</span>`}<button type="button" class="btn" data-r="${esc(t.id)}">${ic('undo-2', 's')}Restaurează</button><button type="button" class="ib sm" data-x="${esc(t.id)}" title="Șterge definitiv" aria-label="Șterge definitiv">${ic('x', 's')}</button></li>`).join(''); };
+  if (!rows()) return toast('Coșul e gol.');
+  dialog({ title: 'Coș', cls: 'bin', body: `<ul class="jbl">${rows()}</ul>`, init: (f, d) => { f.onclick = e => { const b = e.target.closest('[data-r],[data-x]'); if (!b) return; const day = b.closest('li').dataset.day, x = b.dataset.x;
+      if (x && !b.dataset.ok) { b.dataset.ok = 1; b.className = 'btn dng'; b.textContent = 'Șterge definitiv'; return; }
+      if (x) jEdit('ștergere definitivă', n => { n.trash = n.trash.filter(t => t.id !== x); n.purge = { ...n.purge, [x]: Date.now() }; }, day, true); else jBack([b.dataset.r], day); $('.jbl', f).innerHTML = rows(); if (!rows()) d.close(); }; },
+    buttons: [['Golește coșul', 'dng l', (f, d) => { const b = $('.foot .dng', d), l = jTrash(); if (!b.dataset.ok) { b.dataset.ok = 1; b.textContent = `Sigur? Șterge definitiv ${pl(l.length, 'element', 'elemente')}`; return false; } const now = Date.now(); for (const day of new Set(l.map(t => t.day))) saveJ(day, { trash: [], te: now }, true); render(); toast('Coșul a fost golit.'); }], ['Închide', '', () => {}]] });
 }
 
+/* ---------- straturi ---------- z = 1…n; „mai sus / mai jos” sare peste elementul cu care se suprapune, ca schimbarea să se vadă */
+const LAYR = [['top', 'arrow-up-to-line', 'Adu în față'], ['up', 'arrow-up', 'Un strat mai sus'], ['down', 'arrow-down', 'Un strat mai jos'], ['bottom', 'arrow-down-to-line', 'Trimite în spate']];
+const jOrd = n => jAll(n).map((m, i) => [m, i]).sort((a, b) => (a[0].z || 0) - (b[0].z || 0) || a[1] - b[1]).map(x => x[0]);
+const jLayer = (id, how) => jEdit('ordinea straturilor', n => {
+  const l = jLay(jOrd(n)), i = l.findIndex(m => m.id === id), a = l[i], hit = b => a.X < b.X + b.S && b.X < a.X + a.S && a.Y < b.Y + b.S && b.Y < a.Y + a.S; if (i < 0) return; let to = how === 'top' ? l.length - 1 : how === 'bottom' ? 0 : i;
+  if (how === 'up') { to = l.findIndex((b, j) => j > i && hit(b)); if (to < 0) to = Math.min(l.length - 1, i + 1); } if (how === 'down') { to = l.findLastIndex((b, j) => j < i && hit(b)); if (to < 0) to = Math.max(0, i - 1); }
+  l.splice(i, 1); l.splice(to, 0, a); const now = Date.now(); l.forEach((b, j) => { const m = jIt(n, b.id); if (m.z !== j + 1) { m.z = j + 1; m.u = now; } });
+});
+
 /* ---------- meniuri ---------- */
+const lockItems = () => [['lock-open', 'Modifică ziua', () => ACT.jUn(null, jDay())], ['trash-2', 'Coș', binDlg]];
 const jSet = (id, p, label) => jEdit(label, n => Object.assign(jIt(n, id), p, { u: Date.now() }));
 const gName = (o, g) => g.label || jAll(o).filter(m => m.groupId === g.id).map(m => m.k === 'm' ? m.text.trim().split('\n')[0] : picName(m)).join(', ').slice(0, 32) || 'Grupă';
 function itItems(id) {
-  const o = get('journal', jDay()), m = o && jIt(o, id); if (!m) return []; const mom = o.moments.includes(m), gs = o.groups.filter(g => g.id !== m.groupId);
+  const o = get('journal', jDay()), m = o && jIt(o, id); if (!m) return []; if (jLocked()) return lockItems(); const ord = jOrd(o), li = ord.findIndex(x => x.id === id), mom = o.moments.includes(m), gs = o.groups.filter(g => g.id !== m.groupId);
   return [...(mom ? [['pencil', 'Scrie', () => jWrite(id)], ['palette', 'Culoare', () => MCOL.map(([k, n, c]) => ['sticky-note', n, () => jSet(id, { color: k }, 'culoare Momento'), c, { on: m.color === k }]), null, { sub: 1 }], ['shapes', 'Formă', () => SHP.map(([k, n, i]) => [i, n, () => jSet(id, { shape: k }, 'formă Momento'), null, { on: (m.shape || 'square') === k }]), null, { sub: 1 }]] : [['maximize-2', 'Mărime', () => [[.7, 'Mic'], [1, 'Mediu'], [1.5, 'Mare'], [2.1, 'Foarte mare']].map(([s, n]) => ['circle', n, () => jSet(id, { s }, 'mărime sticker'), null, { on: (m.s || 1) === s }]), null, { sub: 1 }]]), null,
-    jRot(m) ? ['ruler', 'Îndreaptă la 0°', () => jSet(id, { r: 0 }, 'îndreptare')] : ['shuffle', 'Înclină puțin', () => jSet(id, { r: jNewR() || 2 }, 'înclinare')], ['layers', 'Trimite în spate', () => jSet(id, { z: Math.min(0, ...jAll(o).map(x => x.z || 0)) - 1 }, 'ordine')], null,
+    jRot(m) ? ['ruler', 'Îndreaptă la 0°', () => jSet(id, { r: 0 }, 'îndreptare')] : ['shuffle', 'Înclină puțin', () => jSet(id, { r: jNewR() || 2 }, 'înclinare')], ...(jAll(o).length > 1 ? [['layers', `Straturi (${li + 1} din ${ord.length})`, () => LAYR.map(([k, i, n]) => [i, n, () => jLayer(id, k), null, { off: k === 'top' || k === 'up' ? li === ord.length - 1 : !li }]), null, { sub: 1 }]] : []), null,
     ...(jAll(o).length > 1 ? [['group', 'Grupează cu altele…', () => ACT.jSelOn(id)]] : []), ...(gs.length ? [['folder-input', m.groupId ? 'Mută în altă grupă' : 'Adaugă într-o grupă', () => gs.map(g => ['group', gName(o, g), () => jSet(id, { groupId: g.id }, 'mutare în grupă'), chk(g.color)]), null, { sub: 1 }]] : []), ...(m.groupId ? [['log-out', 'Scoate din grupă', () => jOut(id)]] : []), null, ['trash-2', 'Aruncă la coș', () => jToss([id]), null, { dng: 1 }]];
 }
 /* scos din grupă: se așază alături, ca să nu rămână în mijlocul conturului */
 const jOut = id => jEdit('scoatere din grupă', n => { const m = jIt(n, id), L = jB(); m.groupId = null; delete m[L.k[0]]; delete m[L.k[1]]; m.u = Date.now(); jFreeze(n); });
-const grpItems = id => { const o = get('journal', jDay()), g = o?.groups.find(x => x.id === id); return g ? [['pencil', 'Scrie titlul', () => jTitle(id)], ['palette', 'Culoarea cretei', () => CHK.map(([k, n, c]) => ['circle', n, () => jEdit('culoarea cretei', q => { q.groups.find(x => x.id === id).color = k; }), c, { on: (g.color || 'white') === k }]), null, { sub: 1 }], ['sticky-note', 'Adaugă un Momento aici', () => ACT.jAdd(id)], null, ['ungroup', 'Degrupează', () => { jEdit('degrupare', n => { [...n.moments, ...n.stickers].forEach(m => { if (m.groupId === id) m.groupId = null; }); n.groups = n.groups.filter(x => x.id !== id); }); toast('Creta a fost ștearsă, elementele au rămas.', { label: 'Anulează', fn: undo }); }], ['trash-2', 'Aruncă toată grupa la coș', () => jToss(jL.gs.find(x => x.id === id).ids), null, { dng: 1 }]] : []; };
-const tabItems = () => [['sticky-note', 'Adaugă un Momento', () => ACT.jAdd()], ['smile-plus', 'Adaugă un sticker', emoDlg], ['image-plus', 'Încarcă o imagine', () => ACT.jImg()], ...(jL.it.size > 1 ? [null, ['group', 'Grupează cu cretă', () => ACT.jSelOn()], ['ruler', 'Îndreaptă tot / înclină la loc', () => ACT.jStraight()]] : []), null, ['trash-2', 'Coșul zilei', binDlg]];
+const grpItems = id => { if (jLocked()) return lockItems(); const o = get('journal', jDay()), g = o?.groups.find(x => x.id === id); return g ? [['pencil', 'Scrie titlul', () => jTitle(id)], ['palette', 'Culoarea cretei', () => CHK.map(([k, n, c]) => ['circle', n, () => jEdit('culoarea cretei', q => { q.groups.find(x => x.id === id).color = k; }), c, { on: (g.color || 'white') === k }]), null, { sub: 1 }], ['sticky-note', 'Adaugă un Momento aici', () => ui.jMode === 'text' ? jNewTxt(jDay(), id) : ACT.jAdd(id)], null, ['ungroup', 'Degrupează', () => { jEdit('degrupare', n => { [...n.moments, ...n.stickers].forEach(m => { if (m.groupId === id) m.groupId = null; }); n.groups = n.groups.filter(x => x.id !== id); }); toast('Creta a fost ștearsă, elementele au rămas.', { label: 'Anulează', fn: undo }); }], ['trash-2', 'Aruncă toată grupa la coș', () => jToss(jAll(o).filter(m => m.groupId === id).map(m => m.id)), null, { dng: 1 }]] : []; };
+const tabItems = () => jLocked() ? lockItems() : [['sticky-note', 'Adaugă un Momento', () => ACT.jAdd()], ['smile-plus', 'Adaugă un sticker', emoDlg], ['image-plus', 'Încarcă o imagine', () => ACT.jImg()], ...(jL.it.size > 1 ? [null, ['group', 'Grupează cu cretă', () => ACT.jSelOn()], ['ruler', 'Îndreaptă tot / înclină la loc', () => ACT.jStraight()]] : []), null, ['trash-2', 'Coș', binDlg]];
 
 /* ---------- dispoziție ---------- */
-function setMood(n, v) { const d = n.dataset.d; n.dataset.v = v || ''; n.classList.toggle('nov', !v); n.style.setProperty('--mc', v ? MOODC[v - 1] : '#8a8f9c'); n.style.setProperty('--a', ((v || 3) - 3) * 36 + 'deg'); $$('svg>path', n).forEach((p, i) => p.classList.toggle('on', v === i + 1)); $('.jml', n).innerHTML = `<span>${ic(FACE[(v || 3) - 1])}</span><b>${v ? MOOD[v - 1] : 'Cum a fost?'}</b>`; n.setAttribute('aria-valuenow', v || 3); n.setAttribute('aria-valuetext', v ? MOOD[v - 1] : 'nealeasă'); flushJ(); saveJ(d, { mood: v || null }, true); clearTimeout(setMood.t); setMood.t = setTimeout(() => { if (ui.view === 'jurnal') render(); }, 320); }
+function setMood(n, v) { const d = n.dataset.d; if (jLocked(d)) return; n.dataset.v = v || ''; n.classList.toggle('nov', !v); n.style.setProperty('--mc', v ? MOODC[v - 1] : '#8a8f9c'); n.style.setProperty('--a', ((v || 3) - 3) * 36 + 'deg'); $$('svg>path', n).forEach((p, i) => p.classList.toggle('on', v === i + 1)); $('.jml', n).innerHTML = `<span>${ic(FACE[(v || 3) - 1])}</span><b>${v ? MOOD[v - 1] : 'Cum a fost?'}</b>`; n.setAttribute('aria-valuenow', v || 3); n.setAttribute('aria-valuetext', v ? MOOD[v - 1] : 'nealeasă'); flushJ(); saveJ(d, { mood: v || null }, true); clearTimeout(setMood.t); setMood.t = setTimeout(() => { if (ui.view === 'jurnal') render(); }, 320); }
 let dl = null; const dlAt = e => { const r = $('svg', dl.n).getBoundingClientRect(), a = Math.atan2(r.top + r.height * 100 / 112 - e.clientY, e.clientX - r.left - r.width / 2) * 180 / Math.PI, g = a < -90 ? 180 : Math.max(0, a); return [clampN(Math.floor((180 - g) / 36) + 1, 1, 5), clampN(90 - g, -84, 84)]; };
-document.addEventListener('pointerdown', e => { const n = e.target.closest?.('.jdial'); if (!n || e.button || !e.isPrimary) return; if (typing()) document.activeElement.blur(); clearTimeout(setMood.t); dl = { n, pid: e.pointerId, v0: +n.dataset.v || 0, X: e.clientX, Y: e.clientY, mv: false }; });
+document.addEventListener('pointerdown', e => { const n = e.target.closest?.('.jdial'); if (!n || jLocked(n.dataset.d) || e.button || !e.isPrimary) return; if (typing()) document.activeElement.blur(); clearTimeout(setMood.t); dl = { n, pid: e.pointerId, v0: +n.dataset.v || 0, X: e.clientX, Y: e.clientY, mv: false }; });
 document.addEventListener('pointermove', e => { if (!dl || e.pointerId !== dl.pid) return; if (!dl.mv && Math.hypot(e.clientX - dl.X, e.clientY - dl.Y) < 5) return; dl.mv = true; const [v, a] = dlAt(e), n = dl.n; n.classList.add('drag'); n.classList.remove('nov'); n.style.setProperty('--a', a + 'deg'); if (+n.dataset.v !== v) { n.dataset.v = v; n.style.setProperty('--mc', MOODC[v - 1]); $$('svg>path', n).forEach((p, i) => p.classList.toggle('on', v === i + 1)); $('.jml', n).innerHTML = `<span>${ic(FACE[v - 1])}</span><b>${MOOD[v - 1]}</b>`; } });
 const dlEnd = (e, ok) => { if (!dl || e.pointerId !== dl.pid) return; const { n, mv, v0 } = dl; let v = dlAt(e)[0]; dl = null; n.classList.remove('drag'); if (!ok) return setMood(n, v0); if (!mv && v === v0) v = 0; /* apăsat pe cea aleasă: o scoate */ setMood(n, v); };
 document.addEventListener('pointerup', e => dlEnd(e, true)); document.addEventListener('pointercancel', e => dlEnd(e, false));
@@ -5754,13 +5840,74 @@ function jBlocks(j) {
   j.groups.forEach(g => part(g.id)); part(null); if (j.details.trim()) l.push(['g', 'Notițe'], ['p', j.details.trim()]); return l;
 }
 const jPlain = js => js.map(j => jBlocks(j).map(([k, t]) => k === 'g' ? '\n' + t : k === 'm' ? '• ' + t.replace(/\n/g, '\n  ') : t).join('\n').replace(/\n{3,}/g, '\n\n')).join('\n\n———\n\n');
+/* Editorul: aceleași date ca pe tablă, deci orice schimbare se vede în ambele părți. Un rând = un Momento, cu marginea în culoarea lui; un titlu = o grupă de cretă.
+   Stickerele și pozele stau în dreapta, la nota de care sunt cel mai aproape pe tablă. Câmpurile scriu prin data-j → jPend → flushJ, ca pe tablă. */
+function jNear(j) {
+  const L = jAll(j).some(m => Number.isFinite(m.x)) || !jAll(j).some(m => Number.isFinite(m.mx)) ? JB.w : JB.n, l = jLay(jAll(j), L), out = new Map(), gap = (a, b) => Math.hypot(Math.max(0, a.X - b.X - b.S, b.X - a.X - a.S), Math.max(0, a.Y - b.Y - b.S, b.Y - a.Y - a.S)) + Math.hypot(a.X + a.S / 2 - b.X - b.S / 2, a.Y + a.S / 2 - b.Y - b.S / 2) / 1e3;
+  for (const s of l.filter(m => m.k === 'a').sort((a, b) => a.Y - b.Y || a.X - b.X)) { const ms = l.filter(m => m.k === 'm'), own = ms.filter(m => (m.groupId || null) === (s.groupId || null)), c = (s.groupId && own.length ? own : ms).sort((a, b) => gap(s, a) - gap(s, b))[0], k = c ? c.id : 'g:' + (s.groupId || ''); out.set(k, [...(out.get(k) || []), s]); }
+  return out;
+}
+const GRW = CSS.supports('field-sizing', 'content') ? '' : 'data-grow="28"';
+function secHtml(d) {
+  const j = get('journal', d) || JNEW(d), lk = jLocked(d), dr = jDraft?.d === d ? jDraft : null, near = jNear(j), ro = lk ? 'readonly' : '';
+  const pics = k => `<div class="tp">${(near.get(k) || []).map(s => `<button class="ts ${s.pic ? 'ph' : ''}" data-it="${esc(s.id)}" data-act="jMenu" data-id="${esc(s.id)}" title="${esc(picName(s))}" aria-label="Sticker: ${esc(picName(s))}" aria-haspopup="menu"><img src="${picSrc(s)}" alt=""></button>`).join('')}</div>`;
+  const row = m => `<div class="tr c-${m.color}"><button class="tc" data-it="${esc(m.id)}" data-act="jMenu" data-id="${esc(m.id)}" title="Culoare, formă, grupă, coș" aria-label="Opțiunile notei" aria-haspopup="menu"></button><textarea class="jtt" rows="1" ${GRW} ${ro} data-j="m:${esc(m.id)}" data-d="${d}" data-g0="${esc(m.groupId || '')}" data-fid="t-${esc(m.id)}" placeholder="Scrie nota…" aria-label="Notă">${esc(jVal(d, 'm:' + m.id, m.text))}</textarea>${pics(m.id)}</div>`;
+  const list = g => { const l = j.moments.filter(m => (m.groupId || null) === g).sort((a, b) => a.order - b.order); if (dr && (dr.groupId || null) === g) { const i = l.findIndex(m => m.id === dr.after); l.splice(i < 0 ? l.length : i + 1, 0, dr); } return l.map(row).join('') + (near.get('g:' + (g || '')) ? `<div class="tr tr0"><span></span><span></span>${pics('g:' + (g || ''))}</div>` : ''); };
+  const grp = g => `<div class="tg" style="--c:${chk(g.color)}"><div class="tgh"><button class="tgc" data-act="jGm" data-id="${esc(g.id)}" data-d="${d}" title="Opțiunile grupei" aria-label="Opțiunile grupei" aria-haspopup="menu"></button><input class="tgi" ${ro} data-j="g:${esc(g.id)}" data-d="${d}" data-fid="tg-${esc(g.id)}" maxlength="60" value="${esc(jVal(d, 'g:' + g.id, g.label))}" placeholder="Titlul grupei" aria-label="Titlul grupei" autocomplete="off">${lk ? '' : btn('jTN', 'plus', 'Notă nouă în grupă', `data-id="${esc(g.id)}" data-d="${d}"`, 'sm')}</div>${list(g.id)}</div>`;
+  const free = list(null), gs = [...j.groups, ...(dr?.grp ? [dr.grp] : [])], old = [j.energy ? 'Energie: ' + ENRG[j.energy - 1] : '', j.tags.length ? 'Etichete: ' + j.tags.join(', ') : ''].filter(Boolean).join(' · ');
+  return `<section class="tsec ${lk ? 'lk' : ''}" data-day="${d}"><header><h3>${dHead(d)}</h3><div class="tmd" role="group" aria-label="Dispoziția zilei">${MOOD.map((n, i) => `<button class="${j.mood === i + 1 ? 'on' : ''}" style="--mc:${MOODC[i]}" data-act="jMd" data-id="${i + 1}" data-d="${d}" ${lk ? 'disabled' : ''} title="${n}" aria-label="${n}" aria-pressed="${j.mood === i + 1}">${ic(FACE[i])}</button>`).join('')}</div>${d === today() ? '' : `<button class="btn" data-act="jUn" data-d="${d}">${ic(lk ? 'lock' : 'lock-open', 's')}${lk ? 'Modifică' : 'Gata'}</button>`}</header>
+   ${old ? `<p class="ji">${esc(old)}</p>` : ''}${gs.map(grp).join('')}${free ? `<div class="tg fr">${gs.length ? '<div class="tgh"><b>Fără grupă</b></div>' : ''}${free}</div>` : ''}${lk && !gs.length && !free && !j.details.trim() ? '<p class="ji">Nimic scris în această zi.</p>' : ''}
+   ${lk ? '' : `<div class="tad"><button class="chip" data-act="jTN" data-id="" data-d="${d}">${ic('plus', 's')}Notă</button><button class="chip" data-act="jTG" data-d="${d}">${ic('group', 's')}Grupă</button><button class="chip" data-act="jTE" data-d="${d}">${ic('smile-plus', 's')}Sticker</button><button class="chip" data-act="jTI" data-d="${d}">${ic('image-plus', 's')}Imagine</button></div>`}
+   ${lk && !j.details.trim() ? '' : `<div class="tdt"><div class="tgh"><b>Notițe</b></div><textarea class="jtd" ${GRW && 'data-grow="96"'} ${ro} data-j="details" data-d="${d}" data-fid="jt-${d}" placeholder="Notițe mai lungi…" aria-label="Notițele zilei">${esc(jVal(d, 'details', j.details))}</textarea></div>`}</section>`;
+}
 function textHtml(d) {
-  const js = jDays(d), r = ui.jr || 'd', [a, b] = jRange(d);
-  return `<div class="jrg"><div class="seg" role="group" aria-label="Interval">${[['d', 'Zi'], ['w', 'Săptămână'], ['m', 'Lună'], ['i', 'Interval']].map(([k, n]) => `<button class="${r === k ? 'on' : ''}" data-act="jR" data-id="${k}" aria-pressed="${r === k}">${n}</button>`).join('')}</div>${r === 'i' ? `${dateFld('data-jr="from"', a, 'De la', 'max req')}${dateFld('data-jr="to"', b, 'Până la', 'max req')}` : ''}<button class="btn" data-act="jCopy" ${js.length ? '' : 'disabled'}>${ic('copy', 's')}Copiază textul</button></div>
-  <article class="tabla jtx">${js.map(j => `<section>${jBlocks(j).map(([k, t, c]) => k === 'h' ? `<h3>${esc(t)}</h3>` : k === 'i' || k === 's' ? `<p class="ji">${esc(t)}</p>` : k === 'g' ? (t ? `<h4>${esc(t)}</h4>` : '<div class="jgap"></div>') : k === 'm' ? `<p class="jmi1 c-${c}">${esc(t)}</p>` : `<p>${esc(t)}</p>`).join('')}</section>`).join('') || `<p class="ji">Nimic scris ${r === 'd' ? 'în această zi' : 'în acest interval'}.</p>`}</article>`;
+  const js = jDays(d).map(j => j.date), r = ui.jr || 'd', [a, b] = jRange(d), l = js.includes(d) || d < a || d > b ? js : [...js, d].sort();
+  return `<div class="jrg"><div class="seg" role="group" aria-label="Interval">${[['d', 'Zi'], ['w', 'Săptămână'], ['m', 'Lună'], ['i', 'Interval']].map(([k, n]) => `<button class="${r === k ? 'on' : ''}" data-act="jR" data-id="${k}" aria-pressed="${r === k}">${n}</button>`).join('')}</div>${r === 'i' ? `${dateFld('data-jr="from"', a, 'De la', 'max req')}${dateFld('data-jr="to"', b, 'Până la', 'max req')}` : ''}${jTrash().length ? btn('jBin', 'trash-2', 'Coș') : ''}<button class="btn" data-act="jCopy" ${js.length ? '' : 'disabled'}>${ic('copy', 's')}Copiază textul</button></div>
+  <article class="tabla jtx">${l.map(secHtml).join('') || '<p class="ji">Nimic scris în acest interval.</p>'}</article>`;
+}
+/* secțiunea în care lucrezi devine ziua curentă a jurnalului, ca meniurile și butoanele să știe ce zi schimbă */
+const jHere = e => { const d = e?.closest?.('.tsec')?.dataset.day; if (d) ui.jd = d === today() ? null : d; return d || jDay(); };
+/* rând nou: ciornă fără text; ajunge în date (și pe tablă) când scrii primul caracter */
+function jNewTxt(d, gid, after, grp) {
+  if (jLocked(d)) return; if (typing()) document.activeElement.blur(); flushJ(); jDrop0(); const j = get('journal', d), p = after && j?.moments.find(m => m.id === after);
+  jDraft = { d, k: 'm', id: uid(), text: '', color: p?.color || 'yellow', shape: 'square', groupId: grp?.id || gid || null, r: jNewR(), after, grp }; const id = jDraft.id; render(); paint(); $(grp ? `[data-j="g:${grp.id}"]` : `[data-j="m:${id}"]`)?.focus();
+}
+document.addEventListener('focusin', e => { const t = e.target; if (!t.closest?.('.tsec')) return; jHere(t); if (t.matches('.jtt')) t.dataset.was = t.value; });
+document.addEventListener('focusout', e => {
+  const t = e.target; if (painting || !t.matches?.('.jtt')) return; const id = t.dataset.j.slice(2), d = t.dataset.d, v = t.value, k = t.dataset.j; flushJ(); if (jPend) { delete jPend[k]; if (Object.keys(jPend).length < 2) jPend = null; }
+  if (jDraft?.id === id) { if (!e.relatedTarget?.matches?.('.tgi')) { jDrop0(); render(); } return; }
+  if (!v.trim()) { const q = get('journal', d)?.moments.find(x => x.id === id); if (q) { if (t.dataset.was?.trim()) q.text = t.dataset.was; if (d === jDay()) jToss([id]); } }
+});
+document.addEventListener('keydown', e => {
+  const t = e.target; if (!t.matches?.('.jtt,.tgi') || t.readOnly || e.isComposing) return; const d = t.dataset.d, id = t.dataset.j.slice(2), rows = () => $$('.tsec .jtt,.tsec .tgi,.tsec .jtd'), i = rows().indexOf(t);
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); e.stopPropagation(); if (t.matches('.tgi')) { const n = $('.jtt', t.closest('.tg')); return n ? n.focus() : jNewTxt(d, id); } if (t.value.trim()) jNewTxt(d, t.dataset.g0, id); return; }
+  if (e.key === 'Backspace' && !t.value && t.matches('.jtt')) { e.preventDefault(); const p = rows()[i - 1]?.dataset.fid; t.blur(); paint(); const n = p && $(`[data-fid="${CSS.escape(p)}"]`); if (n) { n.focus(); n.setSelectionRange?.(n.value.length, n.value.length); } return; }
+  if (e.key === 'ArrowUp' && !t.selectionStart && !t.selectionEnd && i > 0 && !e.shiftKey) { e.preventDefault(); rows()[i - 1].focus(); } if (e.key === 'ArrowDown' && t.selectionStart === t.value.length && rows()[i + 1] && !e.shiftKey) { e.preventDefault(); const n = rows()[i + 1]; n.focus(); n.setSelectionRange?.(0, 0); }
+});
+Object.assign(ACT, {
+  jTN: (id, d) => jNewTxt(d, id || null), jTG: (id, d) => { const n = get('journal', d)?.groups.length || 0; jNewTxt(d, null, null, { id: uid(), label: '', color: CHK[n % CHK.length][0] }); },
+  jTE: (id, d, el) => { jHere(el); emoDlg(); }, jTI: (id, d, el) => { jHere(el); pickFile(p => addArt({ pic: p })); }, jGm: (id, d, el) => { jHere(el); if (typing()) document.activeElement.blur(); flushJ(); openMenu(el, grpItems(id)); },
+  jMd: (id, d) => { flushJ(); saveJ(d, { mood: get('journal', d)?.mood === +id ? null : +id }, true); render(); }
+});
+
+/* ---------- nota galbenă de pe Azi ---------- Enter: nota se dezlipește și zboară la Jurnal, iar sub ea apare una goală */
+const qjFit = t => { let f = 20; t.style.fontSize = f + 'px'; while (f > 12.5 && t.scrollHeight > t.clientHeight + 1) t.style.fontSize = (f -= .5) + 'px'; };
+let qjT = 0; document.addEventListener('input', e => { const t = e.target; if (t.dataset?.qj === undefined) return; t.classList.add('dt'); qjFit(t); ui.jn = t.value; clearTimeout(qjT); qjT = setTimeout(saveUi, 400); });
+document.addEventListener('focusout', e => { if (!painting && e.target.dataset?.qj !== undefined) { e.target.classList.remove('dt'); clearTimeout(qjT); saveUi(); } });
+document.addEventListener('keydown', e => { const t = e.target; if (t.dataset?.qj === undefined || e.key !== 'Enter' || e.shiftKey || e.isComposing) return; e.preventDefault(); e.stopPropagation(); if (t.value.trim()) qjSend(t); });
+function qjSend(t) {
+  const n = t.closest('.qjn'), r = n.getBoundingClientRect(), c = n.cloneNode(true), text = t.value, d = today(), a = $('textarea', c); a.value = text; a.style.fontSize = t.style.fontSize; a.removeAttribute('data-fid'); a.removeAttribute('data-qj'); c.inert = true;
+  c.classList.add('fly'); c.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; clearTimeout(qjT); ui.jn = ''; saveUi(); t.value = '';
+  jEdit('Momento din Azi', q => { const now = Date.now(); q.moments.push({ id: uid(), text: text.trim(), color: 'yellow', shape: 'square', groupId: null, order: jNext(q), z: jTop(q), r: jNewR(), at: now, u: now }); jFreeze(q); }, d);
+  render(); paint(); $('.qj')?.focus({ preventScroll: true }); toast('Adăugat în Jurnal.', { label: 'Anulează', fn: undo }); if (calm()) return;
+  document.body.append(c); const to = $$('[data-id="jurnal"]').find(b => b.offsetWidth && !b.closest('.dc')), b = to?.getBoundingClientRect(), tx = b ? b.left + b.width / 2 - r.left - r.width / 2 : 0, ty = b ? b.top + b.height / 2 - r.top - r.height / 2 : -r.top - r.height, sc = 26 / r.width;
+  $('.jbg', c).animate([{ '--cc': '5px' }, { '--cc': '46px', offset: .3 }, { '--cc': '18px' }], { duration: 720, fill: 'forwards' });
+  const f = c.animate([{ transform: 'perspective(900px) rotate(-1.5deg)', easing: 'cubic-bezier(.3,0,.3,1)' }, { transform: 'perspective(900px) translate(4px,-22px) rotateX(24deg) rotateY(-10deg) rotate(3deg) scale(1.07)', offset: .3, easing: 'cubic-bezier(.45,0,.8,.6)' }, { transform: `perspective(900px) translate(${tx * .5}px,${ty * .5 - 70}px) rotateX(10deg) rotateY(16deg) rotate(-9deg) scale(.62)`, offset: .68, easing: 'cubic-bezier(.3,.3,.6,1)' }, { transform: `perspective(900px) translate(${tx}px,${ty}px) rotate(5deg) scale(${sc})`, opacity: 1, offset: .96 }, { transform: `perspective(900px) translate(${tx}px,${ty}px) scale(${sc * .7})`, opacity: 0 }], { duration: 760, fill: 'forwards' });
+  f.onfinish = f.oncancel = () => { c.remove(); if (to?.isConnected) to.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.16)' }, { transform: 'scale(1)' }], { duration: 240, easing: 'ease-out' }); };
+  $('.qjn')?.animate([{ opacity: 0, transform: 'rotate(-1.5deg) translateY(10px) scale(.94)' }, { opacity: 1, transform: 'rotate(-1.5deg)' }], { duration: 260, delay: 210, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
 }
 function journalHtml() {
-  if (entering === true) { ui.jDet = false; ui.jSel = null; }
+  if (entering === true) { ui.jDet = false; ui.jSel = null; ui.jUn = null; }
   const t0 = today(), d = jDay(), q = norm(ui.jq), w = monday(d), txt = ui.jMode === 'text', yr = d.slice(0, 4) !== t0.slice(0, 4) ? ' ' + d.slice(0, 4) : '';
   const line = x => (x.moments.length ? [...x.moments].sort((a, b) => a.order - b.order)[0].text : x.details).trim().split('\n')[0].slice(0, 80) || x.stickers.map(s => s.emoji || '').join(' ').trim() || x.tags.join(', ') || (x.stickers.length ? 'stickere' : 'fără text'), face = x => x?.mood ? `<span class="jf" style="color:${MOODC[x.mood - 1]}" title="${MOOD[x.mood - 1]}">${ic(FACE[x.mood - 1], 's')}</span>` : '';
   const found = q ? all('journal').filter(x => !jEmpty(x) && norm([...x.moments.map(m => m.text), ...x.groups.map(g => g.label), ...x.stickers.map(picName), x.details, ...x.tags].join(' ')).includes(q)).sort((a, b) => b.date.localeCompare(a.date)) : [];
@@ -5769,14 +5916,16 @@ function journalHtml() {
   return `<div class="wrap wide jr"><aside class="js">${miniCal(ui.jm || d, d, 'jDay', 'jMonth', x => { const e = jHas(x); return { off: x > t0, c: e ? 'dt' : '', t: e ? 'are intrare' : '' }; }, w)}
     <div class="wkh">${btn('jStep', 'chevron-left', 'Săptămâna anterioară', 'data-d="-7"', 'sm')}<span><b>Săptămâna ${weekNo(d)}</b>${ddmm(w)} – ${ddmm(addDays(w, 6))}</span>${btn('jStep', 'chevron-right', 'Săptămâna următoare', `data-d="7" ${w >= monday(t0) ? 'disabled' : ''}`, 'sm')}</div><div class="jw">${week}</div>
     <input class="fld" style="width:100%;margin:14px 0 6px" data-jq="1" data-fid="jq" value="${esc(ui.jq)}" placeholder="Caută în jurnal" aria-label="Caută în jurnal"><div class="jl">${found.slice(0, 60).map(x => `<button class="${x.date === d ? 'on' : ''}" data-act="jDay" data-d="${x.date}"><b>${nice(x.date)}</b>${face(x)}<span>${esc(line(x))}</span></button>`).join('') || (q ? '<p class="hint" style="padding:8px 4px">Nimic găsit.</p>' : '')}</div></aside>
-  <section class="je" data-part><header class="jhd"><div>${d === t0 ? '' : `<button class="chip" data-act="jDay" data-d="${t0}">Azi</button>`}</div><div class="jdt">${btn('jStep', 'chevron-left', 'Ziua anterioară (←)', 'data-d="-1"')}<span class="dpf"><input type="hidden" data-jdate="1" data-dn="dp-jdate" data-opt="max req" value="${d}"><button type="button" class="jdb1" data-dpick data-fid="dp-jdate" data-lbl="Alege data" aria-haspopup="dialog" aria-label="Alege data: ${dLong(d)}">${lbl}</button></span>${btn('jStep', 'chevron-right', 'Ziua următoare (→)', `data-d="1" ${d >= t0 ? 'disabled' : ''}`)}</div><div class="seg" role="group" aria-label="Vizualizare">${[['sheet', 'sticky-note', 'Foaie'], ['text', 'align-left', 'Text']].map(([k, i, n]) => `<button class="${(txt ? 'text' : 'sheet') === k ? 'on' : ''}" data-act="jMode" data-id="${k}" aria-pressed="${(txt ? 'text' : 'sheet') === k}" title="${n}" aria-label="${n}">${ic(i, 's')}<span>${n}</span></button>`).join('')}</div></header>
+  <section class="je" data-part><header class="jhd"><div>${d === t0 ? '' : `<button class="chip" data-act="jDay" data-d="${t0}">Azi</button>`}</div><div class="jdt">${btn('jStep', 'chevron-left', 'Ziua anterioară (←)', 'data-d="-1"')}<span class="dpf"><input type="hidden" data-jdate="1" data-dn="dp-jdate" data-opt="max req" value="${d}"><button type="button" class="jdb1" data-dpick data-fid="dp-jdate" data-lbl="Alege data" aria-haspopup="dialog" aria-label="Alege data: ${dLong(d)}">${lbl}</button></span>${btn('jStep', 'chevron-right', 'Ziua următoare (→)', `data-d="1" ${d >= t0 ? 'disabled' : ''}`)}</div><div class="seg" role="group" aria-label="Vizualizare">${[['sheet', 'sticky-note', 'Tablă'], ['text', 'align-left', 'Text']].map(([k, i, n]) => `<button class="${(txt ? 'text' : 'sheet') === k ? 'on' : ''}" data-act="jMode" data-id="${k}" aria-pressed="${(txt ? 'text' : 'sheet') === k}" title="${n}" aria-label="${n}">${ic(i, 's')}<span>${n}</span></button>`).join('')}</div></header>
     ${txt ? textHtml(d) : boardHtml(d)}</section></div>`;
 }
 Object.assign(ACT, {
+  jUn: (id, d) => { if (typing()) document.activeElement.blur(); flushJ(); jDrop0(); ui.jSel = null; ui.jUn = jLocked(d) ? d : null; render(); },
   jAdd: id => {
+    if (jLocked()) return jEdit('');
     if (typing()) document.activeElement.blur(); flushJ(); jDrop0(); ui.jSel = null; const d = jDay(), n = jFreeze(jCopyRow(get('journal', d) || JNEW(d))), L = jB(), m = { d, k: 'm', id: uid(), text: '', color: 'yellow', shape: 'square', groupId: id || null, r: jNewR(), z: jTop(n) }, p = jLay([...jAll(n), m], L).at(-1); m[L.k[0]] = Math.round(p.X); m[L.k[1]] = Math.round(p.Y); jDraft = m; render(); jShow(m.id); jWrite(m.id);
   },
-  jMenu: (id, d, el) => { flushJ(); openMenu(el, itItems(id)); }, jEmo: () => emoDlg(), jImg: () => pickFile(id => addArt({ pic: id })), jBin: () => binDlg(), jTxt: () => ACT.jMode('text'),
+  jMenu: (id, d, el) => { jHere(el); if (typing()) document.activeElement.blur(); flushJ(); openMenu(el, itItems(id)); }, jEmo: () => emoDlg(), jImg: () => pickFile(id => addArt({ pic: id })), jBin: () => binDlg(), jTxt: () => ACT.jMode('text'),
   jStraight: () => { const some = [...jL.it.values()].some(m => m.R); jEdit(some ? 'îndreptare' : 'înclinare', n => [...n.moments, ...n.stickers].forEach(m => { m.r = some ? 0 : jNewR(); m.u = Date.now(); })); },
   jSelOn: id => { if (ui.jSel && !id) return ACT.jSelOff(); if (typing()) document.activeElement.blur(); flushJ(); jDrop0(); ui.jSel = id ? [id] : []; render(); }, jSelOff: () => { ui.jSel = null; render(); },
   jSelOk: () => { const ids = ui.jSel; if (!(ids?.length > 1)) return; ui.jSel = null; const g = uid(); jEdit('grupare', n => { ids.forEach(id => { const m = jIt(n, id); if (m) { m.groupId = g; m.u = Date.now(); } }); n.groups.push({ id: g, label: '', color: CHK[n.groups.length % CHK.length][0] }); }); paint(); jTitle(g); },
