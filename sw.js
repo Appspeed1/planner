@@ -1,7 +1,7 @@
 /* Planner: service worker. Pagina se ia întâi din rețea (deci o versiune nouă apare imediat), iar fără internet din copia salvată.
    Dacă pagina e pusă în spatele unei autentificări (ex. Cloudflare Access), redirecționarea spre login trece la browser, nu e ascunsă de copia salvată.
    Nu atinge localStorage și nu interceptează alte adrese (Dropbox). Datele tale nu trec pe aici. */
-const CACHE = 'planner-2.0.8';
+const CACHE = 'planner-2.0.9';
 const FILES = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 /* un fișier lipsă nu blochează instalarea: fiecare se salvează separat */
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(f, { cache: 'no-cache' }).then(r => r.ok && !r.redirected && c.put(f, r)).catch(() => {}))))); });
